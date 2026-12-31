@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import localFont from "next/font/local";
 import { SERIES, SOURCE_CODE } from "../content/links.mjs";
 import { fill } from "../lib/messages.mjs";
@@ -35,6 +37,7 @@ export default function Shell({ lang, tag, ui, children, switcher = true }) {
           <BackToTop />
           <Motion />
         </LocaleProvider>
+        {process.env.VERCEL && <><Analytics /><SpeedInsights /></>}
       </body>
     </html>
   );
