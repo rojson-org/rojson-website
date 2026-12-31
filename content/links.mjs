@@ -21,5 +21,5 @@ export const PACKAGES = {
 export const SOURCE_CODE = "https://github.com/rojson-org/rojson";
 export const BENCHMARKS = "https://github.com/rojson-org/rojson-benchmarks";
 export const PIE = "https://github.com/php/pie";
-export const REPORT_VULNERABILITY = "";
+export const REPORT_VULNERABILITY = "https://github.com/rojson-org/rojson/security/advisories/new";
 export const CDN = `https://cdn.jsdelivr.net/npm/${PACKAGES.javascript.name}@${VERSION}/rojson.mjs`;
