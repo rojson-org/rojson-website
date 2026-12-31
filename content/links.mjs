@@ -6,7 +6,7 @@ export const PACKAGES = {
   php: { name: "rojson/rojson", registry: "Packagist", link: "" },
   extension: { name: "rojson/extension", registry: "Packagist", link: "" },
   docker: { name: "rojson/php", registry: "Docker Hub", link: "" },
-  python: { name: "rojson", registry: "PyPI", link: "" },
+  python: { name: "pyrojson", registry: "PyPI", link: "" },
   javascript: { name: "rojson", registry: "npm", link: "" },
   java: { name: "org.rojson:rojson", registry: "Maven Central", link: "" },
   dotnet: { name: "Rojson", registry: "NuGet", link: "" },
