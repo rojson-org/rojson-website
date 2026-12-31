@@ -128,7 +128,7 @@ export const JAVASCRIPT = {
   browser: `<script type="module">
   import ROJSON from "${CDN}";
 </script>`,
-  start: `import ROJSON from "rojson";
+  start: `import ROJSON from "${P.javascript.name}";
 
 const bytes = ROJSON.stringify(orders);
 const restored = ROJSON.parse(bytes);
