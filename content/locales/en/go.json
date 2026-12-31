@@ -1,0 +1,48 @@
+{
+  "title": "Go library: installation and reference",
+  "description": "How to install ROJSON in Go with go get. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "Go",
+  "intro": "The package uses only the standard library and needs Go 1.23 or later. `Marshal` writes and `Unmarshal` reads, as in `encoding/json`.",
+  "sections": {
+    "install": { "title": "Install" },
+    "usage": {
+      "title": "Usage",
+      "tags": "If a field has no `rojson` tag, the `json` tag is used. When reading, the name must match exactly, including uppercase and lowercase.",
+      "untyped": "Without a struct"
+    },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Option", "What it does"],
+        "rows": [
+          ["`Compress(false)`", "Writes without compression. By default, it compresses when the result is smaller."],
+          ["`Fields(\"id\", \"total\")`", "Opens only these fields."],
+          ["`DisallowUnknownFields()`", "Rejects a field that the struct does not have."],
+          ["`MaxValues(n)`, `MaxBytes(n)`", "Limits when opening."]
+        ]
+      },
+      "limits": "The default limits depend on the size of the input. See [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "In any, you get", "In a struct, use"],
+        "rows": [
+          ["integers", "`int64`, or `*big.Int` beyond 64 bits", "any integer type that fits the value"],
+          ["`float64`, `float32`", "`float64`", "`float64`, `float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "`string` in ISO 8601", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["slices", "`[]any`", "`[]T`"],
+          ["struct, map", "`map[string]any`", "struct, map"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "text": "Invalid data returns `ErrInvalid`, and data above the limits returns `ErrLimit`. Check them with `errors.Is`. A value that does not fit the requested type returns `*UnmarshalTypeError`.",
+      "quickstart": "[Quickstart](/quickstart#go) has a complete API with Docker."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Examples in JSON and ROJSON, byte by byte",
+  "description": "Tables, documents and an image in JSON and in ROJSON, byte by byte. Select any part of a file to see what it holds and edit the data to compare sizes.",
+  "heading": "Examples, byte by byte",
+  "intro": "The left side shows the JSON. The right side shows the same data in ROJSON, uncompressed so that you can read it. Field names are in orange and numbers in blue. Select any part to see what it holds.",
+  "sections": {
+    "people": { "title": "Five people", "text": "JSON writes fifteen names. ROJSON writes three." },
+    "orders": { "title": "Orders", "text": "Nested objects and lists also become columns. Dates are stored as numbers. Only some orders have `coupon`, so that column starts with a bitmap of the orders that lack it." },
+    "sequence": { "title": "Ids in sequence", "text": "The whole column is a rule: start, step and count." },
+    "image": { "title": "Image" },
+    "glossary": { "title": "Glossary", "text": "Each term has a list called `see`. All the lists are stored in one column, with the number of items of each one." },
+    "recipe": { "title": "Recipe", "text": "The ingredients form a small table: `name`, `qty` and `unit` are written once each." },
+    "weather-station": { "title": "Weather station", "text": "These are different objects, one inside the other. The type byte ends each name, so there are no quotes, colons or commas." },
+    "calendar": { "title": "Calendar with breaks", "text": "Each break is a `null` in the list: one bit per item says which ones are null. Some events have no `room`, and a second bitmap records that." },
+    "settings": { "title": "Settings", "text": "This file has many different names and almost no repetition." }
+  }
+}

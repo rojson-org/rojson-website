@@ -1,0 +1,46 @@
+{
+  "title": "Ruby library: installation and reference",
+  "description": "How to install ROJSON in Ruby with Bundler. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "Ruby",
+  "intro": "The gem has no dependencies and needs Ruby 3.2 or later. `ROJSON.generate` writes and `ROJSON.parse` reads, as in the `json` library.",
+  "sections": {
+    "install": { "title": "Install" },
+    "usage": { "title": "Usage", "files": "Files" },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Option", "What it does"],
+        "rows": [
+          ["`compress: false`", "Writes without compression. By default, it compresses when the result is smaller."],
+          ["`symbolize_names: true`", "Returns the keys as symbols."],
+          ["`fields: [...]`", "Opens only these fields."],
+          ["`max_values:`, `max_bytes:`", "Limits when opening."]
+        ]
+      },
+      "limits": "The default limits depend on the size of the input. See [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "You get back"],
+        "rows": [
+          ["`Integer`", "`Integer`, up to 4,300 digits"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["`String` in UTF-8, `Symbol`", "`String`"],
+          ["`String` in `Encoding::BINARY`, such as the one from `File.binread`", "`String` in `Encoding::BINARY`"],
+          ["`Time`, `DateTime`, `Date`", "`String` in ISO 8601"],
+          ["`Array`, `Set`", "`Array`"],
+          ["`Hash`, `Struct`, `Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "The strings you read are frozen, because a repeated value is a single object. To change one, call `dup` first."
+    },
+    "errors": {
+      "title": "Errors",
+      "text": "Invalid data and data above the limits raise `ROJSON::ParserError`. A value that cannot be written raises `ROJSON::GeneratorError`. Both are subclasses of `ROJSON::Error`.",
+      "quickstart": "[Quickstart](/quickstart#ruby) has a complete API with Docker."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Библиотека для Python: установка и справочник",
+  "description": "Как установить ROJSON для Python через pip. Код для записи и чтения файлов .rojson, параметры, типы и ошибки библиотеки.",
+  "heading": "Python",
+  "intro": "Пакет называется `rojson`, его ядро скомпилировано из кода на Rust. `dumps` и `loads` принимают те же параметры, что и в модуле `json`, но работают с байтами.",
+  "sections": {
+    "install": {
+      "title": "Установка",
+      "versions": "Python от 3.10 до 3.14:",
+      "wheels": "Готовый пакет есть для Linux x86-64 с glibc 2.38 или новее. Для других систем есть [инструкция по сборке](#build)."
+    },
+    "usage": {
+      "title": "Использование",
+      "fields": "Открыть только некоторые поля",
+      "fieldsText": "Остальные поля пропускаются без декодирования.",
+      "columns": "Открыть как таблицу",
+      "columnsText": "`loads_columns` возвращает по одному списку на поле и не создаёт `dict` для каждой строки.",
+      "files": "Файлы"
+    },
+    "functions": {
+      "title": "Функции",
+      "table": {
+        "head": ["Функция", "Что делает"],
+        "rows": [
+          ["`dumps(obj, *, default, skipkeys, allow_nan, sort_keys, compress, cls)`", "Возвращает `bytes`. Параметры и их значения по умолчанию те же, что в `json.dumps`, и добавлен `compress=True`: он сжимает данные, если результат получается меньше."],
+          ["`loads(data, *, fields, typed, max_values, max_bytes, ...)`", "Возвращает данные. Принимает `bytes`, `bytearray` и `memoryview`, а также функции преобразования из `json.loads`: `object_hook`, `object_pairs_hook`, `parse_float`, `parse_int`, `parse_constant` и `cls`. `fields` применяется к самому внешнему объекту или списку объектов."],
+          ["`loads_columns(data, *, fields, typed, max_values, max_bytes)`", "Открывает список объектов как `{field: [values]}`. Вместо отсутствующего поля возвращается `None`."],
+          ["`dump(obj, fp, ...)`, `load(fp, ...)`", "Как `dumps` и `loads`, но с файлом, открытым в двоичном режиме."],
+          ["`StreamWriter(fp, batch=1000)`, `StreamReader(fp)`", "Записывают и читают поток записей."],
+          ["`image(data, *, quality=None, format=\"webp\", max_pixels=25000000)`", "Возвращает изображение, которое занимает меньше байтов. Принимает PNG, JPEG, WebP, AVIF, GIF и BMP. Если пикселей больше, чем `max_pixels`, возвращает то же изображение. Нужен Pillow."],
+          ["`pack(obj, store, *, known=None, min_size=1024)`, `unpack(data, store)`", "Записывают и читают документ, в котором крупное содержимое передаётся по хешу. С недостающим содержимым работают `pack_blobs(hashes, store)` и `add_blobs(data, store)`."],
+          ["`BlobDir(path, max_bytes=None)`", "Папка, в которой хранится содержимое, передаваемое по хешу."],
+          ["`pointer(doc, path[, default])`", "Возвращает значение по JSON Pointer."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Создают и применяют JSON Patch."],
+          ["`merge_diff(a, b)`, `merge_patch(doc, changes)`", "Создают и применяют JSON Merge Patch."],
+          ["`schema(data)`", "Возвращает JSON Schema, которая описывает данные."],
+          ["`ROJSONEncoder`, `ROJSONDecoder`", "Классы, от которых можно наследовать свои и передавать их в `cls`."]
+        ]
+      },
+      "examples": "Примеры есть на странице [«Функции»](/functions)."
+    },
+    "types": {
+      "title": "Типы",
+      "table": {
+        "head": ["Вы записываете", "Вы получаете", "С typed=True"],
+        "rows": [
+          ["`None`, `bool`, `int`, `float`, `str`, `list`, `dict`", "то же значение и тот же тип; `int` длиной до 4300 цифр", "так же"],
+          ["`bytes`, `bytearray`, `memoryview`", "`bytes`", "так же"],
+          ["`tuple`", "`list`", "так же"],
+          ["`datetime`, `date`", "`str` в формате ISO 8601", "`datetime`, `date`"],
+          ["`UUID`", "`str`", "`UUID`"],
+          ["`Enum`", "значение элемента", "так же"],
+          ["dataclass", "`dict`", "так же"],
+          ["ключ типа `int`, `float`, `bool` или `None`", "`str`, как в `json.dumps`", "так же"]
+        ]
+      },
+      "typed": "С `typed=True` преобразуется и текст, который точно совпадает по форме с датой или UUID, даже если он был записан как `str`. Если датами являются только некоторые тексты в колонке, вся колонка остаётся текстом.",
+      "others": "Для других типов передайте функцию в `default` или класс в `cls`:"
+    },
+    "errors": {
+      "title": "Ошибки и лимиты",
+      "items": [
+        "Некорректные или повреждённые данные вызывают `rojson.ROJSONDecodeError`, подкласс `ValueError`.",
+        "Неподдерживаемый тип вызывает `TypeError`.",
+        "Данные, в которых больше 128 уровней или есть циклическая ссылка, вызывают `ValueError`."
+      ],
+      "limits": "Значения `max_values` и `max_bytes` по умолчанию зависят от размера входных данных. Подробнее в разделе [«Лимиты»](/security#limits)."
+    },
+    "cli": {
+      "title": "Командная строка",
+      "convert": "`convert` никогда не перезаписывает существующий файл. Команда отклоняет JSON, в котором поле повторяется в одном объекте, потому что при преобразовании данные потерялись бы. Файл `.jsonl` становится потоком."
+    },
+    "build": {
+      "title": "Сборка",
+      "text": "Нужны Rust 1.85 или новее и компилятор C. В активном виртуальном окружении, внутри папки `python/`:"
+    }
+  }
+}

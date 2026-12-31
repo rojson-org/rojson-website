@@ -1,0 +1,17 @@
+{
+  "title": "Exemples en JSON et ROJSON, octet par octet",
+  "description": "Des tableaux, des documents et une image en JSON et en ROJSON, octet par octet. Sélectionnez une partie du fichier pour voir ce qu'elle contient.",
+  "heading": "Exemples, octet par octet",
+  "intro": "Le JSON est affiché à gauche. Les mêmes données en ROJSON sont à droite, sans compression pour rester lisibles. Les noms de champ sont en orange et les nombres en bleu. Sélectionnez un segment pour voir ce qu'il contient.",
+  "sections": {
+    "people": { "title": "Cinq personnes", "text": "JSON écrit quinze noms. ROJSON en écrit trois." },
+    "orders": { "title": "Commandes", "text": "Les objets et les listes imbriqués deviennent aussi des colonnes. Les dates sont stockées sous forme de nombres. Seules certaines commandes ont un `coupon` : cette colonne commence donc par un bitmap des commandes qui n'en ont pas." },
+    "sequence": { "title": "Ids consécutifs", "text": "La colonne entière est une règle : début, pas et nombre de valeurs." },
+    "image": { "title": "Image" },
+    "glossary": { "title": "Glossaire", "text": "Chaque terme a une liste nommée `see`. Toutes les listes sont stockées dans une seule colonne, avec le nombre d'éléments de chacune." },
+    "recipe": { "title": "Recette", "text": "Les ingrédients forment un petit tableau : `name`, `qty` et `unit` ne sont écrits qu'une seule fois chacun." },
+    "weather-station": { "title": "Station météo", "text": "Ce sont des objets différents, imbriqués les uns dans les autres. L'octet de type termine chaque nom : il n'y a donc ni guillemets, ni deux-points, ni virgules." },
+    "calendar": { "title": "Agenda avec pauses", "text": "Chaque pause est un `null` dans la liste : un bit par élément indique lesquels sont null. Certains événements n'ont pas de `room`, ce qu'indique un second bitmap." },
+    "settings": { "title": "Configuration", "text": "Ce fichier contient beaucoup de noms différents et presque aucune répétition." }
+  }
+}

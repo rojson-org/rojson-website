@@ -1,0 +1,78 @@
+{
+  "title": "Python ライブラリ：インストールとリファレンス",
+  "description": "Python で ROJSON を pip からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "Python",
+  "intro": "パッケージ名は `rojson` で、コアは Rust からコンパイルされています。`dumps` と `loads` は、`json` モジュールと同じオプションを受け取りますが、バイト列を扱います。",
+  "sections": {
+    "install": {
+      "title": "インストール",
+      "versions": "Python 3.10 から 3.14 に対応しています：",
+      "wheels": "glibc 2.38 以降の Linux x86-64 向けに、ビルド済みパッケージがあります。その他のシステムでは、[ビルド方法](#build)をご覧ください。"
+    },
+    "usage": {
+      "title": "使い方",
+      "fields": "一部のフィールドだけを開く",
+      "fieldsText": "他のフィールドは、デコードせずに読み飛ばします。",
+      "columns": "表として開く",
+      "columnsText": "`loads_columns` は、行ごとに `dict` を作らず、フィールドごとに 1 つのリストを返します。",
+      "files": "ファイル"
+    },
+    "functions": {
+      "title": "関数",
+      "table": {
+        "head": ["関数", "動作"],
+        "rows": [
+          ["`dumps(obj, *, default, skipkeys, allow_nan, sort_keys, compress, cls)`", "`bytes` を返します。オプションとデフォルトは `json.dumps` と同じです。加えて `compress=True` があり、結果が小さくなる場合に圧縮します。"],
+          ["`loads(data, *, fields, typed, max_values, max_bytes, ...)`", "データを返します。`bytes`、`bytearray`、`memoryview` と、`json.loads` のフック `object_hook`、`object_pairs_hook`、`parse_float`、`parse_int`、`parse_constant`、`cls` を受け取ります。`fields` は、最も外側のオブジェクト、またはオブジェクトのリストに適用されます。"],
+          ["`loads_columns(data, *, fields, typed, max_values, max_bytes)`", "オブジェクトのリストを `{field: [values]}` として開きます。存在しないフィールドは `None` になります。"],
+          ["`dump(obj, fp, ...)`、`load(fp, ...)`", "`dumps` と `loads` と同じ処理を、バイナリモードで開いたファイルに対して行います。"],
+          ["`StreamWriter(fp, batch=1000)`、`StreamReader(fp)`", "レコードのストリームを読み書きします。"],
+          ["`image(data, *, quality=None, format=\"webp\", max_pixels=25000000)`", "画像をより少ないバイト数にして返します。PNG、JPEG、WebP、AVIF、GIF、BMP を受け取ります。`max_pixels` を超える場合は、同じ画像を返します。Pillow が必要です。"],
+          ["`pack(obj, store, *, known=None, min_size=1024)`、`unpack(data, store)`", "大きな内容をハッシュで送るドキュメントを読み書きします。足りない内容は `pack_blobs(hashes, store)` と `add_blobs(data, store)` で処理します。"],
+          ["`BlobDir(path, max_bytes=None)`", "ハッシュで送られる内容を保存するフォルダーです。"],
+          ["`pointer(doc, path[, default])`", "JSON Pointer が指す値を返します。"],
+          ["`diff(a, b)`、`patch(doc, operations)`", "JSON Patch を作成し、適用します。"],
+          ["`merge_diff(a, b)`、`merge_patch(doc, changes)`", "JSON Merge Patch を作成し、適用します。"],
+          ["`schema(data)`", "データの構造を記述する JSON Schema を返します。"],
+          ["`ROJSONEncoder`、`ROJSONDecoder`", "継承して `cls` に渡すためのクラスです。"]
+        ]
+      },
+      "examples": "使用例は[関数](/functions)のページにあります。"
+    },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "読み込んだ値", "typed=True の場合"],
+        "rows": [
+          ["`None`、`bool`、`int`、`float`、`str`、`list`、`dict`", "同じ値と型。`int` は 4300 桁まで", "同じ"],
+          ["`bytes`、`bytearray`、`memoryview`", "`bytes`", "同じ"],
+          ["`tuple`", "`list`", "同じ"],
+          ["`datetime`、`date`", "ISO 8601 形式の `str`", "`datetime`、`date`"],
+          ["`UUID`", "`str`", "`UUID`"],
+          ["`Enum`", "メンバーの値", "同じ"],
+          ["dataclass", "`dict`", "同じ"],
+          ["`int`、`float`、`bool`、`None` のキー", "`json.dumps` と同じく `str`", "同じ"]
+        ]
+      },
+      "typed": "`typed=True` を指定すると、日付や UUID の形式に正確に一致するテキストは、`str` として書き込まれたものでも変換されます。列の一部のテキストだけが日付の場合、その列はテキストのままです。",
+      "others": "その他の型には、`default` に関数を渡すか、`cls` にクラスを渡します："
+    },
+    "errors": {
+      "title": "エラーと上限",
+      "items": [
+        "無効なデータや破損したデータでは、`ValueError` のサブクラスである `rojson.ROJSONDecodeError` が発生します。",
+        "対応していない型では `TypeError` が発生します。",
+        "128 階層を超えるデータや、循環参照を含むデータでは `ValueError` が発生します。"
+      ],
+      "limits": "`max_values` と `max_bytes` のデフォルトは、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。"
+    },
+    "cli": {
+      "title": "コマンドライン",
+      "convert": "`convert` は既存のファイルを上書きしません。同じオブジェクト内でフィールドが重複する JSON は、変換するとデータが失われるため拒否します。`.jsonl` ファイルはストリームになります。"
+    },
+    "build": {
+      "title": "ビルド",
+      "text": "Rust 1.85 以降と C コンパイラーが必要です。仮想環境を有効にし、`python/` フォルダー内で実行します："
+    }
+  }
+}

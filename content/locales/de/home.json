@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON: Daten in .rojson-Dateien speichern und übertragen",
+  "description": "ROJSON speichert und überträgt Daten in .rojson-Dateien. Jeder Feldname wird nur einmal geschrieben, und es lassen sich nur die benötigten Felder öffnen.",
+  "heading": "Daten in Spalten, jeder Feldname nur einmal",
+  "intro": "ROJSON speichert und überträgt Daten in `.rojson`-Dateien. Das Format nimmt Tabellen, verschachtelte Objekte, Datumswerte und Bilder auf, und es lassen sich nur die benötigten Felder öffnen.",
+  "actions": [["Erste Schritte", "/quickstart"], ["Eigenes JSON umwandeln", "#converter"]],
+  "story": {
+    "names": "geschriebene Feldnamen",
+    "steps": [
+      { "title": "JSON wiederholt die Namen", "text": "Das sind 180 Datensätze mit 4 Feldern. Jeder Datensatz enthält die 4 Namen erneut." },
+      { "title": "ROJSON schreibt jeden Namen einmal", "text": "Der Name steht oben in seiner Spalte. Die Werte eines Feldes bleiben zusammen, in der ursprünglichen Reihenfolge." },
+      { "title": "Gleiche Werte nur einmal", "text": "Wiederholte Texte kommen in ein Wörterbuch. Aus den IDs wird eine Regel: bei 1 beginnen und 1 addieren, 180-mal." },
+      { "title": "Nur ein Feld öffnen", "text": "Um nur das Alter zu lesen, überspringt das Programm die anderen Spalten." },
+      { "title": "Die Datei wird kleiner", "text": "30.000 verschachtelte Bestellungen in drei Dateien. Die Fläche jedes Quadrats entspricht der Größe der Datei." }
+    ]
+  },
+  "converter": {
+    "title": "Dieselben Daten in beiden Formaten",
+    "text": "Das JSON lässt sich bearbeiten. Daneben steht, wie es in ROJSON aussieht."
+  },
+  "figures": {
+    "title": "30.000 Bestellungen, in Python",
+    "size": "weniger Platz als JSON mit zlib: {rojson} und {json}",
+    "read": "Verhältnis der Zeiten, um alles zu lesen: {json} mit orjson und zlib, {rojson} mit ROJSON",
+    "write": "Verhältnis der Zeiten zum Schreiben: {json} mit orjson und zlib, {rojson} mit ROJSON",
+    "more": "Die Bestellungen sind verschachtelt. Andere Formate und Daten stehen unter [Performance](/performance)."
+  },
+  "differences": {
+    "title": "Unterschiede zu JSON",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["Viele ähnliche Datensätze", "wiederholt die Namen", "schreibt jeden Namen einmal"],
+        ["Mit bloßem Auge lesen und bearbeiten", "ja", "braucht ein Werkzeug"],
+        ["Nur einige Felder öffnen", "liest alles", "überspringt die anderen Felder"],
+        ["Bild oder Datei in den Daten", "Base64-Text, 33 % größer", "Bytes"],
+        ["Ganzzahl über 2^53", "kann an Genauigkeit verlieren", "exakt"],
+        ["Doppeltes Feld in einem Objekt", "hängt vom Parser ab", "wird abgelehnt"],
+        ["Beschädigte Datei", "kann unbemerkt bleiben", "wird per CRC-32 erkannt"],
+        ["Verfügbar in", "jeder Sprache", "PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ und Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "Im Code",
+    "reference": "Installation und Referenz für {language}",
+    "more": "Es gibt auch eine Rust-Bibliothek und ein Testkit, um eine Bibliothek in einer anderen Sprache zu schreiben. Siehe [Sprachen](/languages). Unter [Erste Schritte](/quickstart) steht eine vollständige API mit Docker."
+  }
+}

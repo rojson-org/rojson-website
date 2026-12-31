@@ -1,0 +1,36 @@
+{
+  "title": "ROJSON",
+  "description": "ROJSON 使用 .rojson 文件存储和传输数据。每个字段名只写一次，也可以只读取所需的字段。",
+  "skipToContent": "跳到正文",
+  "openMenu": "菜单",
+  "closeMenu": "关闭",
+  "mainMenu": "主菜单",
+  "language": "网站语言",
+  "menu": {
+    "/": "首页",
+    "/quickstart": "快速开始",
+    "/format": "格式",
+    "/functions": "函数",
+    "/examples": "示例",
+    "/languages": "语言",
+    "/performance": "性能"
+  },
+  "footer": {
+    "version": "ROJSON {series}",
+    "description": "以 `.rojson` 文件保存数据，适用于 PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++ 和 Rust。[规范](/format) [安全](/security) [品牌](/brand)",
+    "sourceCode": "源代码"
+  },
+  "playMotion": "播放动画",
+  "stopMotion": "停止动画",
+  "copy": "复制",
+  "copied": "已复制",
+  "selected": "已选择",
+  "backToTop": "返回顶部",
+  "onThisPage": "本页内容",
+  "package": "{registry} 上的 {package}",
+  "programmingLanguage": "编程语言",
+  "notFound": {
+    "title": "页面不存在",
+    "text": "此地址不存在。请前往[首页](/)。"
+  }
+}

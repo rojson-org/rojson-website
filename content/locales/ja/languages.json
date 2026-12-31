@@ -1,0 +1,46 @@
+{
+  "title": "PHP、Python、Node.js、Java などのライブラリ",
+  "description": "PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++、Rust のライブラリと、他の言語で作る方法。",
+  "heading": "言語",
+  "intro": "ある言語で書き込んだ `.rojson` ファイルは、他のどの言語でも開けます。PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++、Rust のライブラリがあります。他の言語のライブラリは、テストキットで検証できます。",
+  "sections": {
+    "libraries": {
+      "title": "ライブラリ",
+      "head": ["言語", "パッケージ", "要件", "用途"],
+      "rows": {
+        "php": { "name": "PHP", "requires": "PHP 8.1 と zlib", "use": "汎用、依存関係なし" },
+        "extension": { "name": "PHP 拡張", "requires": "拡張を読み込める PHP 8.1", "use": "同じ関数、Rust からコンパイル" },
+        "python": { "name": "Python", "requires": "Python 3.10", "use": "汎用、Rust からコンパイル" },
+        "javascript": { "name": "JavaScript と Node.js", "requires": "Node.js 22 または現行のブラウザー", "use": "汎用、依存関係なし、TypeScript の型定義つき" },
+        "java": { "name": "Java", "requires": "Java 17", "use": "汎用、依存関係なし、Kotlin でも使用可" },
+        "dotnet": { "name": ".NET", "requires": ".NET 8", "use": "汎用、依存関係なし" },
+        "go": { "name": "Go", "requires": "Go 1.23", "use": "汎用、標準ライブラリのみ" },
+        "ruby": { "name": "Ruby", "requires": "Ruby 3.2", "use": "汎用、依存関係なし" },
+        "dart": { "name": "Dart と Flutter", "requires": "Dart 3.3", "use": "アプリ、サーバー、Web、依存関係なし" },
+        "swift": { "name": "Swift", "requires": "Swift 5.9、iOS 15、macOS 12 または Linux", "use": "アプリ、システムの zlib を使用" },
+        "cpp": { "name": "C と C++", "requires": "C11 または C++17 と zlib", "use": "汎用" },
+        "rust": { "name": "Rust", "requires": "Rust 1.82 と C コンパイラー", "use": "汎用、Python と PHP のパッケージのコア" }
+      },
+      "reference": ["Python リファレンス実装", "`rojson_ref.py`", "標準ライブラリのみ", "フォーマットの学習用、低速"],
+      "examples": "[クイックスタート](/quickstart)には、サーバー、クライアント、Docker を含む完全な例が言語ごとにあります。"
+    },
+    "rust": {
+      "title": "Rust",
+      "write": "`Builder` は、途中で `Value` を作らずに列を直接書き込みます：",
+      "read": "`Document` は、オブジェクトを組み立てずに列を読み込みます："
+    },
+    "new-language": {
+      "title": "他の言語で作る",
+      "tab": "他の言語",
+      "needs": "その言語に UTF-8、64 ビット浮動小数点数、CRC-32、deflate と、テストの実行に使う JSON パーサーが必要です。次の順序で進められます：",
+      "steps": [
+        "[プリミティブ](/format#primitives)の `varint`、`zigzag`、`uints` を読みます。",
+        "圧縮なしで、列の型を 1 つずつ処理するリーダーを書きます。",
+        "[conformance.json](/conformance.json) の `valid` のケースを実行します。各ケースには、JSON と 16 進数の ROJSON があります。",
+        "`invalid` のケースを実行します。どのケースも、クラッシュではなく、処理されたエラーで失敗する必要があります。",
+        "ライターを書きます。データが同じ内容で戻るなら、どの型を選んでもかまいません。最初はテキスト、整数、浮動小数点数、リスト、オブジェクトだけで十分です。"
+      ],
+      "kit": "有効なケースは {valid} 件、無効なケースは {invalid} 件です。このページのライブラリは、ほかに 2 つのテストにも合格しています。1 つは、他のライブラリが書き込んだランダムなドキュメントを開くテストです。もう 1 つは、破損したファイルに対して、受け入れるものと拒否するものがすべてのライブラリで一致することを確かめるテストです。"
+    }
+  }
+}

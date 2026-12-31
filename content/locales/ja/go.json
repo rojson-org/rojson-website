@@ -1,0 +1,48 @@
+{
+  "title": "Go ライブラリ：インストールとリファレンス",
+  "description": "Go で ROJSON を go get からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "Go",
+  "intro": "このパッケージは標準ライブラリだけを使い、Go 1.23 以降が必要です。`encoding/json` と同じように、`Marshal` で書き込み、`Unmarshal` で読み込みます。",
+  "sections": {
+    "install": { "title": "インストール" },
+    "usage": {
+      "title": "使い方",
+      "tags": "フィールドに `rojson` タグがない場合は、`json` タグを使います。読み込み時は、大文字と小文字を含めて名前が完全に一致する必要があります。",
+      "untyped": "構造体を使わない場合"
+    },
+    "options": {
+      "title": "オプション",
+      "table": {
+        "head": ["オプション", "動作"],
+        "rows": [
+          ["`Compress(false)`", "圧縮せずに書き込みます。デフォルトでは、結果が小さくなる場合に圧縮します。"],
+          ["`Fields(\"id\", \"total\")`", "指定したフィールドだけを開きます。"],
+          ["`DisallowUnknownFields()`", "構造体にないフィールドを拒否します。"],
+          ["`MaxValues(n)`、`MaxBytes(n)`", "開くときの上限です。"]
+        ]
+      },
+      "limits": "デフォルトの上限は、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。"
+    },
+    "streaming": { "title": "ストリームの読み書き", "tab": "ストリーム" },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "any に読み込んだ値", "構造体で使う型"],
+        "rows": [
+          ["整数", "`int64`、64 ビットを超える場合は `*big.Int`", "値が収まる任意の整数型"],
+          ["`float64`、`float32`", "`float64`", "`float64`、`float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "ISO 8601 形式の `string`", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["スライス", "`[]any`", "`[]T`"],
+          ["構造体、マップ", "`map[string]any`", "構造体、マップ"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "エラー",
+      "text": "無効なデータでは `ErrInvalid`、上限を超えたデータでは `ErrLimit` が返ります。`errors.Is` で判定してください。要求した型に収まらない値では `*UnmarshalTypeError` が返ります。",
+      "quickstart": "[クイックスタート](/quickstart#go)には、Docker で動く完全な API の例があります。"
+    }
+  }
+}

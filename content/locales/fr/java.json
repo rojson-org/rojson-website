@@ -1,0 +1,36 @@
+{
+  "title": "Bibliothèque Java : installation et référence",
+  "description": "Comment installer ROJSON en Java avec Maven ou Gradle. Du code pour écrire et lire des fichiers .rojson, avec les options, les types et les erreurs.",
+  "heading": "Java",
+  "intro": "La bibliothèque n'a aucune dépendance et nécessite Java 17 ou plus récent. Elle écrit et lit des records, des classes, des maps et des listes.",
+  "sections": {
+    "install": { "title": "Installation", "maven": "Avec Maven :", "gradle": "Avec Gradle :" },
+    "usage": { "title": "Utilisation", "untyped": "Sans classe" },
+    "options": { "title": "Champs et limites", "limits": "Les limites par défaut dépendent de la taille de l'entrée. Voir [Limites](/security#limits)." },
+    "streaming": { "title": "Écrire et lire un flux", "tab": "Flux" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["Vous écrivez", "Sans classe, vous obtenez", "Dans un record, utilisez"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "tout type entier capable de contenir la valeur"],
+          ["`BigInteger`", "`BigInteger`, ou `Long` si la valeur y tient", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double` ; rejeté si des chiffres devaient être perdus", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "le type d'origine"],
+          ["dates `java.time`", "`String` en ISO 8601", "le type d'origine"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["listes et tableaux", "`List<Object>`", "`List`, `Set`, tableau"],
+          ["`Map`, record, classe avec getters", "`Map<String, Object>`", "`Map`, record, classe avec setters"],
+          ["`Optional`", "la valeur ou `null`", "`Optional`"]
+        ]
+      },
+      "missing": "Un champ absent du document devient `null`, 0 ou `false`. Un champ en trop est ignoré.",
+      "decimals": "Les zéros finaux d'un `BigDecimal` ne sont pas stockés : 59.90 revient sous la forme 59.9. La valeur est la même, mais `equals` distingue les deux. Comparez-les avec `compareTo`."
+    },
+    "errors": {
+      "title": "Erreurs",
+      "text": "Des données invalides, des données au-delà d'une limite ou une valeur incompatible avec le type demandé lèvent `RojsonException`, une exception non vérifiée (unchecked). Les temps figurent dans [Performances](/performance)."
+    }
+  }
+}

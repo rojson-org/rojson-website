@@ -1,0 +1,46 @@
+{
+  "title": ".NET ライブラリ：インストールとリファレンス",
+  "description": ".NET で ROJSON を NuGet からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": ".NET",
+  "intro": "このライブラリは C# で書かれています。依存関係はなく、.NET 8 以降が必要です。`Serialize` で書き込み、`Deserialize` で読み込みます。",
+  "sections": {
+    "install": { "title": "インストール" },
+    "usage": { "title": "使い方", "untyped": "クラスを使わない場合" },
+    "network": { "title": "HTTP での送受信" },
+    "options": {
+      "title": "オプション",
+      "table": {
+        "head": ["RojsonOptions のプロパティ", "動作"],
+        "rows": [
+          ["`Compress`", "結果が小さくなる場合に圧縮します。デフォルトで有効です。"],
+          ["`CamelCase`", "`CreatedAt` を `createdAt` として書き込みます。読み込み時は、大文字と小文字を区別しません。"],
+          ["`Fields`", "指定したフィールドだけを開きます。ここでは、名前がファイル内のものと完全に一致する必要があります。"],
+          ["`MaxValues`、`MaxBytes`", "開くときの上限です。デフォルトは入力のサイズによって決まります。[上限](/security#limits)をご覧ください。"]
+        ]
+      }
+    },
+    "streaming": { "title": "ストリームの読み書き", "tab": "ストリーム" },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "クラスなしで読み込んだ値", "クラスで使う型"],
+        "rows": [
+          ["整数", "`long`、64 ビットを超える場合は `BigInteger`", "値が収まる任意の整数型"],
+          ["`double`、`float`", "`double`", "`double`、`float`、`decimal`"],
+          ["`decimal`", "`double`。桁が失われる場合は拒否", "`decimal`"],
+          ["`string`、`enum`、`Guid`", "`string`", "元の型"],
+          ["`DateTime`、`DateTimeOffset`、`DateOnly`", "ISO 8601 形式の `string`", "元の型"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["リストと配列", "`List<object?>`", "`List<T>`、`T[]`、`HashSet<T>`"],
+          ["辞書、レコード、クラス、匿名型", "`Dictionary<string, object?>`", "辞書、レコード、クラス"],
+          ["`JsonDocument`、`JsonElement`、`JsonNode`", "その内容", "内容に合う型"]
+        ]
+      },
+      "attributes": "このライブラリは、`System.Text.Json` の属性 `[JsonPropertyName]` と `[JsonIgnore]` に従います。"
+    },
+    "errors": {
+      "title": "エラー",
+      "text": "無効なデータ、上限を超えたデータ、要求した型に収まらない値では、`RojsonException` がスローされます。処理時間は[パフォーマンス](/performance)にあります。"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "C 和 C++ 库：安装与参考",
+  "description": "如何使用 vcpkg 或 Conan 在 C 和 C++ 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "C 和 C++",
+  "intro": "该库需要 C11 或 C++17，以及 `zlib`。在 C++ 中，`rojson::encode` 用于写入，`rojson::decode` 用于读取。在 C 中，`rojson_parse` 用于读取。",
+  "sections": {
+    "install": { "title": "安装", "conan": "Conan，conanfile.txt", "vcpkg": "vcpkg", "cmake": "CMake" },
+    "usage": {
+      "title": "用法",
+      "untyped": "不使用结构体",
+      "c": "在 C 中",
+      "ownership": "在 C 中，值归文档所有，在调用 `rojson_free` 之前有效。多个线程可以同时读取同一个文档。"
+    },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["C++", "C", "作用"],
+        "rows": [
+          ["`encode_options::compress`", "`compression`", "压缩后更小时才压缩。默认开启。"],
+          ["`decode_options::fields`", "`fields`, `field_count`", "只读取这些字段。"],
+          ["`decode_options::max_values`, `max_bytes`", "`max_values`, `max_bytes`", "打开时的限制。"]
+        ]
+      },
+      "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。写入和读取流请使用 `rojson::stream_writer` 和 `rojson::stream_reader`。"
+    },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["数据", "C++", "C"],
+        "rows": [
+          ["整数", "`std::int64_t`、`std::uint64_t`；超出 64 位时为 `rojson::bigint`", "`rojson_as_int64`, `rojson_as_uint64`, `rojson_as_bigint`"],
+          ["浮点数", "`double`", "`rojson_as_double`"],
+          ["UTF-8 文本", "`std::string`", "`rojson_as_string`"],
+          ["字节", "`rojson::bytes`", "`rojson_as_bytes`"],
+          ["列表", "`std::vector<T>`", "`rojson_at`"],
+          ["对象", "使用 `ROJSON_DEFINE_TYPE` 的结构体，或 `rojson::value`", "`rojson_get`"]
+        ]
+      },
+      "order": "在 `rojson::value` 中，字段按字母顺序排列。在 C 中，字段保持原有顺序。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "在 C++ 中，错误类型派生自 `rojson::error`，后者是一种 `std::runtime_error`。在 C 中，函数返回 `NULL` 并填写 `rojson_error`。",
+      "quickstart": "[快速开始](/quickstart#cpp)中有使用 Docker 的完整客户端。"
+    }
+  }
+}

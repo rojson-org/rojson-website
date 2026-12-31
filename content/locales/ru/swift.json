@@ -1,0 +1,44 @@
+{
+  "title": "Библиотека для Swift: установка и справочник",
+  "description": "Как установить ROJSON для Swift через Swift Package Manager. Код для записи и чтения файлов .rojson, параметры, типы и ошибки библиотеки.",
+  "heading": "Swift",
+  "intro": "Пакету нужен Swift 5.9 или новее. Он работает на iOS 15, macOS 12, tvOS 15, watchOS 8, visionOS 1 и Linux. `RojsonEncoder` записывает, а `RojsonDecoder` читает те же типы `Codable`, которые работают с `JSONEncoder`.",
+  "sections": {
+    "install": { "title": "Установка", "linux": "В Linux для сборки нужен пакет `zlib1g-dev`." },
+    "usage": { "title": "Использование", "untyped": "Без структуры" },
+    "options": {
+      "title": "Параметры",
+      "table": {
+        "head": ["Параметр", "Что делает"],
+        "rows": [
+          ["`RojsonEncoder(compresses: false)`", "Записывает без сжатия. По умолчанию данные сжимаются, если результат получается меньше."],
+          ["`RojsonDecoder(fields: [...])`", "Открывает только эти поля."],
+          ["`RojsonDecoder(maxValues:maxBytes:)`", "Лимиты при открытии."]
+        ]
+      },
+      "limits": "Лимиты по умолчанию зависят от размера входных данных. Подробнее в разделе [«Лимиты»](/security#limits)."
+    },
+    "streaming": { "title": "Запись и чтение потока", "tab": "Потоки", "network": "С `URLSession.bytes` используйте `RojsonAsyncRecords`." },
+    "types": {
+      "title": "Типы",
+      "table": {
+        "head": ["Вы записываете", "В RojsonValue вы получаете"],
+        "rows": [
+          ["целые числа", "`integer` или `bigInteger`, если число не помещается в 64 бита"],
+          ["`Double`, `Float`", "`double`"],
+          ["`String`", "`string`"],
+          ["`Date`", "`string` в формате ISO 8601, с микросекундами"],
+          ["`Data`", "`bytes`"],
+          ["`Array`", "`array`"],
+          ["структура, `Dictionary`", "`object`, поля идут в том порядке, в котором были записаны"]
+        ]
+      },
+      "codable": "В типе `Codable` каждое значение возвращается в исходном типе. Число, которое потеряло бы точность, отклоняется."
+    },
+    "errors": {
+      "title": "Ошибки",
+      "text": "Некорректные данные и превышение лимитов вызывают ошибку `RojsonError`. Данные, которые не соответствуют запрошенному типу, вызывают `DecodingError`, как в `JSONDecoder`.",
+      "quickstart": "На странице [«Быстрый старт»](/quickstart#swift) есть полный пример клиента с Docker."
+    }
+  }
+}

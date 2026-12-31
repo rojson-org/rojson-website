@@ -1,0 +1,43 @@
+{
+  "title": "Functions and their JSON equivalents",
+  "description": "ROJSON functions in Python and JavaScript, next to their JSON equivalents: read a value by its path, compare documents, send only the changes and read streams.",
+  "heading": "Functions",
+  "intro": "Besides writing and reading, the libraries can get one value by its path, compare documents, send only the changes, and read a stream record by record.",
+  "comparison": {
+    "title": "Side by side",
+    "table": {
+      "head": ["Task", "JSON", "ROJSON in Python", "ROJSON in JavaScript"],
+      "rows": [
+        ["Write", "`json.dumps`, `JSON.stringify`", "`dumps`", "`stringify`"],
+        ["Read", "`json.loads`, `JSON.parse`", "`loads`", "`parse`"],
+        ["File", "`json.dump`, `json.load`", "`dump`, `load`", "`stringify` and `writeFile`"],
+        ["Transform when writing", "`default`, `cls`, `replacer`", "`default`, `cls`", "`replacer`, `toJSON`"],
+        ["Transform when reading", "`object_hook`, `parse_float`, `reviver`", "the same as the `json` module", "`reviver`"],
+        ["Sort keys", "`sort_keys`", "`sort_keys`", "no, as in JSON"],
+        ["Open only some fields", "no", "`fields=`", "`fields`"],
+        ["Open as a table", "no", "`loads_columns`", "no"],
+        ["Get dates as dates", "no", "`typed=True`", "`typed: true`"],
+        ["Get a value by its path", "separate library", "`pointer`", "`pointer`"],
+        ["Compare and patch", "separate library", "`diff`, `patch`", "`diff`, `patch`, `equals`"],
+        ["Update a part", "separate library", "`merge_patch`, `merge_diff`", "`mergePatch`, `mergeDiff`"],
+        ["Read and write a stream", "JSON Lines", "`StreamWriter`, `StreamReader`", "`StreamWriter`, `readStream`"],
+        ["Avoid sending a file twice", "no", "`pack`, `unpack`", "`pack`, `unpack`"],
+        ["Make an image smaller", "separate library", "`image`", "no"],
+        ["Describe the structure", "separate library", "`schema`", "no"]
+      ]
+    },
+    "missing": "ROJSON is not text, so it has no options that change how text looks, such as `indent` and `ensure_ascii`."
+  },
+  "sections": {
+    "hooks": { "title": "Transform data", "text": "Your function receives each value and returns the one to use. In Python: `default`, `cls`, `object_hook`, `object_pairs_hook`, `parse_float`, `parse_int` and `parse_constant`. In JavaScript: `replacer`, `reviver` and `toJSON`." },
+    "types": { "title": "Dates and numbers", "text": "Dates and UUIDs come back as text. With `typed`, dates come back as dates of the language, and Python also returns `UUID`. Integers of up to 4,300 digits, `NaN` and infinity are preserved." },
+    "bytes": { "title": "Bytes", "text": "Images, files and cryptographic keys are stored as bytes. In JSON they would need base64, which is 33% larger." },
+    "image": { "title": "Smaller image", "text": "`image` returns the image in fewer bytes. Without options, every pixel stays the same. With `quality`, some detail may be lost. The result is a WebP or AVIF file. If it would not be smaller, you get the same bytes back. This function is only in the Python library and needs Pillow." },
+    "blobs": { "title": "Sending by hash", "text": "`pack` replaces each image or file with a 32-byte hash of its content. The receiver uses the copies it already stored and asks only for the missing ones. The contents are kept in a `dict` or `Map`, in a folder with `BlobDir`, or in the browser with `blobCache`. Before you answer a request, check that the person asking has access to that content." },
+    "pointer": { "title": "Pointer", "text": "`pointer` returns the value at a path inside the document. The path follows JSON Pointer, RFC 6901." },
+    "diff": { "title": "Diff", "text": "`diff` compares two documents and returns only the changes, as a JSON Patch, RFC 6902. The receiver applies them with `patch` and gets the same result. The original document is not changed." },
+    "merge": { "title": "Merge", "text": "A JSON Merge Patch, RFC 7396, updates part of a document. It holds only the new values, and null removes a field." },
+    "streaming": { "title": "Stream", "text": "A stream is written and read record by record, without keeping everything in memory. You can append to the end of the file, or read while the data arrives over the network." },
+    "schema": { "title": "Schema", "text": "`schema` describes the data as JSON Schema, which other tools can use for documentation or validation. It is only in the Python library." }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "快速入门：服务器、客户端和 Docker",
+  "description": "如何安装 ROJSON 并在 API 中使用，涵盖 PHP、Python、Node.js、TypeScript、Java、Kotlin、.NET、Go、Ruby、Dart、Swift、C++ 和 Rust，并使用 Docker。",
+  "heading": "快速开始",
+  "intro": "用每种语言实现同一个订单 API：安装包，编写服务器和客户端，然后用 Docker 运行。",
+  "accept": "服务器会读取 `Accept` 请求头。请求 `application/vnd.rojson` 的客户端会得到 ROJSON，其他客户端得到 JSON，因此现有的客户端可以继续使用。",
+  "labels": {
+    "extension": "PIE，可选扩展",
+    "image": "包含扩展的 Docker 镜像",
+    "browser": "浏览器，无需安装",
+    "typesIncluded": "npm，已包含类型",
+    "project": ".csproj 文件",
+    "xcode": "Xcode，在 Add Package Dependencies 中",
+    "libcurl": "client.cpp，使用 libcurl"
+  },
+  "frameworks": {
+    "php": "第一个文件是纯 PHP。第二个文件用 Laravel 实现相同的功能，地址为 `/api/orders`。如果项目中没有 `routes/api.php`，请运行 `php artisan install:api`。",
+    "python": "使用 FastAPI。",
+    "javascript": "使用 Express。",
+    "typescript": "使用 Express。Node.js 24 可以直接运行 `.ts` 文件，无需编译。",
+    "java": "使用 Spring Boot。",
+    "kotlin": "使用 Ktor，库与 Java 相同。",
+    "dotnet": "使用 ASP.NET Core 的 Minimal API。",
+    "go": "只使用标准库。",
+    "ruby": "第一个文件使用 Sinatra。第二个文件用 Rails 实现相同的功能。",
+    "dart": "使用 shelf。Flutter 应用只需要客户端。",
+    "rust": "使用 axum。"
+  },
+  "sections": {
+    "install": { "title": "在 {language} 中安装", "package": "包：" },
+    "code": { "title": "服务器和客户端" },
+    "server": { "title": "服务器", "text": "`GET /orders` 返回订单列表，`POST /orders` 接收订单。" },
+    "client": { "title": "客户端", "text": "它获取订单，再将其发送回去。它可以与任一语言的服务器配合使用。" },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "测试",
+      "text": "第一条命令没有请求 ROJSON，因此响应是 JSON。最后一条命令用 Python 包中的工具将文件转换为 JSON。",
+      "reference": "所有函数、类型和限制见 [{language}]({page})。"
+    }
+  }
+}

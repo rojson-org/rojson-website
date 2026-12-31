@@ -1,0 +1,46 @@
+{
+  "title": "Bibliothèques pour PHP, Python, Node.js, Java et autres",
+  "description": "Bibliothèques pour PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ et Rust, et comment en écrire une dans un autre langage.",
+  "heading": "Langages",
+  "intro": "Un fichier `.rojson` écrit dans un langage s'ouvre dans tous les autres. Il existe des bibliothèques pour PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ et Rust. Un kit de tests vérifie les bibliothèques des autres langages.",
+  "sections": {
+    "libraries": {
+      "title": "Bibliothèques",
+      "head": ["Langage", "Paquet", "Prérequis", "Usage"],
+      "rows": {
+        "php": { "name": "PHP", "requires": "PHP 8.1 avec zlib", "use": "usage général, sans dépendance" },
+        "extension": { "name": "Extension PHP", "requires": "PHP 8.1 avec extensions", "use": "les mêmes fonctions, compilées depuis Rust" },
+        "python": { "name": "Python", "requires": "Python 3.10", "use": "usage général, compilée depuis Rust" },
+        "javascript": { "name": "JavaScript et Node.js", "requires": "Node.js 22 ou un navigateur récent", "use": "usage général, sans dépendance, avec types TypeScript" },
+        "java": { "name": "Java", "requires": "Java 17", "use": "usage général, sans dépendance ; aussi pour Kotlin" },
+        "dotnet": { "name": ".NET", "requires": ".NET 8", "use": "usage général, sans dépendance" },
+        "go": { "name": "Go", "requires": "Go 1.23", "use": "usage général, bibliothèque standard uniquement" },
+        "ruby": { "name": "Ruby", "requires": "Ruby 3.2", "use": "usage général, sans dépendance" },
+        "dart": { "name": "Dart et Flutter", "requires": "Dart 3.3", "use": "applications, serveurs et web, sans dépendance" },
+        "swift": { "name": "Swift", "requires": "Swift 5.9 ; iOS 15, macOS 12 ou Linux", "use": "applications, avec la zlib du système" },
+        "cpp": { "name": "C et C++", "requires": "C11 ou C++17, avec zlib", "use": "usage général" },
+        "rust": { "name": "Rust", "requires": "Rust 1.82 et un compilateur C", "use": "usage général, et cœur des paquets Python et PHP" }
+      },
+      "reference": ["Référence Python", "`rojson_ref.py`", "la bibliothèque standard uniquement", "pour étudier le format ; lente"],
+      "examples": "La page [Prise en main](/quickstart) présente un exemple complet dans chaque langage, avec un serveur, un client et Docker."
+    },
+    "rust": {
+      "title": "Rust",
+      "write": "`Builder` écrit directement les colonnes, sans passer par une `Value` :",
+      "read": "`Document` lit les colonnes sans construire d'objets :"
+    },
+    "new-language": {
+      "title": "Écrire une bibliothèque dans un autre langage",
+      "tab": "Autre langage",
+      "needs": "Le langage doit disposer d'UTF-8, de flottants de 64 bits, de CRC-32, de deflate et d'un parseur JSON pour exécuter les tests. Vous pouvez suivre cet ordre :",
+      "steps": [
+        "Lisez les [primitives](/format#primitives) : `varint`, `zigzag` et `uints`.",
+        "Écrivez le lecteur, un type de colonne à la fois, sans compression.",
+        "Exécutez les cas `valid` de [conformance.json](/conformance.json). Chacun contient le JSON et le ROJSON en hexadécimal.",
+        "Exécutez les cas `invalid`. Chacun doit échouer avec une erreur gérée, jamais avec un plantage.",
+        "Écrivez l'encodeur. Il peut choisir n'importe quel type, du moment que les données reviennent identiques. Texte, entier, flottant, liste et objet suffisent pour commencer."
+      ],
+      "kit": "Il y a {valid} cas valides et {invalid} cas invalides. Les bibliothèques de cette page passent aussi deux autres tests. Chacune ouvre des documents aléatoires écrits par les autres. Face à des fichiers endommagés, toutes doivent accepter ou rejeter les mêmes."
+    }
+  }
+}

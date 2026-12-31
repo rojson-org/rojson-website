@@ -1,0 +1,64 @@
+{
+  "title": "Biblioteca para JavaScript e Node.js: instalação e referência",
+  "description": "Como instalar o ROJSON em JavaScript e Node.js com npm. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "JavaScript e Node.js",
+  "intro": "Sem dependências, para Node e navegador. `stringify` grava e `parse` abre, com bytes no lugar de texto.",
+  "sections": {
+    "install": {
+      "title": "Instalar",
+      "requirements": "Precisa de Node 22 ou de um navegador atual:",
+      "browser": "No navegador, sem instalar:",
+      "file": "A biblioteca é um arquivo só, [rojson.mjs](/rojson.mjs), que também pode ser copiado para o projeto."
+    },
+    "usage": { "title": "Uso" },
+    "network": {
+      "title": "Pela rede",
+      "compression": "Navegadores só compactam de forma assíncrona. Lá, `stringify` grava sem compactar, e `stringifyAsync` compacta. No Node, as duas compactam. `parse` abre as duas saídas, no Node e no navegador.",
+      "send": "Enviar",
+      "receive": "Receber"
+    },
+    "functions": {
+      "title": "Funções",
+      "table": {
+        "head": ["Função", "O que faz"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "Devolve `Uint8Array`. `replacer` é uma função ou uma lista de nomes, como em `JSON.stringify`."],
+          ["`stringifyAsync(value, replacer, { compress })`", "O mesmo, em uma promessa, e compacta também no navegador."],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "Devolve o dado. Aceita `Uint8Array`, `Buffer` e `ArrayBuffer`. `reviver` funciona como em `JSON.parse`."],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "Gravam e leem registros aos poucos. `readStream` aceita o `body` de uma resposta do `fetch`."],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "Gravam e abrem com envio por código. `packBlobs(hashes, store)` e `addBlobs(bytes, store)` respondem ao pedido do que faltou."],
+          ["`blobCache(name)`", "Guarda no navegador os conteúdos do envio por código."],
+          ["`pointer(doc, path, fallback)`", "Valor apontado por um JSON Pointer."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Geram e aplicam um JSON Patch."],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "Geram e aplicam um JSON Merge Patch."],
+          ["`equals(a, b)`", "Compara o conteúdo, sem ligar para a ordem dos campos."]
+        ]
+      },
+      "examples": "Há exemplos em [Funções](/functions)."
+    },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Volta como"],
+        "rows": [
+          ["`null`, booleano, número, texto, lista, objeto", "igual, inclusive `-0`, `NaN` e `Infinity`, que o JSON perde"],
+          ["`BigInt`", "`BigInt` se passa de `Number.MAX_SAFE_INTEGER`; senão, número"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["outros vetores, como `Float32Array`", "lista de números"],
+          ["`Date`", "texto ISO 8601, ou `Date` com `typed: true`"],
+          ["objeto com `toJSON`", "o que `toJSON` devolver"],
+          ["campo `undefined`", "nada, como no JSON; em lista, `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Erros e limites",
+      "items": [
+        "Conteúdo inválido ou corrompido lança `ROJSONError`, exportado pelo mesmo arquivo.",
+        "Função, símbolo e referência circular lançam `TypeError`. O `JSON.stringify` descarta funções e símbolos sem avisar.",
+        "O padrão de `maxValues` e `maxBytes` depende do tamanho recebido. Veja [Limites](/security#limits).",
+        "Um conteúdo binário citado em vários lugares do documento volta como o mesmo `Uint8Array` em todos."
+      ]
+    }
+  }
+}

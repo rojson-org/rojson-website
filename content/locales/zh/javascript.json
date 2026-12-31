@@ -1,0 +1,64 @@
+{
+  "title": "JavaScript 和 Node.js 库：安装与参考",
+  "description": "如何使用 npm 在 JavaScript 和 Node.js 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "JavaScript 和 Node.js",
+  "intro": "该库没有依赖，可在 Node.js 和浏览器中使用。`stringify` 用于写入，`parse` 用于读取，处理的是字节而不是文本。",
+  "sections": {
+    "install": {
+      "title": "安装",
+      "requirements": "需要 Node.js 22 或较新的浏览器：",
+      "browser": "在浏览器中，无需安装：",
+      "file": "该库只有一个文件：[rojson.mjs](/rojson.mjs)。也可以将它复制到项目中。"
+    },
+    "usage": { "title": "用法" },
+    "network": {
+      "title": "通过 HTTP 传输",
+      "compression": "浏览器只能异步压缩，因此在浏览器中 `stringify` 写入时不压缩，`stringifyAsync` 会压缩。在 Node.js 中，两者都会压缩。无论在 Node.js 还是浏览器中，`parse` 都能打开这两种结果。",
+      "send": "发送",
+      "receive": "接收"
+    },
+    "functions": {
+      "title": "函数",
+      "table": {
+        "head": ["函数", "作用"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "返回 `Uint8Array`。`replacer` 是函数或名称列表，与 `JSON.stringify` 相同。"],
+          ["`stringifyAsync(value, replacer, { compress })`", "同上，但返回 Promise。在浏览器中也会压缩。"],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "返回数据。接受 `Uint8Array`、`Buffer` 和 `ArrayBuffer`。`reviver` 的用法与 `JSON.parse` 相同。"],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "写入和读取记录流。`readStream` 接受 `fetch` 响应的 `body`。"],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "写入和读取按哈希发送大块内容的文档。`packBlobs(hashes, store)` 和 `addBlobs(bytes, store)` 用于处理缺少的内容。"],
+          ["`blobCache(name)`", "在浏览器中存储按哈希发送的内容。"],
+          ["`pointer(doc, path, fallback)`", "返回 JSON Pointer 所指的值。"],
+          ["`diff(a, b)`, `patch(doc, operations)`", "创建和应用 JSON Patch。"],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "创建和应用 JSON Merge Patch。"],
+          ["`equals(a, b)`", "比较内容，忽略字段的顺序。"]
+        ]
+      },
+      "examples": "示例见[函数](/functions)。"
+    },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "读回"],
+        "rows": [
+          ["`null`、布尔值、数字、文本、列表、对象", "与写入时相同，包括 JSON 会丢失的 `-0`、`NaN` 和 `Infinity`"],
+          ["`BigInt`", "大于 `Number.MAX_SAFE_INTEGER` 时为 `BigInt`，否则为数字"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["其他类型化数组，例如 `Float32Array`", "数字列表"],
+          ["`Date`", "ISO 8601 文本；使用 `typed: true` 时为 `Date`"],
+          ["带 `toJSON` 的对象", "`toJSON` 的返回值"],
+          ["值为 `undefined` 的字段", "不写入，与 JSON 相同；在列表中为 `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "错误和限制",
+      "items": [
+        "数据无效或损坏时，抛出 `ROJSONError`，由同一文件导出。",
+        "函数、Symbol 和循环引用会抛出 `TypeError`。`JSON.stringify` 则会直接丢弃函数和 Symbol，不给出警告。",
+        "`maxValues` 和 `maxBytes` 的默认值取决于输入的大小，参见[限制](/security#limits)。",
+        "如果同一份二进制内容在文档中多处使用，读回后各处都是同一个 `Uint8Array`。"
+      ]
+    }
+  }
+}

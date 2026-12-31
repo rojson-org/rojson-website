@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON : stocker et transporter des données en fichiers .rojson",
+  "description": "ROJSON stocke et transporte des données en fichiers .rojson. Chaque nom de champ est écrit une seule fois et l'on n'ouvre que les champs utiles.",
+  "heading": "Données en colonnes, chaque nom écrit une seule fois",
+  "intro": "ROJSON stocke et transporte des données dans des fichiers `.rojson`. Il accepte les tableaux, les objets imbriqués, les dates et les images, et vous pouvez n'ouvrir que les champs dont vous avez besoin.",
+  "actions": [["Prise en main", "/quickstart"], ["Convertir mon JSON", "#converter"]],
+  "story": {
+    "names": "noms de champ écrits",
+    "steps": [
+      { "title": "JSON répète les noms", "text": "Voici 180 enregistrements de 4 champs. Chaque enregistrement contient à nouveau les 4 noms." },
+      { "title": "ROJSON écrit chaque nom une fois", "text": "Le nom est placé en tête de sa colonne. Les valeurs d'un même champ restent ensemble, dans l'ordre d'origine." },
+      { "title": "Les valeurs répétées fusionnent", "text": "Les textes répétés vont dans un dictionnaire. Les ids deviennent une règle : commencer à 1 et ajouter 1, 180 fois." },
+      { "title": "Ouvrez un seul champ", "text": "Pour lire les âges, le programme saute les autres colonnes." },
+      { "title": "Le fichier est plus petit", "text": "30 000 commandes imbriquées dans trois fichiers. La surface de chaque carré correspond à la taille du fichier." }
+    ]
+  },
+  "converter": {
+    "title": "Les mêmes données dans les deux formats",
+    "text": "Modifiez le JSON pour voir ce qu'il devient en ROJSON."
+  },
+  "figures": {
+    "title": "30 000 commandes imbriquées, en Python",
+    "size": "d'espace en moins que JSON avec zlib : {rojson} contre {json}",
+    "read": "rapport entre les temps de lecture complète : {json} avec orjson et zlib, {rojson} avec ROJSON",
+    "write": "rapport entre les temps d'écriture : {json} avec orjson et zlib, {rojson} avec ROJSON",
+    "more": "D'autres formats et jeux de données figurent dans [Performances](/performance)."
+  },
+  "differences": {
+    "title": "Différences avec JSON",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["Nombreux enregistrements similaires", "répète les noms", "écrit chaque nom une seule fois"],
+        ["Lecture et modification à l'œil nu", "oui", "nécessite un outil"],
+        ["Ouverture de certains champs seulement", "lit tout", "saute les autres champs"],
+        ["Image ou fichier dans les données", "texte base64, 33 % plus gros", "octets"],
+        ["Entier supérieur à 2^53", "peut perdre en précision", "exact"],
+        ["Champ répété dans un objet", "dépend du parseur", "rejeté"],
+        ["Fichier corrompu", "peut passer inaperçu", "détecté par CRC-32"],
+        ["Disponible en", "tous les langages", "PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ et Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "Dans le code",
+    "reference": "Installation et référence pour {language}",
+    "more": "Il existe aussi une bibliothèque Rust, et un kit de tests pour écrire une bibliothèque dans un autre langage. Voir [Langages](/languages). La page [Prise en main](/quickstart) présente une API complète avec Docker."
+  }
+}

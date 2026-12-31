@@ -1,0 +1,78 @@
+{
+  "title": "Bibliothek für Python: Installation und Referenz",
+  "description": "ROJSON in Python mit pip installieren. Code zum Schreiben und Lesen von .rojson-Dateien, mit den Optionen, Typen und Fehlern der Bibliothek.",
+  "heading": "Python",
+  "intro": "Das Paket heißt `rojson`, und sein Kern ist aus Rust kompiliert. `dumps` und `loads` nehmen dieselben Optionen an wie im Modul `json`, arbeiten aber mit Bytes.",
+  "sections": {
+    "install": {
+      "title": "Installation",
+      "versions": "Python 3.10 bis 3.14:",
+      "wheels": "Es gibt ein fertig kompiliertes Paket für Linux x86-64 mit glibc 2.38 oder neuer. Für andere Systeme siehe [Kompilieren](#build)."
+    },
+    "usage": {
+      "title": "Verwendung",
+      "fields": "Nur einige Felder öffnen",
+      "fieldsText": "Die anderen Felder werden übersprungen, ohne sie zu dekodieren.",
+      "columns": "Als Tabelle öffnen",
+      "columnsText": "`loads_columns` gibt eine Liste pro Feld zurück, ohne für jede Zeile ein `dict` zu erzeugen.",
+      "files": "Dateien"
+    },
+    "functions": {
+      "title": "Funktionen",
+      "table": {
+        "head": ["Funktion", "Wirkung"],
+        "rows": [
+          ["`dumps(obj, *, default, skipkeys, allow_nan, sort_keys, compress, cls)`", "Gibt `bytes` zurück. Optionen und Standardwerte sind die von `json.dumps`, dazu kommt `compress=True`: Es komprimiert, wenn das Ergebnis kleiner ist."],
+          ["`loads(data, *, fields, typed, max_values, max_bytes, ...)`", "Gibt die Daten zurück. Akzeptiert `bytes`, `bytearray` und `memoryview` sowie die Hooks von `json.loads`: `object_hook`, `object_pairs_hook`, `parse_float`, `parse_int`, `parse_constant` und `cls`. `fields` gilt für das äußerste Objekt oder die äußerste Liste von Objekten."],
+          ["`loads_columns(data, *, fields, typed, max_values, max_bytes)`", "Öffnet eine Liste von Objekten als `{field: [values]}`. Ein fehlendes Feld wird zu `None`."],
+          ["`dump(obj, fp, ...)`, `load(fp, ...)`", "Wie `dumps` und `loads`, mit einer im Binärmodus geöffneten Datei."],
+          ["`StreamWriter(fp, batch=1000)`, `StreamReader(fp)`", "Schreiben und lesen einen Stream von Datensätzen."],
+          ["`image(data, *, quality=None, format=\"webp\", max_pixels=25000000)`", "Gibt das Bild in weniger Bytes zurück. Akzeptiert PNG, JPEG, WebP, AVIF, GIF und BMP. Über `max_pixels` kommt dasselbe Bild zurück. Braucht Pillow."],
+          ["`pack(obj, store, *, known=None, min_size=1024)`, `unpack(data, store)`", "Schreiben und lesen ein Dokument, dessen große Inhalte per Hash gesendet werden. `pack_blobs(hashes, store)` und `add_blobs(data, store)` kümmern sich um die fehlenden."],
+          ["`BlobDir(path, max_bytes=None)`", "Ein Ordner, der die per Hash gesendeten Inhalte speichert."],
+          ["`pointer(doc, path[, default])`", "Gibt den Wert an einem JSON Pointer zurück."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Erzeugen einen JSON Patch und wenden ihn an."],
+          ["`merge_diff(a, b)`, `merge_patch(doc, changes)`", "Erzeugen einen JSON Merge Patch und wenden ihn an."],
+          ["`schema(data)`", "Gibt ein JSON Schema zurück, das die Daten beschreibt."],
+          ["`ROJSONEncoder`, `ROJSONDecoder`", "Basisklassen für eigene Klassen, die in `cls` übergeben werden."]
+        ]
+      },
+      "examples": "Beispiele stehen unter [Funktionen](/functions)."
+    },
+    "types": {
+      "title": "Typen",
+      "table": {
+        "head": ["Geschrieben", "Gelesen", "Mit typed=True"],
+        "rows": [
+          ["`None`, `bool`, `int`, `float`, `str`, `list`, `dict`", "derselbe Wert und Typ; `int` mit bis zu 4300 Ziffern", "gleich"],
+          ["`bytes`, `bytearray`, `memoryview`", "`bytes`", "gleich"],
+          ["`tuple`", "`list`", "gleich"],
+          ["`datetime`, `date`", "`str` in ISO 8601", "`datetime`, `date`"],
+          ["`UUID`", "`str`", "`UUID`"],
+          ["`Enum`", "der Wert des Members", "gleich"],
+          ["Dataclass", "`dict`", "gleich"],
+          ["Schlüssel vom Typ `int`, `float`, `bool` oder `None`", "`str`, wie in `json.dumps`", "gleich"]
+        ]
+      },
+      "typed": "Mit `typed=True` wird auch Text umgewandelt, der genau die Form eines Datums oder einer UUID hat, selbst wenn er als `str` geschrieben wurde. Sind nur einige Texte einer Spalte Datumswerte, bleibt die Spalte Text.",
+      "others": "Für andere Typen eine Funktion in `default` oder eine Klasse in `cls` übergeben:"
+    },
+    "errors": {
+      "title": "Fehler und Limits",
+      "items": [
+        "Ungültige oder beschädigte Daten lösen `rojson.ROJSONDecodeError` aus, eine Unterklasse von `ValueError`.",
+        "Ein nicht unterstützter Typ löst `TypeError` aus.",
+        "Daten mit mehr als 128 Ebenen oder mit einer zirkulären Referenz lösen `ValueError` aus."
+      ],
+      "limits": "Die Standardwerte von `max_values` und `max_bytes` hängen von der Größe der Eingabe ab. Siehe [Limits](/security#limits)."
+    },
+    "cli": {
+      "title": "Kommandozeile",
+      "convert": "`convert` überschreibt nie eine vorhandene Datei. Es lehnt JSON mit einem doppelten Feld im selben Objekt ab, weil bei der Umwandlung Daten verloren gingen. Eine `.jsonl`-Datei wird zu einem Stream."
+    },
+    "build": {
+      "title": "Kompilieren",
+      "text": "Nötig sind Rust 1.85 oder neuer und ein C-Compiler. In einer aktiven virtuellen Umgebung, im Ordner `python/`:"
+    }
+  }
+}

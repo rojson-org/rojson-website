@@ -1,0 +1,667 @@
+{
+ "version": "0.5",
+ "valid": [
+  {
+   "name": "RFC 8259: object",
+   "json": "{\"Image\": {\"Width\": 800, \"Height\": 600, \"Title\": \"View from 15th Floor\", \"Thumbnail\": {\"Url\": \"http://www.example.com/image/481989943\", \"Height\": 125, \"Width\": 100}, \"Animated\": false, \"IDs\": [116, 943, 234, 38793]}}",
+   "hex": "524f4a859801e3f0cc4d4c4fe508cf4c29c9603cc0e3919a999e51c2b8813324b3242795252c33b55c21ad283f57c1d0b42443c12d273fbf882124a33437292f31338723b4288725a3a4a4c04a5fbfbcbc5c2fb52231b72027552f393f573f1364acbe8985a1a585a5a5893103d4e05f8c109b4e30ca3be601d594a4a6b03178ba14b3b33032bc601460b02e13656066982e2f0f002e2512af"
+  },
+  {
+   "name": "RFC 8259: list of objects",
+   "json": "[{\"precision\": \"zip\", \"Latitude\": 37.7668, \"Longitude\": -122.3959, \"Address\": \"\", \"City\": \"SAN FRANCISCO\", \"State\": \"CA\", \"Zip\": \"94107\", \"Country\": \"US\"}, {\"precision\": \"zip\", \"Latitude\": 37.371991, \"Longitude\": -122.02602, \"Address\": \"\", \"City\": \"SUNNYVALE\", \"State\": \"CA\", \"Zip\": \"94085\", \"Country\": \"US\"}]",
+   "hex": "524f4a050702080809707265636973696f6e050104037a697000084c61746974756465030601a09a8224f1983000094c6f6e676974756465030501cb8bd60bf8c1040007416464726573730400044369747904049d53414e204652414e434953434f53554e4e5956414c4505537461746504020a43414341035a69700404553934313037393430383507436f756e74727904020a5553555377d6e9c6"
+  },
+  {
+   "name": "RFC 8259: text",
+   "json": "\"Hello world!\"",
+   "hex": "524f4a05040c48656c6c6f20776f726c6421d0c52967"
+  },
+  {
+   "name": "RFC 8259: number",
+   "json": "42",
+   "hex": "524f4a050154d91958ad"
+  },
+  {
+   "name": "RFC 8259: true",
+   "json": "true",
+   "hex": "524f4a050601652a18f9"
+  },
+  {
+   "name": "null",
+   "json": "null",
+   "hex": "524f4a05008edffc47"
+  },
+  {
+   "name": "false",
+   "json": "false",
+   "hex": "524f4a050600f31a1f8e"
+  },
+  {
+   "name": "empty list",
+   "json": "[]",
+   "hex": "524f4a050700000639faf7"
+  },
+  {
+   "name": "empty object",
+   "json": "{}",
+   "hex": "524f4a05081f883a949d"
+  },
+  {
+   "name": "empty objects",
+   "json": "[{}, {}]",
+   "hex": "524f4a0507020800e7eecbf0"
+  },
+  {
+   "name": "empty lists",
+   "json": "[[], [], [[]]]",
+   "hex": "524f4a050703070104070000adb64fbc"
+  },
+  {
+   "name": "constant int",
+   "json": "[5, 5, 5]",
+   "hex": "524f4a05070301000a00d0c6d3ad"
+  },
+  {
+   "name": "int 1 bit",
+   "json": "[0, 1, 1, 0, 1, 0, 0, 1, 1]",
+   "hex": "524f4a050709010000019601a1d5f528"
+  },
+  {
+   "name": "int 2 bits",
+   "json": "[3, 0, 2, 1, 3]",
+   "hex": "524f4a0507050100000263035875d66a"
+  },
+  {
+   "name": "int 4 bits",
+   "json": "[15, 0, 7]",
+   "hex": "524f4a050703010000040f0762dcaec3"
+  },
+  {
+   "name": "int 8 bits",
+   "json": "[-100, 100]",
+   "hex": "524f4a0507020100c7010800c8824f8d0e"
+  },
+  {
+   "name": "int 16 bits",
+   "json": "[0, 60000, 3]",
+   "hex": "524f4a0507030100001000600300ea00703be0f9"
+  },
+  {
+   "name": "int 32 bits",
+   "json": "[0, 4000000000, 3]",
+   "hex": "524f4a05070301000020000003002800006b0000ee00f18f4a41"
+  },
+  {
+   "name": "int 64 bits",
+   "json": "[-9223372036854775808, 9223372036854775807, 0]",
+   "hex": "524f4a852763676664f80f038c0e0cff19b0a10600caae5f26"
+  },
+  {
+   "name": "int above 2^53",
+   "json": "[9007199254740993, 9007199254740995]",
+   "hex": "524f4a850e63676264686a000305260e005a8bd9ab"
+  },
+  {
+   "name": "int above 64 bits",
+   "json": "[18446744073709551616, 1, 0, -10000000000000000000000000000000000000000]",
+   "hex": "524f4a85486367e16236b43031313337313130373637b03435353433346330643060d035342012300000bbc9daa0"
+  },
+  {
+   "name": "int sequence",
+   "json": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499]",
+   "hex": "524f4a0507f3030101020200399e8340"
+  },
+  {
+   "name": "descending int sequence",
+   "json": "[0, -7, -14, -21, -28, -35, -42, -49, -56, -63, -70, -77, -84, -91, -98, -105, -112, -119, -126, -133, -140, -147, -154, -161, -168, -175, -182, -189, -196, -203, -210, -217, -224, -231, -238, -245, -252, -259, -266, -273, -280, -287, -294, -301, -308, -315, -322, -329, -336, -343]",
+   "hex": "524f4a0507320101000d0069a6df9b"
+  },
+  {
+   "name": "decimal",
+   "json": "[19.9, 5.25, -0.01]",
+   "hex": "524f4a0507030302000110c70e000702009b7e2d66"
+  },
+  {
+   "name": "float without fraction",
+   "json": "[30.0, 1.0]",
+   "hex": "524f4a0507020300013c390046a1adad"
+  },
+  {
+   "name": "raw float",
+   "json": "[0.3333333333333333, 5e-324, 1.7976931348623157e+308]",
+   "hex": "524f4a851b6367660a65fc1fca8082ae32bcb767a807004cb4df78"
+  },
+  {
+   "name": "negative zero",
+   "json": "[-0.0, 1.0]",
+   "hex": "524f4a85136367626240061f1aec0135e3693e"
+  },
+  {
+   "name": "huge float without fraction",
+   "json": "[1.2345678901234567e+19, \"x\"]",
+   "hex": "524f4a0507020902010202e1639d31956ae543040178332ec4c3"
+  },
+  {
+   "name": "text",
+   "json": "[\"\", \"é\", \"日本\", \"🙂\", \"﻿bom\", \"\\u0000\\\"\\\\\\n\"]",
+   "hex": "524f4a0507060404204646c3a9e697a5e69cacf09f9982efbbbf626f6d00225c0a94338a62"
+  },
+  {
+   "name": "text with dictionary",
+   "json": "[\"IT\", \"IT\", \"Zürich\", \"IT\"]",
+   "hex": "524f4a050704050204047249545ac3bc7269636801040ac45d1a"
+  },
+  {
+   "name": "bool",
+   "json": "[true, false, true]",
+   "hex": "524f4a0507030605d15de01f"
+  },
+  {
+   "name": "date",
+   "json": "[\"2026-12-30\", \"0001-01-01\", \"9999-12-31\"]",
+   "hex": "524f4a0507030b000001a2c50295aa5a2000650004004300005113ade3"
+  },
+  {
+   "name": "date and time",
+   "json": "[\"2026-12-30T11:59:00Z\", \"1969-12-31T23:59:59Z\"]",
+   "hex": "524f4a0507020b01015a0001200500f20034006b005e2a9fec"
+  },
+  {
+   "name": "date and time with ms and offset",
+   "json": "[\"2026-12-30T11:59:00.123-03:00\", \"2026-01-01T00:00:00.000-03:00\"]",
+   "hex": "524f4a0507020b02062d30333a303001b6808bedd868b5e0b5ffe90100cf0248bb"
+  },
+  {
+   "name": "date and time with µs and space",
+   "json": "[\"2026-12-30 11:59:00.123456\", \"1960-01-01 00:00:00.000001\"]",
+   "hex": "524f4a0507020b07000180adfb9d94f6b106fdace2c2ceb9c1070050eaadfe"
+  },
+  {
+   "name": "nonexistent date is plain text",
+   "json": "[\"2026-02-30\", \"2026-01-01\"]",
+   "hex": "524f4a8519636762615965646064a66b60a46b6c00611902110020d33780"
+  },
+  {
+   "name": "date and time with fraction sometimes omitted",
+   "json": "[\"2026-12-30T11:59:00\", \"2026-12-30T11:59:00.000001\"]",
+   "hex": "524f4a0507020b0b000080a4ec9d94f6b1060102a60162ad"
+  },
+  {
+   "name": "date with zero fraction both written and omitted is plain text",
+   "json": "[\"2026-12-30T11:59:00\", \"2026-12-30T11:59:00.000\"]",
+   "hex": "524f4a8530636762e1101637323032d33534d23536083134b432b5b43230c022a467606000004df49f77"
+  },
+  {
+   "name": "date with dictionary",
+   "json": "[\"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\", \"2026-12-30T11:59:00Z\", \"1999-01-01T00:00:00Z\", \"2026-12-30T11:59:00Z\"]",
+   "hex": "524f4a05073c05020b01015a0188c8a7b30d8788c7ca06000192244992244992041757575d"
+  },
+  {
+   "name": "uuid",
+   "json": "[\"00000000-0000-0000-0000-000000000007\", \"f81d4fae-7dec-11d0-a765-00a0c91e6bf6\"]",
+   "hex": "524f4a85236367e2614005ec3f64fdd7d5be11bcb03c9561c149b9ec6f00194f6f52"
+  },
+  {
+   "name": "uppercase uuid is plain text",
+   "json": "[\"F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6\"]",
+   "hex": "524f4a050701042446383144344641452d374445432d313144302d413736352d303041304339314536424636d9b4ac2d"
+  },
+  {
+   "name": "number with dictionary",
+   "json": "[1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5, 1.5, 1234567.25, 99999.75, 1.5]",
+   "hex": "524f4a8530634f616566666258c3a4c0607f91e1cc5486e8190cec0c4c2ab80000d2cb5253"
+  },
+  {
+   "name": "float with dictionary",
+   "json": "[0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0, 0.3333333333333333, -0.0, 0.0]",
+   "hex": "524f4a852d63b76165660a65604043571918ec1b1898543c27212300844bc713"
+  },
+  {
+   "name": "decimal with 9 places",
+   "json": "[0.123456789, 1.5]",
+   "hex": "524f4a050702030901aab4de75d687e3a00a0080b17c14"
+  },
+  {
+   "name": "map: keys are data",
+   "json": "{\"u0\": {\"name\": \"n0\", \"age\": 0}, \"u7919\": {\"name\": \"n1\", \"age\": 1}, \"u15838\": {\"name\": \"n2\", \"age\": 2}, \"u23757\": {\"name\": \"n3\", \"age\": 3}, \"u31676\": {\"name\": \"n4\", \"age\": 4}, \"u39595\": {\"name\": \"n5\", \"age\": 5}, \"u47514\": {\"name\": \"n6\", \"age\": 6}, \"u55433\": {\"name\": \"n7\", \"age\": 7}, \"u63352\": {\"name\": \"n8\", \"age\": 8}, \"u71271\": {\"name\": \"n9\", \"age\": 9}, \"u79190\": {\"name\": \"n10\", \"age\": 10}, \"u87109\": {\"name\": \"n11\", \"age\": 11}, \"u95028\": {\"name\": \"n12\", \"age\": 12}, \"u102947\": {\"name\": \"n13\", \"age\": 13}, \"u110866\": {\"name\": \"n14\", \"age\": 14}, \"u118785\": {\"name\": \"n15\", \"age\": 15}, \"u126704\": {\"name\": \"n16\", \"age\": 16}, \"u134623\": {\"name\": \"n17\", \"age\": 17}, \"u142542\": {\"name\": \"n18\", \"age\": 18}, \"u150461\": {\"name\": \"n19\", \"age\": 19}, \"u158380\": {\"name\": \"n20\", \"age\": 20}, \"u166299\": {\"name\": \"n21\", \"age\": 21}, \"u174218\": {\"name\": \"n22\", \"age\": 22}, \"u182137\": {\"name\": \"n23\", \"age\": 23}, \"u190056\": {\"name\": \"n24\", \"age\": 24}, \"u197975\": {\"name\": \"n25\", \"age\": 25}, \"u205894\": {\"name\": \"n26\", \"age\": 26}, \"u213813\": {\"name\": \"n27\", \"age\": 27}, \"u221732\": {\"name\": \"n28\", \"age\": 28}, \"u229651\": {\"name\": \"n29\", \"age\": 29}, \"u237570\": {\"name\": \"n30\", \"age\": 30}, \"u245489\": {\"name\": \"n31\", \"age\": 31}, \"u253408\": {\"name\": \"n32\", \"age\": 32}, \"u261327\": {\"name\": \"n33\", \"age\": 33}, \"u269246\": {\"name\": \"n34\", \"age\": 34}, \"u277165\": {\"name\": \"n35\", \"age\": 35}, \"u285084\": {\"name\": \"n36\", \"age\": 36}, \"u293003\": {\"name\": \"n37\", \"age\": 37}, \"u300922\": {\"name\": \"n38\", \"age\": 38}, \"u308841\": {\"name\": \"n39\", \"age\": 39}}",
+   "hex": "524f4a85bc032dcf315285310804e0f87c858df7b08405021cc7c2b172bbff521ed146c9f852646792e1035edfeecf97ac2b5b7b5d1a65b52e5846aecb74e79ee8e8589767a8af2bc2cdd6b5cd0253a648fdaf1ea45265940ec1282a681f46556aef9395359062a78ca4e61b43a9231ca7b9f8d6c710a3e9dee833543af47805b5e3b5481cafb3733c48548f37bfa5e3019a8693bd431fdb8c070faff110e672b6dc6ac8930d1f0f99ba8f572175bc3691f1e66ee06495eb7ab9ddf9fef571bf7d7ffffcfe1f0a95a0d119dc4c169b3a8f4a05d5a84e0deaa626b5a84d083135208c7022884d245144d384a6b4218de6b4a06d5ad28ad6cfef9f1f4f4febb6fe00db724d4f"
+  },
+  {
+   "name": "map: sparse rows",
+   "json": "[{\"c7\": 1, \"c11\": null}, {\"c14\": 2, \"c22\": null}, {\"c21\": 3, \"c33\": null}, {\"c28\": 4, \"c4\": null}, {\"c35\": 5, \"c15\": null}, {\"c2\": 6, \"c26\": null}, {\"c9\": 7, \"c37\": null}, {\"c16\": 8, \"c8\": null}, {\"c23\": 9, \"c19\": null}, {\"c30\": null}, {\"c37\": 11, \"c1\": null}, {\"c4\": 12, \"c12\": null}, {\"c11\": 13, \"c23\": null}, {\"c18\": 14, \"c34\": null}, {\"c25\": 15, \"c5\": null}, {\"c32\": 16, \"c16\": null}, {\"c39\": 17, \"c27\": null}, {\"c6\": 18, \"c38\": null}, {\"c13\": 19, \"c9\": null}, {\"c20\": null}, {\"c27\": 21, \"c31\": null}, {\"c34\": 22, \"c2\": null}, {\"c1\": 23, \"c13\": null}, {\"c8\": 24, \"c24\": null}, {\"c15\": 25, \"c35\": null}, {\"c22\": 26, \"c6\": null}, {\"c29\": 27, \"c17\": null}, {\"c36\": 28, \"c28\": null}, {\"c3\": 29, \"c39\": null}, {\"c10\": null}, {\"c17\": 31, \"c21\": null}, {\"c24\": 32, \"c32\": null}, {\"c31\": 33, \"c3\": null}, {\"c38\": 34, \"c14\": null}, {\"c5\": 35, \"c25\": null}, {\"c12\": 36, \"c36\": null}, {\"c19\": 37, \"c7\": null}, {\"c26\": 38, \"c18\": null}, {\"c33\": 39, \"c29\": null}, {\"c0\": null}, {\"c7\": 41, \"c11\": null}, {\"c14\": 42, \"c22\": null}, {\"c21\": 43, \"c33\": null}, {\"c28\": 44, \"c4\": null}, {\"c35\": 45, \"c15\": null}, {\"c2\": 46, \"c26\": null}, {\"c9\": 47, \"c37\": null}, {\"c16\": 48, \"c8\": null}, {\"c23\": 49, \"c19\": null}, {\"c30\": null}, {\"c37\": 51, \"c1\": null}, {\"c4\": 52, \"c12\": null}, {\"c11\": 53, \"c23\": null}, {\"c18\": 54, \"c34\": null}, {\"c25\": 55, \"c5\": null}, {\"c32\": 56, \"c16\": null}, {\"c39\": 57, \"c27\": null}, {\"c6\": 58, \"c38\": null}, {\"c13\": 59, \"c9\": null}, {}]",
+   "hex": "524f4a859c028d8c396ec24018853d838dcd62b0d9f7b08352f99f1f6f52ae31b9c0eb38588a9152a68a148ec40d4ca6a2a679d25bbee77f84d2982f737dcabb77766575bbffdd1e55f5f8450e22d0054a411198a10a5cc02928858d329460bbc9504031c8ba041650a0026cb1142958814ba81c19b800d98f044c50b62e4139d8e6a00449e0085973bdba1f349aad76d8e946712fecfb03110d47e3c9b4339b2f96abf6db7c3d6af657dd4d23a82db6bb7dfd303beedccd747d58cac978b08f9dd6d0db9e5efa8a8df9d43fc668fd6dae5a0b21a5b0a01b44ce3f1fbcfd83"
+  },
+  {
+   "name": "nulls",
+   "json": "[null, 1, null]",
+   "hex": "524f4a0507031105024b39aed4"
+  },
+  {
+   "name": "only nulls",
+   "json": "[null, null]",
+   "hex": "524f4a05070200845bccc5"
+  },
+  {
+   "name": "absent and null",
+   "json": "[{\"a\": 1}, {\"a\": null}, {}, {\"b\": \"x\"}]",
+   "hex": "524f4a0507040f6101021f61001f1f620478001fae8e7836"
+  },
+  {
+   "name": "mixed types",
+   "json": "[1, \"a\", true, [1, {\"k\": null}], 2.5, null, {}]",
+   "hex": "524f4a05070719200604103254010204016106010702090201020102086b001f030132081f7b9788a9"
+  },
+  {
+   "name": "nested orders",
+   "json": "[{\"id\": 1, \"customer\": {\"name\": \"Kelly\", \"state\": \"CA\"}, \"items\": [{\"sku\": \"A\", \"qty\": 2}]}, {\"id\": 2, \"customer\": {\"name\": \"Lucas\"}, \"items\": []}, {\"id\": 3, \"customer\": null, \"items\": [{\"sku\": \"B\", \"qty\": 1}, {\"sku\": \"A\", \"qty\": 9}]}]",
+   "hex": "524f4a0507030803026964010002022408637573746f6d6572180402046e616d650404554b656c6c794c756361730573746174652402024341056974656d73070221080203736b750401074142410371747901000204010831d3c488"
+  },
+  {
+   "name": "special field names",
+   "json": "[{\"__proto__\": 1, \"\": 2, \"größe\": 3, \"toString\": 4}, {\"x\": 1}]",
+   "hex": "524f4a0507020f5f5f70726f746f5f5f010201046772c3b6c39f650106746f537472696e6701081f7801021f391a0610"
+  },
+  {
+   "name": "128 levels",
+   "json": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+   "hex": "524f4a8582026367641fd190910900e5b450a4"
+  },
+  {
+   "name": "bytes",
+   "json": "[{\"$bytes\": \"\"}, {\"$bytes\": \"00ff\"}, {\"$bytes\": \"616263\"}]",
+   "hex": "524f4a0507030e023800ff616263fcfe2d83"
+  },
+  {
+   "name": "single bytes",
+   "json": "{\"$bytes\": \"89504e47\"}",
+   "hex": "524f4a050e0489504e475ea50000"
+  },
+  {
+   "name": "bytes with dictionary",
+   "json": "[{\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}, {\"$bytes\": \"6162636465666768\"}, {\"$bytes\": \"3132333435363738\"}]",
+   "hex": "524f4a852063b76165e263e9484c4a4e494d4bcf30343236313533b7605c05015c0086246ced"
+  },
+  {
+   "name": "NaN and infinities",
+   "json": "[{\"$float\": \"NaN\"}, {\"$float\": \"inf\"}, {\"$float\": \"-inf\"}, 1.5]",
+   "hex": "524f4a852363676162c0017e7cf8f0a3befebf3d0070d23d37"
+  },
+  {
+   "name": "record with NaN and bytes",
+   "json": "{\"a\": {\"$float\": \"NaN\"}, \"b\": {\"$bytes\": \"00\"}, \"c\": {\"$float\": \"-inf\"}}",
+   "hex": "524f4a851ae348646200831ff5497c8c0cc950de87fff20034f025e9"
+  },
+  {
+   "name": "record",
+   "json": "{\"name\": \"Kelly\", \"\": \"empty\", \"zero\": \"a\\u0000b\", \"n\": null, \"ok\": true, \"day\": \"2026-12-30\", \"id\": \"f81d4fae-7dec-11d0-a765-00a0c91e6bf6\", \"g\": 1000000000000000000000000000000, \"f\": 1.25, \"l\": [1, 2], \"o\": {\"o\": {}}}",
+   "hex": "524f4a8575e3c84bcc4d65f14ecdc9a9646049cd2d28a964a84a2dca1761614e6448ca63c8cf66634c49ace46660587494293385e787acffbada37821796a7322c382997fd2d9d4bded0002f486366fac598c3cec4c8c0c4c894cf91cf212f2f0f0098e2a56d"
+  },
+  {
+   "name": "record with control character in name",
+   "json": "{\"a\\nb\": 1, \"c\": 2}",
+   "hex": "524f4a050d02040207610a62630100020102b9741f6b"
+  },
+  {
+   "name": "record with long text",
+   "json": "{\"t\": \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\", \"o\": {\"x\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}}",
+   "hex": "524f4a858b19e3286139bc72148ec251380a870664c8e7a860a91c05a360148c8251300a46c190070cf2f2006c339eb5"
+  },
+  {
+   "name": "records with nothing in common",
+   "json": "[{\"a\": 1}, {\"b\": \"x\"}, {\"c\": {\"d\": null}}, {}]",
+   "hex": "524f4a0507040f6101021f620478001f630864001f1f1fd75cfa11"
+  },
+  {
+   "name": "long record",
+   "json": "{\"field0\": \"t0\", \"field1\": 1, \"field2\": \"t2\", \"field3\": 3, \"field4\": \"t4\", \"field5\": 5, \"field6\": \"t6\", \"field7\": 7, \"field8\": \"t8\", \"field9\": 9, \"field10\": \"t10\", \"field11\": 11, \"field12\": \"t12\", \"field13\": 13, \"field14\": \"t14\", \"field15\": 15, \"field16\": \"t16\", \"field17\": 17, \"field18\": \"t18\", \"field19\": 19, \"field20\": \"t20\", \"field21\": 21, \"field22\": \"t22\", \"field23\": 23, \"field24\": \"t24\", \"field25\": 25, \"field26\": \"t26\", \"field27\": 27, \"field28\": \"t28\", \"field29\": 29, \"field30\": \"t30\", \"field31\": 31, \"field32\": \"t32\", \"field33\": 33, \"field34\": \"t34\", \"field35\": 35, \"field36\": \"t36\", \"field37\": 37, \"field38\": \"t38\", \"field39\": 39, \"field40\": \"t40\", \"field41\": 41, \"field42\": \"t42\", \"field43\": 43, \"field44\": \"t44\", \"field45\": 45, \"field46\": \"t46\", \"field47\": 47, \"field48\": \"t48\", \"field49\": 49}",
+   "hex": "524f4a85800435d12d4f43411085610ed93404814054544082402048e763ef76110804028140201008022424c8fdffe974cf54cd9b11f3b47bcf7eff7efebfb7656c4f66094ee7d432941bc36a4e2fc3b9a9389f732963e1a6e162ce5d193b6e3a2e792f4ecbf1b660cd88eb92e7c5b06104202948c515230c49441a6e18c1483ad271cb1f1c9026a4823bc6e16f24a4867b46409a90562823204d481b1646409a90763cf03d02b2844cf0c808c88e0f66786204640959c53323204bc81a5e18015942d6f1ca070fc81372c11b23204fc80def8cc3b749c82b3e18017942def0c908c813f28eafeb3d0ae7280b"
+  },
+  {
+   "name": "texts long enough to be zero-terminated",
+   "json": "[\"Zürich\", \"\", \"San Francisco\", \"日本🙂\", \"Salt Lake City\", \"Zürich\", \"\", \"San Francisco\", \"日本🙂\", \"Salt Lake City\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]",
+   "hex": "524f4a858f0163e766618e3abca728333983812138314fc1ad28312f39b338399fe1d9f4a5cfe6acf9307f66135022a744c127313b55c139b3a49281640d1544020600df88588a"
+  },
+  {
+   "name": "texts containing zero cannot be zero-terminated",
+   "json": "[\"a\\u0000b\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"y\"]",
+   "hex": "524f4a8547636766e160b6614c6448aaa000540200bc28d5b1"
+  },
+  {
+   "name": "long record, compressed without sizes",
+   "json": "{\"t\": \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\", \"l\": [\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"], \"o\": {\"x\": \"y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000y\\u0000\"}}",
+   "hex": "524f4a85f914e3286139bc72148ec251380a870664c8616762614ec40b1892f002867c8e0a915f5c3fb82a1946e1281c85a37014d213cacb0300fc478f56"
+  },
+  {
+   "name": "compressed big int",
+   "json": "[1000000000000000000000000000000, 10000000000000000000000000000000, 7]",
+   "hex": "524f4a85476367e6623634c00b1808c81b3098330000cbb5ca23"
+  },
+  {
+   "name": "compressed",
+   "json": "[{\"t\": \"repeated line 0 number 0\"}, {\"t\": \"repeated line 1 number 1\"}, {\"t\": \"repeated line 2 number 2\"}, {\"t\": \"repeated line 3 number 3\"}, {\"t\": \"repeated line 4 number 4\"}, {\"t\": \"repeated line 0 number 5\"}, {\"t\": \"repeated line 1 number 6\"}, {\"t\": \"repeated line 2 number 7\"}, {\"t\": \"repeated line 3 number 8\"}, {\"t\": \"repeated line 4 number 9\"}, {\"t\": \"repeated line 0 number 10\"}, {\"t\": \"repeated line 1 number 11\"}, {\"t\": \"repeated line 2 number 12\"}, {\"t\": \"repeated line 3 number 13\"}, {\"t\": \"repeated line 4 number 14\"}, {\"t\": \"repeated line 0 number 15\"}, {\"t\": \"repeated line 1 number 16\"}, {\"t\": \"repeated line 2 number 17\"}, {\"t\": \"repeated line 3 number 18\"}, {\"t\": \"repeated line 4 number 19\"}, {\"t\": \"repeated line 0 number 20\"}, {\"t\": \"repeated line 1 number 21\"}, {\"t\": \"repeated line 2 number 22\"}, {\"t\": \"repeated line 3 number 23\"}, {\"t\": \"repeated line 4 number 24\"}, {\"t\": \"repeated line 0 number 25\"}, {\"t\": \"repeated line 1 number 26\"}, {\"t\": \"repeated line 2 number 27\"}, {\"t\": \"repeated line 3 number 28\"}, {\"t\": \"repeated line 4 number 29\"}, {\"t\": \"repeated line 0 number 30\"}, {\"t\": \"repeated line 1 number 31\"}, {\"t\": \"repeated line 2 number 32\"}, {\"t\": \"repeated line 3 number 33\"}, {\"t\": \"repeated line 4 number 34\"}, {\"t\": \"repeated line 0 number 35\"}, {\"t\": \"repeated line 1 number 36\"}, {\"t\": \"repeated line 2 number 37\"}, {\"t\": \"repeated line 3 number 38\"}, {\"t\": \"repeated line 4 number 39\"}, {\"t\": \"repeated line 0 number 40\"}, {\"t\": \"repeated line 1 number 41\"}, {\"t\": \"repeated line 2 number 42\"}, {\"t\": \"repeated line 3 number 43\"}, {\"t\": \"repeated line 4 number 44\"}, {\"t\": \"repeated line 0 number 45\"}, {\"t\": \"repeated line 1 number 46\"}, {\"t\": \"repeated line 2 number 47\"}, {\"t\": \"repeated line 3 number 48\"}, {\"t\": \"repeated line 4 number 49\"}, {\"t\": \"repeated line 0 number 50\"}, {\"t\": \"repeated line 1 number 51\"}, {\"t\": \"repeated line 2 number 52\"}, {\"t\": \"repeated line 3 number 53\"}, {\"t\": \"repeated line 4 number 54\"}, {\"t\": \"repeated line 0 number 55\"}, {\"t\": \"repeated line 1 number 56\"}, {\"t\": \"repeated line 2 number 57\"}, {\"t\": \"repeated line 3 number 58\"}, {\"t\": \"repeated line 4 number 59\"}, {\"t\": \"repeated line 0 number 60\"}, {\"t\": \"repeated line 1 number 61\"}, {\"t\": \"repeated line 2 number 62\"}, {\"t\": \"repeated line 3 number 63\"}, {\"t\": \"repeated line 4 number 64\"}, {\"t\": \"repeated line 0 number 65\"}, {\"t\": \"repeated line 1 number 66\"}, {\"t\": \"repeated line 2 number 67\"}, {\"t\": \"repeated line 3 number 68\"}, {\"t\": \"repeated line 4 number 69\"}, {\"t\": \"repeated line 0 number 70\"}, {\"t\": \"repeated line 1 number 71\"}, {\"t\": \"repeated line 2 number 72\"}, {\"t\": \"repeated line 3 number 73\"}, {\"t\": \"repeated line 4 number 74\"}, {\"t\": \"repeated line 0 number 75\"}, {\"t\": \"repeated line 1 number 76\"}, {\"t\": \"repeated line 2 number 77\"}, {\"t\": \"repeated line 3 number 78\"}, {\"t\": \"repeated line 4 number 79\"}, {\"t\": \"repeated line 0 number 80\"}, {\"t\": \"repeated line 1 number 81\"}, {\"t\": \"repeated line 2 number 82\"}, {\"t\": \"repeated line 3 number 83\"}, {\"t\": \"repeated line 4 number 84\"}, {\"t\": \"repeated line 0 number 85\"}, {\"t\": \"repeated line 1 number 86\"}, {\"t\": \"repeated line 2 number 87\"}, {\"t\": \"repeated line 3 number 88\"}, {\"t\": \"repeated line 4 number 89\"}, {\"t\": \"repeated line 0 number 90\"}, {\"t\": \"repeated line 1 number 91\"}, {\"t\": \"repeated line 2 number 92\"}, {\"t\": \"repeated line 3 number 93\"}, {\"t\": \"repeated line 4 number 94\"}, {\"t\": \"repeated line 0 number 95\"}, {\"t\": \"repeated line 1 number 96\"}, {\"t\": \"repeated line 2 number 97\"}, {\"t\": \"repeated line 3 number 98\"}, {\"t\": \"repeated line 4 number 99\"}]",
+   "hex": "524f4a85a61475d64d6ac3301804508706da63f808d1a7ffe3b4c48b401b4a48efdf951731bcf52c8679c692deaf1fa7d3f3fcf6d87eb7cfe7765dbf6ff76dbdacf7bf9fafedb15e96d720ed413a04b1077108f21ee44350f6a02c28af2a6f2aef2a1f2a9f2a4f9eceed89e313d727ce4fdc9f089028904890681034087f7f1a040d82064183a041d020681034c834c834c8fe0968906990699069906990699069506850685068507c12d0a0d0a0d0a0d0a0d0a0d0a0d2a0d2a0d2a0d2a0fa38a441a541a541a541a541a341a341a341a341a341f39d40834683468346834e834e834e834e834e834e83ee8b91069d069d068306830683068306830683068306c3af031a0c1a4c1a4c1a4c1a4c1a4c1a4c1a4c1a4c1a4c3f91e6f20f722bcf19"
+  }
+ ],
+ "invalid": [
+  {
+   "name": "empty",
+   "hex": ""
+  },
+  {
+   "name": "signature",
+   "hex": "58524605070201000e01028bc53c6f"
+  },
+  {
+   "name": "version 4",
+   "hex": "524f4a04070201000e010215c596a3"
+  },
+  {
+   "name": "stream instead of a document",
+   "hex": "524f4a53070201000e0102ca3f75fc"
+  },
+  {
+   "name": "crc",
+   "hex": "524f4a05070201000e01028bc53c6e"
+  },
+  {
+   "name": "truncated",
+   "hex": "524f4a05070201000e01"
+  },
+  {
+   "name": "no body",
+   "hex": "524f4a05c8817a41"
+  },
+  {
+   "name": "truncated with valid crc",
+   "hex": "524f4a05070201000e01f21ad883"
+  },
+  {
+   "name": "trailing bytes",
+   "hex": "524f4a05070201000e010200e08907a8"
+  },
+  {
+   "name": "absent outside an object",
+   "hex": "524f4a0521000054033acb"
+  },
+  {
+   "name": "size outside an object",
+   "hex": "524f4a0541010035f9f69a"
+  },
+  {
+   "name": "records with a single one",
+   "hex": "524f4a050f1f4facd5d2"
+  },
+  {
+   "name": "width",
+   "hex": "524f4a05070201000003002feb9ab9"
+  },
+  {
+   "name": "mode",
+   "hex": "524f4a0507020102000084d3d869"
+  },
+  {
+   "name": "scale",
+   "hex": "524f4a05030a0050791c0a"
+  },
+  {
+   "name": "dictionary index",
+   "hex": "524f4a050702050101000102c8aa7492"
+  },
+  {
+   "name": "dictionary larger than its column",
+   "hex": "524f4a0505020100000000c5a92805"
+  },
+  {
+   "name": "dictionary of lists",
+   "hex": "524f4a05050107000000ed835f45"
+  },
+  {
+   "name": "dictionary of dictionary",
+   "hex": "524f4a05050105010100000045e7ac16"
+  },
+  {
+   "name": "truncated null bitmap",
+   "hex": "524f4a05070910005f99857e"
+  },
+  {
+   "name": "truncated uuid",
+   "hex": "524f4a050c7878787878787878787878787878787369d01e"
+  },
+  {
+   "name": "map with repeated field",
+   "hex": "524f4a050d02040103616100b20607a0"
+  },
+  {
+   "name": "map with numeric name",
+   "hex": "524f4a050d0101000078df48bb"
+  },
+  {
+   "name": "map with null name",
+   "hex": "524f4a050d010000d23ae955"
+  },
+  {
+   "name": "map with bytes name",
+   "hex": "524f4a050d010e016100db7e20a9"
+  },
+  {
+   "name": "repeated field",
+   "hex": "524f4a0507020802016300016300b274acf4"
+  },
+  {
+   "name": "field shorter than its size",
+   "hex": "524f4a05070208010163400100bc5c1e55"
+  },
+  {
+   "name": "field longer than its size",
+   "hex": "524f4a05070208020163460001640038ea54d2"
+  },
+  {
+   "name": "field size past the end",
+   "hex": "524f4a050702080101634009a36bcb1a"
+  },
+  {
+   "name": "block without a size",
+   "hex": "524f4a0507020801016386016304008c16dc23"
+  },
+  {
+   "name": "block inside compressed body",
+   "hex": "524f4a850c6367e260644c3ec6c298ccc20000bdedbf0b"
+  },
+  {
+   "name": "block with trailing bytes",
+   "hex": "524f4a05070208010163c6050263640400e553b0d4"
+  },
+  {
+   "name": "block with wrong size",
+   "hex": "524f4a05070208010163c604026304004bf1f95b"
+  },
+  {
+   "name": "record without end",
+   "hex": "524f4a05086100dd244080"
+  },
+  {
+   "name": "record with a name without value",
+   "hex": "524f4a0508611f2829480d"
+  },
+  {
+   "name": "record with repeated field",
+   "hex": "524f4a0508610061001f25733939"
+  },
+  {
+   "name": "record with unterminated text",
+   "hex": "524f4a050861046263275c35cd"
+  },
+  {
+   "name": "record with invalid UTF-8",
+   "hex": "524f4a05086104ff001f8871d641"
+  },
+  {
+   "name": "record with invalid name",
+   "hex": "524f4a0508ff001fcf996550"
+  },
+  {
+   "name": "record with block of invalid type",
+   "hex": "524f4a0508610f0f04016300001f5248ed53"
+  },
+  {
+   "name": "mixed index",
+   "hex": "524f4a0507020901010200fd9c8f29"
+  },
+  {
+   "name": "mixed with too many types",
+   "hex": "524f4a05090200000061bcbf5d"
+  },
+  {
+   "name": "int over 64 bits",
+   "hex": "524f4a0507020100feffffffffffffffff010102e704e427"
+  },
+  {
+   "name": "decimal over 2^53",
+   "hex": "524f4a0503008080808080808020e3a4edb5"
+  },
+  {
+   "name": "varint over 64 bits",
+   "hex": "524f4a0501ffffffffffffffffff7f1412c839"
+  },
+  {
+   "name": "big int with a letter",
+   "hex": "524f4a050a033132780c83a434"
+  },
+  {
+   "name": "big int with leading zero",
+   "hex": "524f4a050a0330313276124288"
+  },
+  {
+   "name": "invalid UTF-8",
+   "hex": "524f4a050401ff9359a5c1"
+  },
+  {
+   "name": "UTF-8 split between texts",
+   "hex": "524f4a050702040103c3a9617170af"
+  },
+  {
+   "name": "zero-terminated texts: one missing",
+   "hex": "524f4a050703040361006200f28f671e"
+  },
+  {
+   "name": "zero-terminated texts: last zero missing",
+   "hex": "524f4a050702040361006211394ba2"
+  },
+  {
+   "name": "zero-terminated texts: invalid UTF-8",
+   "hex": "524f4a0507020403c300a9004d5b7c77"
+  },
+  {
+   "name": "zero-terminated texts: trailing",
+   "hex": "524f4a0507020403610062006300313dff43"
+  },
+  {
+   "name": "zero-terminated bytes",
+   "hex": "524f4a0507020e036100620020a78b19"
+  },
+  {
+   "name": "zero-terminated big int with a letter",
+   "hex": "524f4a0507020a03313131313131313131313131313131313131313100780006b77d2d"
+  },
+  {
+   "name": "text sizes",
+   "hex": "524f4a0504036162a4fb3ff4"
+  },
+  {
+   "name": "bytes sizes",
+   "hex": "524f4a050e036162c01b829b"
+  },
+  {
+   "name": "date layout",
+   "hex": "524f4a050b040000e5a74976"
+  },
+  {
+   "name": "omitted fraction without fraction",
+   "hex": "524f4a050b090000b634917e"
+  },
+  {
+   "name": "date offset",
+   "hex": "524f4a050b0101780026d9eed3"
+  },
+  {
+   "name": "date without time with offset",
+   "hex": "524f4a050b00015a0063f8e0cc"
+  },
+  {
+   "name": "date after 9999",
+   "hex": "524f4a050b0000c282e602068660fd"
+  },
+  {
+   "name": "huge list",
+   "hex": "524f4a0507808080808080808010009bfd2e62"
+  },
+  {
+   "name": "129 levels",
+   "hex": "524f4a0507010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070107010701070100963017cd"
+  },
+  {
+   "name": "invalid deflate",
+   "hex": "524f4a850561626364656e575b2e"
+  },
+  {
+   "name": "deflate shorter than declared",
+   "hex": "524f4a850263000058853ff7"
+  },
+  {
+   "name": "deflate longer than declared",
+   "hex": "524f4a8501636000003eb832b8"
+  },
+  {
+   "name": "deflate with trailing bytes",
+   "hex": "524f4a850163000078108a3bae"
+  },
+  {
+   "name": "huge opened size",
+   "hex": "524f4a858080808080206300007d7e13e8"
+  },
+  {
+   "name": "one million nulls",
+   "hex": "524f4a0507c0843d006fdf1fb2"
+  },
+  {
+   "name": "one million equal integers",
+   "hex": "524f4a0507c0843d010002007f84e8bd"
+  },
+  {
+   "name": "one million empty lists",
+   "hex": "524f4a0507c0843d070000480e9fb0"
+  },
+  {
+   "name": "one million empty objects",
+   "hex": "524f4a0507c0843d0800930664c7"
+  },
+  {
+   "name": "one million empty bytes",
+   "hex": "524f4a0507c0843d0e0015a13e91"
+  },
+  {
+   "name": "one million equal dates",
+   "hex": "524f4a0507c0843d0b07062b30333a303001000200c1ab6bc7"
+  },
+  {
+   "name": "one million objects with one field",
+   "hex": "524f4a0507c0843d08010161000f8a09d9"
+  },
+  {
+   "name": "huge name in many objects",
+   "hex": "524f4a858a8040edc1310100200800307dc45856b10905e8405443f86e8baeb567e6b900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009fc60308301387"
+  },
+  {
+   "name": "huge name in many maps",
+   "hex": "524f4a85cebe40edc1b11100101000307f38959dac62931f5acf10da24234f9d710100000000000080dba365ae0d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0a9940749e75d01"
+  },
+  {
+   "name": "huge, nearly equal names in many maps",
+   "hex": "524f4a8596fd8001edc1b10d80301004b0fb0844859411580d26619e1f918a31d2d83edeafced10000000000000040ef63bbaa9239931b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060b5a71a00000000000000e8fc559b28da"
+  },
+  {
+   "name": "too many fields in zero objects",
+   "hex": "524f4a05070008c0843d0161000161000161000161000161000161000161000161000161004ceb18e5"
+  }
+ ]
+}

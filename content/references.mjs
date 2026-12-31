@@ -1,0 +1,76 @@
+const LANGUAGE = "ComputerLanguage", TOOL = "SoftwareApplication", DOCUMENT = "CreativeWork";
+const rfc = (number, name) => [DOCUMENT, `RFC ${number}: ${name}`, `https://www.rfc-editor.org/info/rfc${number}/`];
+
+/** Official pages of what the site mentions: [schema.org type, name, address]. */
+export const REFERENCES = {
+  php: [LANGUAGE, "PHP", "https://www.php.net/"],
+  python: [LANGUAGE, "Python", "https://www.python.org/"],
+  javascript: [LANGUAGE, "JavaScript", "https://developer.mozilla.org/en-US/docs/Web/JavaScript"],
+  typescript: [LANGUAGE, "TypeScript", "https://www.typescriptlang.org/"],
+  java: [LANGUAGE, "Java", "https://dev.java/"],
+  kotlin: [LANGUAGE, "Kotlin", "https://kotlinlang.org/"],
+  csharp: [LANGUAGE, "C#", "https://learn.microsoft.com/en-us/dotnet/csharp/"],
+  go: [LANGUAGE, "Go", "https://go.dev/"],
+  ruby: [LANGUAGE, "Ruby", "https://www.ruby-lang.org/"],
+  dart: [LANGUAGE, "Dart", "https://dart.dev/"],
+  swift: [LANGUAGE, "Swift", "https://www.swift.org/"],
+  c: [LANGUAGE, "C", "https://www.open-std.org/jtc1/sc22/wg14/"],
+  cpp: [LANGUAGE, "C++", "https://isocpp.org/"],
+  rust: [LANGUAGE, "Rust", "https://rust-lang.org/"],
+
+  composer: [TOOL, "Composer", "https://getcomposer.org/"],
+  pie: [TOOL, "PIE", "https://github.com/php/pie"],
+  laravel: [TOOL, "Laravel", "https://laravel.com/"],
+  pypi: [TOOL, "PyPI", "https://pypi.org/"],
+  node: [TOOL, "Node.js", "https://nodejs.org/"],
+  npm: [TOOL, "npm", "https://www.npmjs.com/"],
+  maven: [TOOL, "Maven Central", "https://central.sonatype.com/"],
+  dotnet: [TOOL, ".NET", "https://dotnet.microsoft.com/"],
+  nuget: [TOOL, "NuGet", "https://www.nuget.org/"],
+  goPackages: [TOOL, "pkg.go.dev", "https://pkg.go.dev/"],
+  rubygems: [TOOL, "RubyGems", "https://rubygems.org/"],
+  flutter: [TOOL, "Flutter", "https://flutter.dev/"],
+  pub: [TOOL, "pub.dev", "https://pub.dev/"],
+  conan: [TOOL, "Conan", "https://conan.io/"],
+  vcpkg: [TOOL, "vcpkg", "https://vcpkg.io/"],
+  crates: [TOOL, "crates.io", "https://crates.io/"],
+  docker: [TOOL, "Docker", "https://www.docker.com/"],
+
+  json: [DOCUMENT, "JSON", "https://www.json.org/"],
+  jsonStandard: rfc(8259, "The JavaScript Object Notation (JSON) Data Interchange Format"),
+  deflate: rfc(1951, "DEFLATE Compressed Data Format Specification"),
+  keywords: rfc(2119, "Key words for use in RFCs to Indicate Requirement Levels"),
+  jsonPointer: rfc(6901, "JavaScript Object Notation (JSON) Pointer"),
+  jsonPatch: rfc(6902, "JavaScript Object Notation (JSON) Patch"),
+  mergePatch: rfc(7396, "JSON Merge Patch"),
+  messagepack: [DOCUMENT, "MessagePack", "https://msgpack.org/"],
+  cbor: [DOCUMENT, "CBOR", "https://cbor.io/"],
+  arrow: [DOCUMENT, "Apache Arrow", "https://arrow.apache.org/"],
+  parquet: [DOCUMENT, "Apache Parquet", "https://parquet.apache.org/"],
+  protobuf: [DOCUMENT, "Protocol Buffers", "https://protobuf.dev/"],
+};
+
+const EVERY_LANGUAGE = ["php", "python", "javascript", "java", "csharp", "go", "ruby", "dart", "swift", "c", "cpp", "rust"];
+
+/** For each page, the languages of its library and what else it mentions. */
+export const PAGE_REFERENCES = {
+  home: { languages: EVERY_LANGUAGE, mentions: ["json"] },
+  quickstart: { mentions: ["php", "python", "node", "typescript", "java", "kotlin", "dotnet", "go", "ruby", "dart", "swift", "cpp", "rust", "laravel", "docker"] },
+  format: { mentions: ["jsonStandard", "deflate", "keywords"] },
+  functions: { mentions: ["python", "javascript", "jsonPointer", "jsonPatch", "mergePatch"] },
+  examples: { mentions: ["json"] },
+  languages: { mentions: EVERY_LANGUAGE },
+  performance: { mentions: ["json", "messagepack", "cbor", "arrow", "parquet", "protobuf"] },
+  security: { mentions: [] },
+  brand: { mentions: [] },
+  php: { languages: ["php"], mentions: ["composer", "pie", "laravel", "docker"] },
+  python: { languages: ["python"], mentions: ["pypi", "rust"] },
+  javascript: { languages: ["javascript"], mentions: ["node", "npm"] },
+  java: { languages: ["java"], mentions: ["maven"] },
+  dotnet: { languages: ["csharp"], mentions: ["dotnet", "nuget"] },
+  go: { languages: ["go"], mentions: ["goPackages"] },
+  ruby: { languages: ["ruby"], mentions: ["rubygems"] },
+  dart: { languages: ["dart"], mentions: ["flutter", "pub"] },
+  swift: { languages: ["swift"], mentions: [] },
+  cpp: { languages: ["c", "cpp"], mentions: ["conan", "vcpkg"] },
+};

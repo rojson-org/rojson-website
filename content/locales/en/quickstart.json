@@ -1,0 +1,41 @@
+{
+  "title": "Quickstart: server, client and Docker",
+  "description": "How to install ROJSON and use it in an API, in PHP, Python, Node.js, TypeScript, Java, Kotlin, .NET, Go, Ruby, Dart, Swift, C++ and Rust, with Docker.",
+  "heading": "Quickstart",
+  "intro": "The same orders API in each language: install the package, write the server and the client, and run them with Docker.",
+  "accept": "The server reads the `Accept` header. A client that asks for `application/vnd.rojson` gets ROJSON. Any other client gets JSON, so the clients you already have keep working.",
+  "labels": {
+    "extension": "PIE, optional extension",
+    "image": "Docker image with the extension",
+    "browser": "Browser, without installing",
+    "typesIncluded": "npm, types included",
+    "project": ".csproj file",
+    "xcode": "Xcode, in Add Package Dependencies",
+    "libcurl": "client.cpp, with libcurl"
+  },
+  "frameworks": {
+    "php": "The first file is plain PHP. The second does the same in Laravel, at `/api/orders`. If your project has no `routes/api.php`, run `php artisan install:api`.",
+    "python": "It uses FastAPI.",
+    "javascript": "It uses Express.",
+    "typescript": "It uses Express. Node.js 24 runs the `.ts` files without compiling them.",
+    "java": "It uses Spring Boot.",
+    "kotlin": "It uses Ktor, and the same library as Java.",
+    "dotnet": "It uses the ASP.NET Core minimal API.",
+    "go": "It uses only the standard library.",
+    "ruby": "The first file uses Sinatra. The second does the same in Rails.",
+    "dart": "It uses shelf. A Flutter app needs only the client.",
+    "rust": "It uses axum."
+  },
+  "sections": {
+    "install": { "title": "Install in {language}", "package": "Package:" },
+    "code": { "title": "Server and client" },
+    "server": { "title": "Server", "text": "`GET /orders` returns the list, and `POST /orders` receives orders." },
+    "client": { "title": "Client", "text": "It gets the orders and sends them back. It works with the server in any of the languages." },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "Test",
+      "text": "The first command does not ask for ROJSON, so the response is JSON. The last one converts the file to JSON with the tool in the Python package.",
+      "reference": "All functions, types and limits are in [{language}]({page})."
+    }
+  }
+}

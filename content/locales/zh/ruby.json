@@ -1,0 +1,46 @@
+{
+  "title": "Ruby 库：安装与参考",
+  "description": "如何使用 Bundler 在 Ruby 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Ruby",
+  "intro": "该 gem 没有依赖，需要 Ruby 3.2 或更高版本。与 `json` 库一样，`ROJSON.generate` 用于写入，`ROJSON.parse` 用于读取。",
+  "sections": {
+    "install": { "title": "安装" },
+    "usage": { "title": "用法", "files": "文件" },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["选项", "作用"],
+        "rows": [
+          ["`compress: false`", "写入时不压缩。默认情况下，压缩后更小时才压缩。"],
+          ["`symbolize_names: true`", "以符号形式返回键。"],
+          ["`fields: [...]`", "只读取这些字段。"],
+          ["`max_values:`, `max_bytes:`", "打开时的限制。"]
+        ]
+      },
+      "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。"
+    },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "读回"],
+        "rows": [
+          ["`Integer`", "`Integer`，最多 4,300 位"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["UTF-8 编码的 `String`、`Symbol`", "`String`"],
+          ["`Encoding::BINARY` 编码的 `String`，例如 `File.binread` 返回的字符串", "`Encoding::BINARY` 编码的 `String`"],
+          ["`Time`, `DateTime`, `Date`", "ISO 8601 格式的 `String`"],
+          ["`Array`, `Set`", "`Array`"],
+          ["`Hash`, `Struct`, `Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "读取到的字符串是冻结的，因为重复的值共用同一个对象。要修改字符串，请先调用 `dup`。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效或超出限制时，抛出 `ROJSON::ParserError`。值无法写入时，抛出 `ROJSON::GeneratorError`。两者都是 `ROJSON::Error` 的子类。",
+      "quickstart": "[快速开始](/quickstart#ruby)中有使用 Docker 的完整 API。"
+    }
+  }
+}

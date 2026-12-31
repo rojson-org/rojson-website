@@ -1,0 +1,36 @@
+{
+  "title": "Biblioteca para Java: instalação e referência",
+  "description": "Como instalar o ROJSON em Java com Maven ou Gradle. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "Java",
+  "intro": "Sem dependências, para Java 17 ou mais novo. Grava e abre records, classes, Map e listas.",
+  "sections": {
+    "install": { "title": "Instalar", "maven": "Com Maven:", "gradle": "Com Gradle:" },
+    "usage": { "title": "Uso", "untyped": "Sem uma classe" },
+    "options": { "title": "Campos e limites", "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits)." },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Sem classe, volta como", "Em um record, cabe em"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "qualquer inteiro em que o valor caiba"],
+          ["`BigInteger`", "`BigInteger`, ou `Long` se couber", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double`; recusa se perderia algarismos", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "o tipo original"],
+          ["datas de `java.time`", "`String` ISO 8601", "o tipo original"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["listas e vetores", "`List<Object>`", "`List`, `Set`, vetor"],
+          ["`Map`, record, classe com getters", "`Map<String, Object>`", "`Map`, record, classe com setters"],
+          ["`Optional`", "o valor ou `null`", "`Optional`"]
+        ]
+      },
+      "missing": "Campo que falta no documento vira `null`, 0 ou `false`. Campo que sobra é ignorado.",
+      "decimals": "Zeros no fim de um `BigDecimal` não são guardados: 59.90 volta como 59.9. O valor é o mesmo, mas `equals` diferencia os dois. Compare com `compareTo`."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido, limite estourado e valor que não cabe no tipo pedido lançam `RojsonException`, que não precisa ser declarada. Os tempos estão em [Desempenho](/performance)."
+    }
+  }
+}

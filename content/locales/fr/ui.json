@@ -1,0 +1,36 @@
+{
+  "title": "ROJSON",
+  "description": "ROJSON stocke et transporte des données dans des fichiers .rojson. Chaque nom de champ est écrit une seule fois, et vous pouvez n'ouvrir que les champs dont vous avez besoin.",
+  "skipToContent": "Aller au contenu",
+  "openMenu": "Menu",
+  "closeMenu": "Fermer",
+  "mainMenu": "Principal",
+  "language": "Langue du site",
+  "menu": {
+    "/": "Accueil",
+    "/quickstart": "Prise en main",
+    "/format": "Format",
+    "/functions": "Fonctions",
+    "/examples": "Exemples",
+    "/languages": "Langages",
+    "/performance": "Performances"
+  },
+  "footer": {
+    "version": "ROJSON {series}",
+    "description": "Des données dans des fichiers `.rojson`, pour PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ et Rust. [Spécification](/format) [Sécurité](/security) [Marque](/brand)",
+    "sourceCode": "Code source"
+  },
+  "playMotion": "Lancer l'animation",
+  "stopMotion": "Arrêter l'animation",
+  "copy": "Copier",
+  "copied": "Copié",
+  "selected": "Sélectionné",
+  "backToTop": "Retour en haut",
+  "onThisPage": "Sur cette page",
+  "package": "{package} sur {registry}",
+  "programmingLanguage": "Langage de programmation",
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse n'existe pas. Revenez à la [page d'accueil](/)."
+  }
+}

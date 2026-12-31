@@ -1,0 +1,49 @@
+{
+  "title": "Dart と Flutter ライブラリ：インストールとリファレンス",
+  "description": "Dart と Flutter で ROJSON を pub からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "Dart と Flutter",
+  "intro": "このパッケージには依存関係がなく、Dart 3.3 以降が必要です。アプリ、サーバー、Web で動作します。`rojson.encode` で書き込み、`rojson.decode` で読み込みます。",
+  "sections": {
+    "install": { "title": "インストール" },
+    "usage": {
+      "title": "使い方",
+      "classes": "`toJson` と `fromJson` をすでに持つクラスは、変更なしで使えます。",
+      "untyped": "クラスを使わない場合"
+    },
+    "options": {
+      "title": "オプション",
+      "table": {
+        "head": ["RojsonCodec の引数", "動作"],
+        "rows": [
+          ["`compress: false`", "圧縮せずに書き込みます。デフォルトでは、結果が小さくなる場合に圧縮します。"],
+          ["`fields: [...]`", "指定したフィールドだけを開きます。`decode` と `decodeList` でも使えます。"],
+          ["`toEncodable`", "`toJson` を持たないオブジェクトを変換します。"],
+          ["`maxValues`、`maxBytes`", "開くときの上限です。"]
+        ]
+      },
+      "limits": "デフォルトの上限は、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。"
+    },
+    "streaming": { "title": "ストリームの読み書き", "tab": "ストリーム" },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "読み込んだ値"],
+        "rows": [
+          ["`int`", "`int`、収まらない場合は `BigInt`"],
+          ["`double`", "`double`"],
+          ["`String`", "`String`"],
+          ["`DateTime`", "ISO 8601 形式の `String`"],
+          ["`Uint8List`", "`Uint8List`"],
+          ["リスト", "`List<dynamic>`"],
+          ["`Map`、`toJson` を持つオブジェクト", "`Map<String, dynamic>`"]
+        ]
+      },
+      "web": "Web では、`int` の上限は 2^53 です。また、JavaScript は整数と浮動小数点数を区別しないため、`1.0` は `1` として書き込まれます。"
+    },
+    "errors": {
+      "title": "エラー",
+      "text": "無効なデータや上限を超えたデータでは、`RojsonException` がスローされます。これは `FormatException` でもあります。",
+      "quickstart": "[クイックスタート](/quickstart#dart)には、Docker で動く完全な API の例があります。"
+    }
+  }
+}

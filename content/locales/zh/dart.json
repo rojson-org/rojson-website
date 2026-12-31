@@ -1,0 +1,49 @@
+{
+  "title": "Dart 和 Flutter 库：安装与参考",
+  "description": "如何使用 pub 在 Dart 和 Flutter 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Dart 和 Flutter",
+  "intro": "该包没有依赖，需要 Dart 3.3 或更高版本，可用于应用、服务器和 Web。`rojson.encode` 用于写入，`rojson.decode` 用于读取。",
+  "sections": {
+    "install": { "title": "安装" },
+    "usage": {
+      "title": "用法",
+      "classes": "项目中已有 `toJson` 和 `fromJson` 的类无需修改即可使用。",
+      "untyped": "不使用类"
+    },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["RojsonCodec 的参数", "作用"],
+        "rows": [
+          ["`compress: false`", "写入时不压缩。默认情况下，压缩后更小时才压缩。"],
+          ["`fields: [...]`", "只读取这些字段。也可用于 `decode` 和 `decodeList`。"],
+          ["`toEncodable`", "转换没有 `toJson` 的对象。"],
+          ["`maxValues`, `maxBytes`", "打开时的限制。"]
+        ]
+      },
+      "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。"
+    },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "读回"],
+        "rows": [
+          ["`int`", "`int`，超出范围时为 `BigInt`"],
+          ["`double`", "`double`"],
+          ["`String`", "`String`"],
+          ["`DateTime`", "ISO 8601 格式的 `String`"],
+          ["`Uint8List`", "`Uint8List`"],
+          ["列表", "`List<dynamic>`"],
+          ["`Map`、带 `toJson` 的对象", "`Map<String, dynamic>`"]
+        ]
+      },
+      "web": "在 Web 上，`int` 最大到 2^53，`1.0` 会写成 `1`，因为 JavaScript 不区分这两者。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效或超出限制时，抛出 `RojsonException`，它同时也是 `FormatException`。",
+      "quickstart": "[快速开始](/quickstart#dart)中有使用 Docker 的完整 API。"
+    }
+  }
+}

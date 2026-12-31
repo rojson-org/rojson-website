@@ -1,0 +1,36 @@
+{
+  "title": "Java 库：安装与参考",
+  "description": "如何使用 Maven 或 Gradle 在 Java 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Java",
+  "intro": "该库没有依赖，需要 Java 17 或更高版本。它可以写入和读取 record、类、Map 和列表。",
+  "sections": {
+    "install": { "title": "安装", "maven": "使用 Maven：", "gradle": "使用 Gradle：" },
+    "usage": { "title": "用法", "untyped": "不使用类" },
+    "options": { "title": "字段和限制", "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。" },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "不使用类时读到", "record 中可用"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "能容纳该值的任意整数类型"],
+          ["`BigInteger`", "`BigInteger`，范围允许时为 `Long`", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double`；如果会丢失数字则拒绝", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "原始类型"],
+          ["`java.time` 日期", "ISO 8601 格式的 `String`", "原始类型"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["列表和数组", "`List<Object>`", "`List`、`Set`、数组"],
+          ["`Map`、record、带 getter 的类", "`Map<String, Object>`", "`Map`、record、带 setter 的类"],
+          ["`Optional`", "其中的值或 `null`", "`Optional`"]
+        ]
+      },
+      "missing": "文档中缺少的字段会变为 `null`、0 或 `false`。多余的字段会被忽略。",
+      "decimals": "`BigDecimal` 末尾的零不会存储：59.90 读回后为 59.9。两者数值相同，但 `equals` 认为它们不同。请用 `compareTo` 比较。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效、超出限制，或值与请求的类型不符时，抛出 `RojsonException`，它是非受检异常。耗时数据见[性能](/performance)。"
+    }
+  }
+}

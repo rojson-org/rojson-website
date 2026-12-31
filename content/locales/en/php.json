@@ -1,0 +1,68 @@
+{
+  "title": "PHP library: installation and reference",
+  "description": "How to install ROJSON in PHP with Composer. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "PHP",
+  "intro": "`rojson_encode` writes and `rojson_decode` reads. There is a PHP library, which needs PHP 8.1 and `zlib`, and a native extension with the same functions.",
+  "sections": {
+    "install": { "title": "Install", "composer": "With Composer:" },
+    "extension": {
+      "title": "Native extension",
+      "tab": "Extension",
+      "text": "Code that uses the library does not change. When the extension is loaded, the library uses it for the conversion.",
+      "pie": "[PIE]({pie}) is the official installer for PHP extensions, in place of PECL. It compiles the extension on your machine, so it also needs Rust 1.82.",
+      "image": "For Docker, there are images of the official PHP with the extension enabled, in the `-cli`, `-fpm` and `-apache` variants:",
+      "build": "To build from source, you need the PHP headers, a C compiler and Rust 1.82.",
+      "contents": "The extension alone has the functions and the classes `Bytes`, `BigInt` and `RojsonException`. To write and read streams, install the library too. A static PHP build, such as the one in Laravel Herd Lite, cannot load extensions."
+    },
+    "docker": { "title": "Test with Docker", "tab": "Docker", "text": "These commands compare JSON and ROJSON in the PHP version you choose. You only need Docker. Without `PHP_VERSION`, they use PHP 8.4. To test your own data, put a `.json` file in the `docker/` folder and pass its name." },
+    "usage": { "title": "Usage", "fields": "Open only some fields" },
+    "network": {
+      "title": "Over HTTP",
+      "respond": "Send a response",
+      "receive": "Receive a request",
+      "laravel": "In a Laravel controller",
+      "models": "The library supports `JsonSerializable`, so models and collections are written as in `toJson()`."
+    },
+    "images": { "title": "Images and other files", "tab": "Images", "text": "PHP uses the same type for text and bytes. Use `Rojson\\Bytes` to mark a value as binary." },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams" },
+    "functions": {
+      "title": "Functions",
+      "table": {
+        "head": ["Function", "What it does"],
+        "rows": [
+          ["`rojson_encode($value, $compress = true)`", "Returns the bytes in a string."],
+          ["`rojson_decode($data, $associative = false, $fields = null, $maxValues = null, $maxBytes = null)`", "Returns the data. Objects come back as `stdClass`, or as arrays with `$associative`. The last two parameters are the limits. By default they depend on the size of the input."],
+          ["`Rojson::encode` and `Rojson::decode`", "The same, as methods of the library class."],
+          ["`Rojson::writeStream($stream, $records, $batch = 1000, $append = false)`", "Writes records in blocks. Accepts an array or a generator."],
+          ["`Rojson::readStream($stream, ...)`", "A generator that returns one record at a time."]
+        ]
+      }
+    },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "You get back"],
+        "rows": [
+          ["`null`, `bool`, `int`, `float`, `string`", "the same value and type"],
+          ["sequential array", "array"],
+          ["array with keys, `stdClass`, object with public properties", "`stdClass` or array"],
+          ["`[]`", "empty array. For an empty object, use `new stdClass`"],
+          ["`JsonSerializable`", "what `jsonSerialize()` returns"],
+          ["`DateTimeInterface`", "ISO 8601 text"],
+          ["backed enum", "its value"],
+          ["`Rojson\\Bytes`", "`Rojson\\Bytes`, which converts to string"],
+          ["`GMP`, `Rojson\\BigInt`", "`int`, or `Rojson\\BigInt` beyond 64 bits"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Errors and limits",
+      "items": [
+        "Invalid data, text that is not UTF-8 and unsupported types throw `Rojson\\RojsonException`.",
+        "The default limits stop at 5 million values and 128 MiB after opening. The PHP `memory_limit` also applies, and a large document may need more.",
+        "In the extension, the memory used during the conversion does not count towards `memory_limit`. The data returned to PHP does.",
+        "Times for `json_encode` and for ROJSON, with and without the extension, are in [Performance](/performance)."
+      ]
+    }
+  }
+}

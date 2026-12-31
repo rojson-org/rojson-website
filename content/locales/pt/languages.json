@@ -1,0 +1,46 @@
+{
+  "title": "Bibliotecas para PHP, Python, Node.js, Java e outras",
+  "description": "Bibliotecas em PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ e Rust, e como criar em outra linguagem.",
+  "heading": "Linguagens",
+  "intro": "Um arquivo `.rojson` gravado em uma linguagem abre em qualquer outra. Há bibliotecas em PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ e Rust. Um kit de testes confere bibliotecas em outras linguagens.",
+  "sections": {
+    "libraries": {
+      "title": "Bibliotecas",
+      "head": ["Linguagem", "Pacote", "Requisitos", "Para quê"],
+      "rows": {
+        "php": { "name": "PHP", "requires": "PHP 8.1 com zlib", "use": "uso geral, sem dependências" },
+        "extension": { "name": "PHP, extensão", "requires": "PHP 8.1 com extensões", "use": "as mesmas funções, com núcleo em Rust" },
+        "python": { "name": "Python", "requires": "Python 3.10", "use": "uso geral, com núcleo em Rust" },
+        "javascript": { "name": "JavaScript e Node.js", "requires": "Node 22 ou navegador atual", "use": "uso geral, sem dependências, com tipos para TypeScript" },
+        "java": { "name": "Java", "requires": "Java 17", "use": "uso geral, sem dependências; serve também para Kotlin" },
+        "dotnet": { "name": ".NET", "requires": ".NET 8", "use": "uso geral, sem dependências" },
+        "go": { "name": "Go", "requires": "Go 1.23", "use": "uso geral, só com a biblioteca padrão" },
+        "ruby": { "name": "Ruby", "requires": "Ruby 3.2", "use": "uso geral, sem dependências" },
+        "dart": { "name": "Dart e Flutter", "requires": "Dart 3.3", "use": "aplicativos, servidores e web, sem dependências" },
+        "swift": { "name": "Swift", "requires": "Swift 5.9; iOS 15, macOS 12 ou Linux", "use": "aplicativos, com a zlib do sistema" },
+        "cpp": { "name": "C e C++", "requires": "C11 ou C++17, com zlib", "use": "uso geral" },
+        "rust": { "name": "Rust", "requires": "Rust 1.82 e um compilador C", "use": "uso geral e núcleo dos pacotes de Python e PHP" }
+      },
+      "reference": ["Python puro", "`rojson_ref.py`", "só a biblioteca padrão", "referência para estudar o formato; lenta"],
+      "examples": "Um exemplo completo em cada uma, com servidor, cliente e Docker, está em [Implementar](/quickstart)."
+    },
+    "rust": {
+      "title": "Rust",
+      "write": "`Builder` grava direto em colunas, sem montar um `Value` antes:",
+      "read": "`Document` lê as colunas sem montar objetos:"
+    },
+    "new-language": {
+      "title": "Criar em outra linguagem",
+      "tab": "Criar em outra",
+      "needs": "A linguagem precisa de UTF-8, float de 64 bits, CRC-32, deflate e um leitor de JSON para rodar os testes. Dá para seguir esta ordem:",
+      "steps": [
+        "Leia as [primitivas](/format#primitives): `varint`, `zigzag` e `uints`.",
+        "Escreva o leitor, um tipo de coluna por vez, sem compactação.",
+        "Rode os casos `valid` de [conformance.json](/conformance.json). Cada um traz o JSON e o ROJSON em hexadecimal.",
+        "Rode os casos `invalid`. Todos precisam falhar com erro tratado, nunca com travamento.",
+        "Escreva o gravador. Qualquer escolha de tipo vale, desde que o dado volte igual. Para começar, bastam texto, inteiro, float, lista e objeto."
+      ],
+      "kit": "São {valid} casos válidos e {invalid} inválidos. As bibliotecas desta página passam por mais dois testes. Cada uma abre documentos aleatórios gravados pelas outras. Diante de arquivos adulterados, todas têm que aceitar ou recusar os mesmos."
+    }
+  }
+}

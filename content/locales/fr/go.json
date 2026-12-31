@@ -1,0 +1,48 @@
+{
+  "title": "Bibliothèque Go : installation et référence",
+  "description": "Comment installer ROJSON en Go avec go get. Du code pour écrire et lire des fichiers .rojson, avec les options, les types et les erreurs.",
+  "heading": "Go",
+  "intro": "Le package n'utilise que la bibliothèque standard et nécessite Go 1.23 ou plus récent. `Marshal` écrit et `Unmarshal` lit, comme dans `encoding/json`.",
+  "sections": {
+    "install": { "title": "Installation" },
+    "usage": {
+      "title": "Utilisation",
+      "tags": "Si un champ n'a pas de tag `rojson`, le tag `json` est utilisé. À la lecture, le nom doit correspondre exactement, majuscules et minuscules comprises.",
+      "untyped": "Sans struct"
+    },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Option", "Effet"],
+        "rows": [
+          ["`Compress(false)`", "Écrit sans compression. Par défaut, le package compresse quand le résultat est plus petit."],
+          ["`Fields(\"id\", \"total\")`", "N'ouvre que ces champs."],
+          ["`DisallowUnknownFields()`", "Rejette un champ que la struct n'a pas."],
+          ["`MaxValues(n)`, `MaxBytes(n)`", "Limites à l'ouverture."]
+        ]
+      },
+      "limits": "Les limites par défaut dépendent de la taille de l'entrée. Voir [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Écrire et lire un flux", "tab": "Flux" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["Vous écrivez", "Dans any, vous obtenez", "Dans une struct, utilisez"],
+        "rows": [
+          ["entiers", "`int64`, ou `*big.Int` au-delà de 64 bits", "tout type entier capable de contenir la valeur"],
+          ["`float64`, `float32`", "`float64`", "`float64`, `float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "`string` en ISO 8601", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["slices", "`[]any`", "`[]T`"],
+          ["struct, map", "`map[string]any`", "struct, map"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Erreurs",
+      "text": "Des données invalides renvoient `ErrInvalid`, et des données au-delà des limites renvoient `ErrLimit`. Testez-les avec `errors.Is`. Une valeur incompatible avec le type demandé renvoie `*UnmarshalTypeError`.",
+      "quickstart": "La page [Prise en main](/quickstart#go) présente une API complète avec Docker."
+    }
+  }
+}

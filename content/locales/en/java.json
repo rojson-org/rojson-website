@@ -1,0 +1,36 @@
+{
+  "title": "Java library: installation and reference",
+  "description": "How to install ROJSON in Java with Maven or Gradle. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "Java",
+  "intro": "The library has no dependencies and needs Java 17 or later. It writes and reads records, classes, maps and lists.",
+  "sections": {
+    "install": { "title": "Install", "maven": "With Maven:", "gradle": "With Gradle:" },
+    "usage": { "title": "Usage", "untyped": "Without a class" },
+    "options": { "title": "Fields and limits", "limits": "The default limits depend on the size of the input. See [Limits](/security#limits)." },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "Without a class, you get", "In a record, use"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "any integer type that fits the value"],
+          ["`BigInteger`", "`BigInteger`, or `Long` if it fits", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double`; rejected if digits would be lost", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "the original type"],
+          ["`java.time` dates", "`String` in ISO 8601", "the original type"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["lists and arrays", "`List<Object>`", "`List`, `Set`, array"],
+          ["`Map`, record, class with getters", "`Map<String, Object>`", "`Map`, record, class with setters"],
+          ["`Optional`", "the value or `null`", "`Optional`"]
+        ]
+      },
+      "missing": "A field missing from the document becomes `null`, 0 or `false`. An extra field is ignored.",
+      "decimals": "Trailing zeros of a `BigDecimal` are not stored: 59.90 comes back as 59.9. The value is the same, but `equals` treats them as different. Compare them with `compareTo`."
+    },
+    "errors": {
+      "title": "Errors",
+      "text": "Invalid data, data above a limit and a value that does not fit the requested type throw `RojsonException`, which is unchecked. The times are in [Performance](/performance)."
+    }
+  }
+}

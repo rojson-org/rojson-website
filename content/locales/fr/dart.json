@@ -1,0 +1,49 @@
+{
+  "title": "Bibliothèque Dart et Flutter : installation et référence",
+  "description": "Comment installer ROJSON en Dart et Flutter avec pub. Du code pour écrire et lire des fichiers .rojson, avec les options, les types et les erreurs.",
+  "heading": "Dart et Flutter",
+  "intro": "Le package n'a aucune dépendance et nécessite Dart 3.3 ou plus récent. Il fonctionne dans les applications, sur les serveurs et sur le web. `rojson.encode` écrit et `rojson.decode` lit.",
+  "sections": {
+    "install": { "title": "Installation" },
+    "usage": {
+      "title": "Utilisation",
+      "classes": "Les classes de votre projet qui ont déjà `toJson` et `fromJson` fonctionnent sans modification.",
+      "untyped": "Sans classe"
+    },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Dans RojsonCodec", "Effet"],
+        "rows": [
+          ["`compress: false`", "Écrit sans compression. Par défaut, il compresse quand le résultat est plus petit."],
+          ["`fields: [...]`", "N'ouvre que ces champs. Existe aussi dans `decode` et `decodeList`."],
+          ["`toEncodable`", "Convertit les objets qui n'ont pas de `toJson`."],
+          ["`maxValues`, `maxBytes`", "Limites à l'ouverture."]
+        ]
+      },
+      "limits": "Les limites par défaut dépendent de la taille de l'entrée. Voir [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Écrire et lire un flux", "tab": "Flux" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["Vous écrivez", "Vous récupérez"],
+        "rows": [
+          ["`int`", "`int`, ou `BigInt` s'il ne tient pas"],
+          ["`double`", "`double`"],
+          ["`String`", "`String`"],
+          ["`DateTime`", "`String` en ISO 8601"],
+          ["`Uint8List`", "`Uint8List`"],
+          ["listes", "`List<dynamic>`"],
+          ["`Map`, objet avec `toJson`", "`Map<String, dynamic>`"]
+        ]
+      },
+      "web": "Sur le web, `int` va jusqu'à 2^53, et `1.0` est écrit `1`, car JavaScript ne distingue pas les deux."
+    },
+    "errors": {
+      "title": "Erreurs",
+      "text": "Des données invalides ou au-delà des limites lèvent `RojsonException`, qui est aussi une `FormatException`.",
+      "quickstart": "La page [Prise en main](/quickstart#dart) présente une API complète avec Docker."
+    }
+  }
+}

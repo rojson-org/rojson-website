@@ -1,0 +1,68 @@
+{
+  "title": "Biblioteca para PHP: instalação e referência",
+  "description": "Como instalar o ROJSON em PHP com Composer. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "PHP",
+  "intro": "`rojson_encode` grava e `rojson_decode` abre. Há uma biblioteca em PHP, que precisa de PHP 8.1 e `zlib`, e uma extensão nativa com as mesmas funções.",
+  "sections": {
+    "install": { "title": "Instalar", "composer": "Com o Composer:" },
+    "extension": {
+      "title": "Extensão nativa",
+      "tab": "Extensão",
+      "text": "O código que usa a biblioteca não muda. Com a extensão carregada, a biblioteca usa a extensão para converter.",
+      "pie": "O [PIE]({pie}) é o instalador oficial de extensões do PHP, no lugar do PECL. Ele compila a extensão na sua máquina, por isso também precisa do Rust 1.82.",
+      "image": "Com Docker, há o PHP oficial com a extensão já ligada, nas variantes `-cli`, `-fpm` e `-apache`:",
+      "build": "Para compilar a partir do código, é preciso ter os cabeçalhos do PHP, um compilador C e Rust 1.82.",
+      "contents": "A extensão sozinha já traz as funções e as classes `Bytes`, `BigInt` e `RojsonException`. Para gravar e ler aos poucos, instale também a biblioteca. PHP estático, como o do Laravel Herd Lite, não carrega extensões."
+    },
+    "docker": { "title": "Testar com Docker", "tab": "Docker", "text": "Estes comandos comparam JSON e ROJSON na versão do PHP que você escolher. Só é preciso ter o Docker. Sem `PHP_VERSION`, usam a 8.4. Para testar com os seus dados, ponha um arquivo `.json` na pasta `docker/` e passe o nome dele." },
+    "usage": { "title": "Uso", "fields": "Abrir só alguns campos" },
+    "network": {
+      "title": "Pela rede",
+      "respond": "Responder",
+      "receive": "Receber",
+      "laravel": "Em um controller do Laravel",
+      "models": "A biblioteca respeita `JsonSerializable`. Por isso, modelos e coleções são gravados como em `toJson()`."
+    },
+    "images": { "title": "Imagens e outros arquivos", "tab": "Imagens", "text": "O PHP guarda texto e bytes no mesmo tipo. Use `Rojson\\Bytes` para dizer que o conteúdo é binário." },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "functions": {
+      "title": "Funções",
+      "table": {
+        "head": ["Função", "O que faz"],
+        "rows": [
+          ["`rojson_encode($value, $compress = true)`", "Devolve os bytes em uma string."],
+          ["`rojson_decode($data, $associative = false, $fields = null, $maxValues = null, $maxBytes = null)`", "Devolve o dado. Objetos vêm como `stdClass`, ou como array com `$associative`. Os dois últimos são os limites, que por padrão dependem do tamanho recebido."],
+          ["`Rojson::encode` e `Rojson::decode`", "O mesmo, na classe da biblioteca."],
+          ["`Rojson::writeStream($stream, $records, $batch = 1000, $append = false)`", "Grava registros em blocos. Aceita array ou gerador."],
+          ["`Rojson::readStream($stream, ...)`", "Gerador que devolve um registro por vez."]
+        ]
+      }
+    },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Volta como"],
+        "rows": [
+          ["`null`, `bool`, `int`, `float`, `string`", "o mesmo valor e tipo"],
+          ["array em sequência", "array"],
+          ["array com chaves, `stdClass`, objeto com propriedades públicas", "`stdClass` ou array"],
+          ["`[]`", "array vazio. Para objeto vazio, use `new stdClass`"],
+          ["`JsonSerializable`", "o que `jsonSerialize()` devolver"],
+          ["`DateTimeInterface`", "texto ISO 8601"],
+          ["enum com valor", "o valor"],
+          ["`Rojson\\Bytes`", "`Rojson\\Bytes`, que vira string sozinho"],
+          ["`GMP`, `Rojson\\BigInt`", "`int`, ou `Rojson\\BigInt` se passa de 64 bits"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Erros e limites",
+      "items": [
+        "Conteúdo inválido, texto que não é UTF-8 e tipo não suportado lançam `Rojson\\RojsonException`.",
+        "Os limites padrão param em 5 milhões de valores e 128 MiB abertos. O `memory_limit` do PHP também vale: documento grande pode precisar de mais.",
+        "Na extensão, a memória usada durante a conversão não conta no `memory_limit`. O dado entregue ao PHP conta.",
+        "Os tempos de `json_encode` e do ROJSON, com e sem a extensão, estão em [Desempenho](/performance)."
+      ]
+    }
+  }
+}

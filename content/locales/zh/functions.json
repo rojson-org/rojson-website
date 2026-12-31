@@ -1,0 +1,43 @@
+{
+  "title": "函数及其 JSON 对应函数",
+  "description": "ROJSON 在 Python 和 JavaScript 中的函数，与 JSON 中的对应函数并列对照：按路径读取值、比较文档、只发送更改以及读取数据流。",
+  "heading": "函数",
+  "intro": "除了写入和读取，这些库还可以按路径获取单个值、比较文档、只发送改动，以及逐条读取流中的记录。",
+  "comparison": {
+    "title": "对照",
+    "table": {
+      "head": ["任务", "JSON", "Python 中的 ROJSON", "JavaScript 中的 ROJSON"],
+      "rows": [
+        ["写入", "`json.dumps`, `JSON.stringify`", "`dumps`", "`stringify`"],
+        ["读取", "`json.loads`, `JSON.parse`", "`loads`", "`parse`"],
+        ["文件", "`json.dump`, `json.load`", "`dump`, `load`", "`stringify` 和 `writeFile`"],
+        ["写入时转换", "`default`, `cls`, `replacer`", "`default`, `cls`", "`replacer`, `toJSON`"],
+        ["读取时转换", "`object_hook`, `parse_float`, `reviver`", "与 `json` 模块相同", "`reviver`"],
+        ["键排序", "`sort_keys`", "`sort_keys`", "无，与 JSON 相同"],
+        ["只读取部分字段", "无", "`fields=`", "`fields`"],
+        ["以表格形式读取", "无", "`loads_columns`", "无"],
+        ["以日期类型返回日期", "无", "`typed=True`", "`typed: true`"],
+        ["按路径获取值", "需要单独的库", "`pointer`", "`pointer`"],
+        ["比较和应用补丁", "需要单独的库", "`diff`, `patch`", "`diff`, `patch`, `equals`"],
+        ["更新一部分", "需要单独的库", "`merge_patch`, `merge_diff`", "`mergePatch`, `mergeDiff`"],
+        ["读取和写入流", "JSON Lines", "`StreamWriter`, `StreamReader`", "`StreamWriter`, `readStream`"],
+        ["避免重复发送文件", "无", "`pack`, `unpack`", "`pack`, `unpack`"],
+        ["缩小图片", "需要单独的库", "`image`", "无"],
+        ["描述结构", "需要单独的库", "`schema`", "无"]
+      ]
+    },
+    "missing": "ROJSON 不是文本，因此没有 `indent` 和 `ensure_ascii` 这类改变文本外观的选项。"
+  },
+  "sections": {
+    "hooks": { "title": "转换数据", "text": "你的函数接收每个值，并返回要使用的值。Python 中有 `default`、`cls`、`object_hook`、`object_pairs_hook`、`parse_float`、`parse_int` 和 `parse_constant`。JavaScript 中有 `replacer`、`reviver` 和 `toJSON`。" },
+    "types": { "title": "日期和数字", "text": "日期和 UUID 以文本形式返回。使用 `typed` 时，日期以该语言的日期类型返回，Python 还会返回 `UUID`。最多 4,300 位的整数、`NaN` 和无穷大都会保留。" },
+    "bytes": { "title": "字节", "text": "图片、文件和加密密钥以字节形式存储。在 JSON 中，它们需要使用 base64，体积会增大 33%。" },
+    "image": { "title": "更小的图片", "text": "`image` 用更少的字节返回图片。不带选项时，所有像素保持不变。使用 `quality` 时，可能会丢失一些细节。结果是 WebP 或 AVIF 文件。如果结果不会更小，则返回原来的字节。此函数只在 Python 库中提供，并需要 Pillow。" },
+    "blobs": { "title": "按哈希发送", "text": "`pack` 将每个图片或文件替换为其内容的 32 字节哈希值。接收方使用已存储的副本，只请求缺少的内容。内容可以保存在 `dict` 或 `Map` 中，用 `BlobDir` 保存在文件夹中，或用 `blobCache` 保存在浏览器中。响应请求之前，请确认请求方有权访问该内容。" },
+    "pointer": { "title": "Pointer", "text": "`pointer` 返回文档中某个路径上的值。路径遵循 JSON Pointer（RFC 6901）。" },
+    "diff": { "title": "Diff", "text": "`diff` 比较两个文档，只返回改动，格式为 JSON Patch（RFC 6902）。接收方用 `patch` 应用这些改动，得到相同的结果。原文档不会改变。" },
+    "merge": { "title": "Merge", "text": "JSON Merge Patch（RFC 7396）用于更新文档的一部分。它只包含新值，空值表示删除字段。" },
+    "streaming": { "title": "流", "text": "流是逐条记录写入和读取的，不必将全部内容保存在内存中。可以在文件末尾追加，也可以在数据通过网络到达的同时读取。" },
+    "schema": { "title": "Schema", "text": "`schema` 以 JSON Schema 描述数据，其他工具可以用它生成文档或进行验证。此函数只在 Python 库中提供。" }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON: guardar e transportar dados em arquivos .rojson",
+  "description": "ROJSON guarda e transporta dados em arquivos .rojson, com cada nome de campo escrito uma vez. Dá para abrir só os campos de que você precisa.",
+  "heading": "Dados em colunas, com cada nome escrito uma vez",
+  "intro": "ROJSON guarda e transporta dados em arquivos `.rojson`. Serve para tabelas, objetos aninhados, datas e imagens, e deixa abrir só os campos que interessam.",
+  "actions": [["Implementar", "/quickstart"], ["Converter meu JSON", "#converter"]],
+  "story": {
+    "names": "nomes de campo escritos",
+    "steps": [
+      { "title": "O JSON repete os nomes", "text": "São 180 registros com 4 campos. Cada registro traz os 4 nomes de novo." },
+      { "title": "O ROJSON escreve cada nome uma vez", "text": "O nome fica no topo da coluna. Os valores do mesmo campo ficam juntos, na ordem original." },
+      { "title": "Valores repetidos viram um só", "text": "Textos repetidos vão para um dicionário. Os ids viram uma regra: começar em 1 e somar 1, 180 vezes." },
+      { "title": "Abra só um campo", "text": "Para ler as idades, o programa pula as outras colunas." },
+      { "title": "O arquivo fica menor", "text": "30 mil pedidos aninhados em três arquivos. A área de cada quadrado acompanha o tamanho do arquivo." }
+    ]
+  },
+  "converter": {
+    "title": "Os mesmos dados nos dois formatos",
+    "text": "Edite o JSON e veja como ele fica em ROJSON."
+  },
+  "figures": {
+    "title": "30 mil pedidos aninhados, em Python",
+    "size": "menos espaço que JSON com zlib: {rojson} e {json}",
+    "read": "razão entre os tempos para abrir tudo: {json} com orjson e zlib, {rojson} com ROJSON",
+    "write": "razão entre os tempos para criar: {json} com orjson e zlib, {rojson} com ROJSON",
+    "more": "Outros formatos e dados em [Desempenho](/performance)."
+  },
+  "differences": {
+    "title": "Diferenças para o JSON",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["Muitos registros parecidos", "repete os nomes", "escreve cada nome uma vez"],
+        ["Ler e editar a olho nu", "sim", "precisa de ferramenta"],
+        ["Abrir só alguns campos", "lê tudo", "pula o que não foi pedido"],
+        ["Imagem ou arquivo dentro do dado", "texto em base64, 33% maior", "bytes"],
+        ["Inteiro acima de 2^53", "pode perder precisão", "exato"],
+        ["Campo repetido no objeto", "depende de quem lê", "recusado"],
+        ["Arquivo corrompido", "pode passar sem aviso", "detectado por CRC-32"],
+        ["Disponível em", "toda linguagem", "PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ e Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "No código",
+    "reference": "Instalação e referência em {language}",
+    "more": "Há também uma biblioteca em Rust e um kit de testes para criar outras. Veja [Linguagens](/languages). Para uma API completa, com Docker, veja [Implementar](/quickstart)."
+  }
+}

@@ -1,0 +1,99 @@
+{
+ "glossary": {
+  "glossary": {
+   "title": "ROJSON terms",
+   "terms": [
+    { "term": "column", "definition": "The values of one field, one after the other.", "see": ["payload", "type"] },
+    { "term": "type", "definition": "One byte that says how to read the payload.", "see": ["column"] },
+    { "term": "payload", "definition": "The bytes that hold the values of a column.", "see": ["column", "dictionary"] },
+    { "term": "dictionary", "definition": "A list of distinct values, used when they repeat.", "see": ["payload"] }
+   ]
+  }
+ },
+ "recipe": {
+  "recipe": {
+   "name": "Pancakes",
+   "yields": 12,
+   "minutes": 25,
+   "ingredients": [
+    { "name": "flour", "qty": 200, "unit": "g" },
+    { "name": "milk", "qty": 300, "unit": "ml" },
+    { "name": "oil", "qty": 30, "unit": "ml" },
+    { "name": "sugar", "qty": 25, "unit": "g" },
+    { "name": "egg", "qty": 2, "unit": "piece" }
+   ],
+   "steps": [
+    "Mix the flour and the sugar.",
+    "Add the milk, the oil and the eggs.",
+    "Rest the batter for ten minutes.",
+    "Cook each side for two minutes."
+   ]
+  }
+ },
+ "weather-station": {
+  "station": "SEA-07",
+  "location": { "city": "Seattle", "latitude": 47.6062, "longitude": -122.3321, "altitude": 53 },
+  "reading": {
+   "at": "2026-12-30T14:00:00Z",
+   "temperature": 7.4,
+   "humidity": 81,
+   "wind": { "speed": 11.2, "direction": "SE" }
+  },
+  "device": { "model": "WS-200", "battery": 0.87, "online": true }
+ },
+ "calendar": {
+  "day": "2026-12-30",
+  "events": [
+   { "time": "08:00", "title": "Team meeting", "room": "Blue" },
+   { "time": "09:00", "title": "Project review" },
+   null,
+   { "time": "10:30", "title": "Interview", "room": "Green" },
+   { "time": "11:30", "title": "Planning" },
+   null,
+   { "time": "14:00", "title": "Customer visit", "room": "Lobby" },
+   { "time": "15:30", "title": "Demo", "room": "Blue" },
+   null,
+   { "time": "17:00", "title": "Daily summary" }
+  ]
+ },
+ "settings": {
+  "app": {
+   "name": "shop",
+   "version": "3.2.1",
+   "environment": "production",
+   "port": 8080,
+   "language": "en-US",
+   "database": {
+    "host": "db.internal.example.com",
+    "port": 5432,
+    "name": "shop",
+    "min_connections": 5,
+    "max_connections": 50,
+    "timeout_ms": 3000,
+    "ssl": true
+   },
+   "cache": { "host": "cache.internal.example.com", "port": 6379, "ttl_s": 900, "prefix": "shop:" },
+   "email": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "sender": "no-reply@example.com",
+    "default_subject": "Your order from the shop"
+   },
+   "files": {
+    "public": "/srv/shop/public",
+    "temporary": "/var/tmp/shop",
+    "max_upload_mb": 25,
+    "types": ["image/png", "image/jpeg", "image/webp", "application/pdf"]
+   },
+   "log": { "level": "info", "file": "/var/log/shop/app.log", "max_size_mb": 100, "keep": 14 },
+   "routes": [
+    { "path": "/", "screen": "home" },
+    { "path": "/products", "screen": "products" },
+    { "path": "/cart", "screen": "cart" },
+    { "path": "/account", "screen": "account", "restricted": true },
+    { "path": "/admin", "screen": "admin", "restricted": true }
+   ],
+   "features": { "new_search": true, "free_shipping": false, "recommendations": true, "limit_per_customer": null }
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Marque : logo, couleurs et règles d'utilisation",
+  "description": "Le logo ROJSON en SVG et en PNG, les couleurs de la marque et leurs règles d'utilisation.",
+  "heading": "Marque",
+  "intro": "Fichiers du logo, couleurs et règles pour les articles, les conférences, les intégrations et les imprimés.",
+  "sections": {
+    "logo": {
+      "title": "Logo",
+      "text": "Le logo se compose d'une plaque orange à angles droits, de capitales noires inclinées et de guillemets stylisés. Le SVG reste net à toutes les tailles. Le PNG mesure 3000 pixels de large.",
+      "download": "Télécharger {name} en {format}",
+      "versions": {
+        "rojson-logo": [
+          "Principal",
+          "Pour la plupart des usages."
+        ],
+        "rojson-logo-inverted": [
+          "Inversé",
+          "Plaque noire, lettres blanches."
+        ],
+        "rojson-logo-grayscale": [
+          "Niveaux de gris",
+          "Pour l'impression sans couleur."
+        ],
+        "rojson-logo-black": [
+          "Une couleur, noir",
+          "Les lettres sont ajourées et laissent voir le fond."
+        ],
+        "rojson-logo-white": [
+          "Une couleur, blanc",
+          "Les lettres sont ajourées et laissent voir le fond."
+        ],
+        "rojson-wordmark-black": [
+          "Sans plaque, noir",
+          "Pour les fonds clairs."
+        ],
+        "rojson-wordmark-white": [
+          "Sans plaque, blanc",
+          "Pour les fonds sombres."
+        ]
+      }
+    },
+    "colors": {
+      "title": "Couleurs",
+      "head": [
+        "Couleur",
+        "HEX",
+        "RGB",
+        "Usage"
+      ],
+      "names": {
+        "orange": [
+          "Orange",
+          "Couleur principale"
+        ],
+        "black": [
+          "Noir",
+          "Logo et texte"
+        ],
+        "white": [
+          "Blanc",
+          "Sur les fonds sombres"
+        ],
+        "charcoal": [
+          "Anthracite",
+          "Texte secondaire"
+        ],
+        "light-gray": [
+          "Gris clair",
+          "Fonds neutres"
+        ]
+      },
+      "contrast": "Le noir sur l'orange a un contraste de {black} pour 1. Le blanc sur l'orange n'atteint que {white} pour 1, ce qui est difficile à lire."
+    },
+    "typography": {
+      "title": "Typographie",
+      "text": "Les lettres du logo ont été dessinées pour lui : aucune police ne les reproduit. Pour les titres des supports associés, utilisez Exo 2 ExtraBold Italic."
+    },
+    "rules": {
+      "title": "Règles",
+      "items": [
+        "Conservez les proportions d'origine.",
+        "Conservez l'inclinaison des lettres.",
+        "N'ajoutez ni ombre ni contour.",
+        "Utilisez une version blanche sur les fonds sombres et une version noire sur les fonds clairs.",
+        "Ne placez pas de texte blanc sur l'orange.",
+        "Avant d'imprimer, vérifiez avec l'imprimeur le rendu de l'orange en CMJN."
+      ]
+    },
+    "guide": {
+      "title": "Guide en PDF",
+      "text": "Le PDF contient les couleurs, les règles et toutes les versions : [anglais](/brand/guide/rojson-brand-guide.en.pdf), [portugais](/brand/guide/rojson-brand-guide.pt.pdf)."
+    }
+  }
+}

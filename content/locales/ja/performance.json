@@ -1,0 +1,62 @@
+{
+  "title": "パフォーマンス：JSON とのサイズと時間の比較",
+  "description": "ROJSON、JSON、MessagePack、CBOR、Arrow、Parquet のサイズと処理時間の測定結果。",
+  "heading": "パフォーマンス",
+  "columns": ["フォーマット", "サイズ", "書き込み", "読み込み"],
+  "notApplicable": "該当なし",
+  "variants": {
+    "uncompressed": "{format}、圧縮なし",
+    "one-field": "{format}、1 フィールド",
+    "no-extension": "{format}、拡張なし"
+  },
+  "datasets": { "flat": "フラットなレコード 100,000 件", "orders": "ネストした注文 30,000 件" },
+  "compressed": "{dataset}、圧縮あり",
+  "uncompressed": "{dataset}、圧縮なし",
+  "sizes": {
+    "title": "JSON + zlib とのサイズ比較",
+    "baseline": "JSON + zlib",
+    "note": "棒が短いほど、ファイルが小さいことを示します。",
+    "names": {
+      "time-series": "時系列、50,000 点",
+      "unique-keys": "一意のキー、8,000 行",
+      "dates": "ISO 形式の日付、一部は小数秒つき",
+      "mixed-list": "複数の型が混在するリスト",
+      "geojson": "GeoJSON、ポリゴン 1,000 個",
+      "access-log": "アクセスログ、20,000 行",
+      "sparse-rows": "疎な行、500 フィールド",
+      "id-map": "id からオブジェクトへのマップ、50,000 件",
+      "uuids": "ランダムな UUID",
+      "small-record": "小さなレコード 1 件",
+      "random-numbers": "ランダムな数値",
+      "nested-settings": "ネストした設定",
+      "api-response": "API のレスポンス、10 件",
+      "long-text": "長いテキスト"
+    }
+  },
+  "python": "Python オブジェクトからバイト列への変換と、その逆の変換にかかる時間です。",
+  "small": {
+    "title": "小さなドキュメント",
+    "text": "Python で、ドキュメントを 1 つずつ処理しました。時間の単位はマイクロ秒です。",
+    "names": {
+      "record": "4 フィールドのレコード",
+      "response": "10 件のレスポンス",
+      "glossary": "用語集",
+      "recipe": "レシピ",
+      "weather-station": "気象観測所",
+      "calendar": "休憩のある予定表",
+      "settings": "アプリケーションの設定"
+    }
+  },
+  "method": {
+    "title": "測定方法",
+    "items": [
+      "Python 3.14、PHP 8.5、Node.js 22、Java 25、.NET 8、ROJSON 0.5 を使いました。各時間は、複数回の実行のうち最も短いものです。",
+      "JSON には各言語の関数を使いました。Java だけは Jackson 2.18 を使っています。データは、変換先のクラスを指定せず、マップとリストとして開きます。",
+      "zlib はレベル 6、zstd はレベル 3 で、どちらも各ライブラリのデフォルトです。Python の ROJSON は `libdeflate` で圧縮します。",
+      "Arrow と Parquet は、Python オブジェクトから変換し、Python オブジェクトに戻しています。データをすでに列としてメモリに持つプログラムではこの変換が不要なため、時間は短くなります。",
+      "Protobuf、Avro、FlatBuffers は、事前にスキーマが必要なため含めていません。",
+      "データはすべて合成したものです。自分のデータのサイズは[コンバーター](/)で確認できます。"
+    ],
+    "repeat": "[プログラムとデータ]({link})は公開されており、誰でも同じ測定を再現できます。"
+  }
+}

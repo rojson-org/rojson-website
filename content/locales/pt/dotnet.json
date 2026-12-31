@@ -1,0 +1,46 @@
+{
+  "title": "Biblioteca para .NET: instalação e referência",
+  "description": "Como instalar o ROJSON em .NET com NuGet. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": ".NET",
+  "intro": "Biblioteca em C#, sem dependências, para .NET 8 ou mais novo. `Serialize` grava e `Deserialize` abre.",
+  "sections": {
+    "install": { "title": "Instalar" },
+    "usage": { "title": "Uso", "untyped": "Sem uma classe" },
+    "network": { "title": "Pela rede" },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Em RojsonOptions", "O que faz"],
+        "rows": [
+          ["`Compress`", "Compacta quando isso deixa o resultado menor. Ligado por padrão."],
+          ["`CamelCase`", "Grava `CreatedAt` como `createdAt`. Ao abrir, maiúsculas e minúsculas não importam."],
+          ["`Fields`", "Abre só estes campos. Aqui o nome precisa ser igual ao gravado."],
+          ["`MaxValues`, `MaxBytes`", "Limites ao abrir. O padrão depende do tamanho recebido. Veja [Limites](/security#limits)."]
+        ]
+      }
+    },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Sem classe, volta como", "Em uma classe, cabe em"],
+        "rows": [
+          ["inteiros", "`long`, ou `BigInteger` se passa de 64 bits", "qualquer inteiro em que o valor caiba"],
+          ["`double`, `float`", "`double`", "`double`, `float`, `decimal`"],
+          ["`decimal`", "`double`; recusa se perderia algarismos", "`decimal`"],
+          ["`string`, `enum`, `Guid`", "`string`", "o tipo original"],
+          ["`DateTime`, `DateTimeOffset`, `DateOnly`", "`string` ISO 8601", "o tipo original"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["listas e vetores", "`List<object?>`", "`List<T>`, `T[]`, `HashSet<T>`"],
+          ["dicionário, record, classe, tipo anônimo", "`Dictionary<string, object?>`", "dicionário, record, classe"],
+          ["`JsonDocument`, `JsonElement`, `JsonNode`", "o conteúdo", "um tipo que corresponda ao conteúdo"]
+        ]
+      },
+      "attributes": "Os atributos `[JsonPropertyName]` e `[JsonIgnore]`, de `System.Text.Json`, são respeitados."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido, limite estourado e valor que não cabe no tipo pedido lançam `RojsonException`. Os tempos estão em [Desempenho](/performance)."
+    }
+  }
+}

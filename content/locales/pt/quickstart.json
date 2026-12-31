@@ -1,0 +1,41 @@
+{
+  "title": "Implementar: servidor, cliente e Docker",
+  "description": "Como instalar e usar o ROJSON em uma API, em PHP, Python, Node.js, TypeScript, Java, Kotlin, .NET, Go, Ruby, Dart, Swift, C++ e Rust, com Docker.",
+  "heading": "Implementar",
+  "intro": "A mesma API de pedidos em cada linguagem: instalar, enviar, receber e subir com Docker.",
+  "accept": "O servidor olha o cabeçalho `Accept`. Quem pede `application/vnd.rojson` recebe ROJSON. Quem não pede continua recebendo JSON, e os clientes que já existem não precisam mudar.",
+  "labels": {
+    "extension": "PIE, extensão opcional",
+    "image": "Imagem Docker com a extensão",
+    "browser": "Navegador, sem instalar",
+    "typesIncluded": "npm, com os tipos incluídos",
+    "project": "Arquivo .csproj",
+    "xcode": "Xcode, em Add Package Dependencies",
+    "libcurl": "client.cpp, com libcurl"
+  },
+  "frameworks": {
+    "php": "O primeiro arquivo é PHP puro. O segundo faz o mesmo no Laravel, em `/api/orders`. Se o projeto ainda não tem `routes/api.php`, rode `php artisan install:api`.",
+    "python": "Usa FastAPI.",
+    "javascript": "Usa Express.",
+    "typescript": "Usa Express. O Node 24 roda os arquivos `.ts` sem compilar.",
+    "java": "Usa Spring Boot.",
+    "kotlin": "Usa Ktor. A biblioteca é a mesma do Java.",
+    "dotnet": "Usa a API mínima do ASP.NET Core.",
+    "go": "Usa só a biblioteca padrão.",
+    "ruby": "O primeiro arquivo usa Sinatra. O segundo faz o mesmo no Rails.",
+    "dart": "Usa shelf. Em um aplicativo Flutter, basta o cliente.",
+    "rust": "Usa axum."
+  },
+  "sections": {
+    "install": { "title": "Instalar em {language}", "package": "Pacote" },
+    "code": { "title": "Servidor e cliente" },
+    "server": { "title": "Servidor", "text": "Responde `GET /orders` com a lista e recebe pedidos em `POST /orders`." },
+    "client": { "title": "Cliente", "text": "Busca os pedidos e envia de volta. Funciona com o servidor em qualquer uma das linguagens." },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "Testar",
+      "text": "O primeiro comando não pede ROJSON, e a resposta vem em JSON. O último converte o arquivo para JSON com a ferramenta do pacote Python.",
+      "reference": "Todas as funções, tipos e limites estão em [{language}]({page})."
+    }
+  }
+}

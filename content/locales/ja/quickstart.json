@@ -1,0 +1,41 @@
+{
+  "title": "クイックスタート：サーバー、クライアント、Docker",
+  "description": "ROJSON をインストールして API で使う方法。PHP、Python、Node.js、TypeScript、Java、Kotlin、.NET、Go、Ruby、Dart、Swift、C++、Rust の例を Docker つきで紹介します。",
+  "heading": "クイックスタート",
+  "intro": "同じ注文 API を各言語で作ります。パッケージをインストールし、サーバーとクライアントを書き、Docker で実行します。",
+  "accept": "サーバーは `Accept` ヘッダーを読みます。`application/vnd.rojson` を要求するクライアントには ROJSON を返します。それ以外のクライアントには JSON を返すため、既存のクライアントはそのまま動作します。",
+  "labels": {
+    "extension": "PIE、任意の拡張",
+    "image": "拡張入りの Docker イメージ",
+    "browser": "ブラウザー、インストール不要",
+    "typesIncluded": "npm、型定義を同梱",
+    "project": ".csproj ファイル",
+    "xcode": "Xcode の Add Package Dependencies",
+    "libcurl": "client.cpp、libcurl を使用"
+  },
+  "frameworks": {
+    "php": "最初のファイルは、フレームワークを使わない PHP です。2 つ目は、同じ処理を Laravel の `/api/orders` で行います。プロジェクトに `routes/api.php` がない場合は、`php artisan install:api` を実行してください。",
+    "python": "FastAPI を使います。",
+    "javascript": "Express を使います。",
+    "typescript": "Express を使います。Node.js 24 は、`.ts` ファイルをコンパイルせずに実行できます。",
+    "java": "Spring Boot を使います。",
+    "kotlin": "Ktor と、Java と同じライブラリを使います。",
+    "dotnet": "ASP.NET Core の Minimal API を使います。",
+    "go": "標準ライブラリだけを使います。",
+    "ruby": "最初のファイルは Sinatra を使います。2 つ目は、同じ処理を Rails で行います。",
+    "dart": "shelf を使います。Flutter アプリに必要なのはクライアントだけです。",
+    "rust": "axum を使います。"
+  },
+  "sections": {
+    "install": { "title": "{language} でのインストール", "package": "パッケージ：" },
+    "code": { "title": "サーバーとクライアント" },
+    "server": { "title": "サーバー", "text": "`GET /orders` は注文の一覧を返し、`POST /orders` は注文を受け取ります。" },
+    "client": { "title": "クライアント", "text": "注文を取得し、それを送り返します。どの言語のサーバーとも通信できます。" },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "テスト",
+      "text": "最初のコマンドは ROJSON を要求しないため、レスポンスは JSON です。最後のコマンドは、Python パッケージのツールでファイルを JSON に変換します。",
+      "reference": "すべての関数、型、上限は [{language}]({page}) のページにあります。"
+    }
+  }
+}

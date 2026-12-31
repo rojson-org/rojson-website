@@ -1,0 +1,62 @@
+{
+  "title": "Performances : taille et temps face à JSON",
+  "description": "Mesures de taille et de temps pour ROJSON, JSON, MessagePack, CBOR, Arrow et Parquet.",
+  "heading": "Performances",
+  "columns": ["Format", "Taille", "Écriture", "Lecture"],
+  "notApplicable": "sans objet",
+  "variants": {
+    "uncompressed": "{format}, sans compression",
+    "one-field": "{format}, un seul champ",
+    "no-extension": "{format} sans l'extension"
+  },
+  "datasets": { "flat": "100 000 enregistrements plats", "orders": "30 000 commandes imbriquées" },
+  "compressed": "{dataset}, avec compression",
+  "uncompressed": "{dataset}, sans compression",
+  "sizes": {
+    "title": "Taille par rapport à JSON avec zlib",
+    "baseline": "JSON avec zlib",
+    "note": "Plus la barre est courte, plus le fichier est petit.",
+    "names": {
+      "time-series": "Série temporelle, 50 000 points",
+      "unique-keys": "Clés uniques, 8 000 lignes",
+      "dates": "Dates ISO, certaines avec fraction",
+      "mixed-list": "Liste de types mélangés",
+      "geojson": "GeoJSON, 1 000 polygones",
+      "access-log": "Journal d'accès, 20 000 lignes",
+      "sparse-rows": "Lignes creuses, 500 champs",
+      "id-map": "Map d'id vers objet, 50 000",
+      "uuids": "UUID aléatoires",
+      "small-record": "Un petit enregistrement",
+      "random-numbers": "Nombres aléatoires",
+      "nested-settings": "Configuration imbriquée",
+      "api-response": "Réponse d'API, 10 enregistrements",
+      "long-text": "Texte long"
+    }
+  },
+  "python": "Temps pour passer d'objets Python aux octets, et inversement.",
+  "small": {
+    "title": "Petits documents",
+    "text": "Un document à la fois, en Python. Les temps sont en microsecondes.",
+    "names": {
+      "record": "Enregistrement de 4 champs",
+      "response": "Réponse de 10 éléments",
+      "glossary": "Glossaire",
+      "recipe": "Recette",
+      "weather-station": "Station météo",
+      "calendar": "Agenda avec pauses",
+      "settings": "Configuration d'application"
+    }
+  },
+  "method": {
+    "title": "Méthode de mesure",
+    "items": [
+      "Python 3.14, PHP 8.5, Node.js 22, Java 25, .NET 8 et ROJSON 0.5. Chaque temps est le plus bas de plusieurs exécutions.",
+      "JSON utilise les fonctions de chaque langage, sauf en Java, où il s'agit de Jackson 2.18. Les données s'ouvrent sous forme de maps et de listes, sans classe cible.",
+      "zlib utilise le niveau 6 et zstd le niveau 3, valeurs par défaut de chaque bibliothèque. ROJSON en Python compresse avec `libdeflate`.",
+      "Arrow et Parquet partent d'objets Python et y reviennent. Les programmes qui gardent déjà des colonnes en mémoire n'ont pas besoin de cette conversion, et leurs temps sont plus bas.",
+      "Protobuf, Avro et FlatBuffers sont absents, car ils exigent de définir d'abord un schéma.",
+      "Toutes les données sont synthétiques. Pour connaître la taille des vôtres, utilisez le [convertisseur](/)."
+    ],
+    "repeat": "Les [programmes et les données]({link}) sont publics : tout le monde peut refaire les mesures."
+  }
+}

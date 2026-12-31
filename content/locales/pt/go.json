@@ -1,0 +1,48 @@
+{
+  "title": "Biblioteca para Go: instalação e referência",
+  "description": "Como instalar o ROJSON em Go com go get. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "Go",
+  "intro": "Só com a biblioteca padrão, para Go 1.23 ou mais novo. `Marshal` grava e `Unmarshal` abre, como em `encoding/json`.",
+  "sections": {
+    "install": { "title": "Instalar" },
+    "usage": {
+      "title": "Uso",
+      "tags": "Sem a tag `rojson`, vale a tag `json`. Ao abrir, o nome precisa ser idêntico, com maiúsculas e minúsculas.",
+      "untyped": "Sem uma struct"
+    },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Opção", "O que faz"],
+        "rows": [
+          ["`Compress(false)`", "Grava sem compactar. Por padrão, compacta quando isso deixa o resultado menor."],
+          ["`Fields(\"id\", \"total\")`", "Abre só estes campos."],
+          ["`DisallowUnknownFields()`", "Recusa campo que a struct não tem."],
+          ["`MaxValues(n)`, `MaxBytes(n)`", "Limites ao abrir."]
+        ]
+      },
+      "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Em any, volta como", "Em uma struct, cabe em"],
+        "rows": [
+          ["inteiros", "`int64`, ou `*big.Int` se passa de 64 bits", "qualquer inteiro em que o valor caiba"],
+          ["`float64`, `float32`", "`float64`", "`float64`, `float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "`string` ISO 8601", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["listas", "`[]any`", "`[]T`"],
+          ["struct, map", "`map[string]any`", "struct, map"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido é `ErrInvalid` e conteúdo acima dos limites é `ErrLimit`. Confira com `errors.Is`. Valor que não cabe no tipo pedido é `*UnmarshalTypeError`.",
+      "quickstart": "Uma API completa, com Docker, está em [Implementar](/quickstart#go)."
+    }
+  }
+}

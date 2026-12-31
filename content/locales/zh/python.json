@@ -1,0 +1,78 @@
+{
+  "title": "Python 库：安装与参考",
+  "description": "如何使用 pip 在 Python 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Python",
+  "intro": "包名为 `rojson`，核心由 Rust 编译。`dumps` 和 `loads` 的选项与 `json` 模块相同，但处理的是字节。",
+  "sections": {
+    "install": {
+      "title": "安装",
+      "versions": "Python 3.10 至 3.14：",
+      "wheels": "已为 glibc 2.38 或更高版本的 Linux x86-64 提供预编译包。其他系统请参见[如何构建](#build)。"
+    },
+    "usage": {
+      "title": "用法",
+      "fields": "只读取部分字段",
+      "fieldsText": "其他字段会被跳过，不会解码。",
+      "columns": "以表格形式读取",
+      "columnsText": "`loads_columns` 为每个字段返回一个列表，不会为每一行构造 `dict`。",
+      "files": "文件"
+    },
+    "functions": {
+      "title": "函数",
+      "table": {
+        "head": ["函数", "作用"],
+        "rows": [
+          ["`dumps(obj, *, default, skipkeys, allow_nan, sort_keys, compress, cls)`", "返回 `bytes`。选项和默认值与 `json.dumps` 相同，另有 `compress=True`，在压缩后更小时压缩。"],
+          ["`loads(data, *, fields, typed, max_values, max_bytes, ...)`", "返回数据。接受 `bytes`、`bytearray` 和 `memoryview`，也接受 `json.loads` 的钩子：`object_hook`、`object_pairs_hook`、`parse_float`、`parse_int`、`parse_constant` 和 `cls`。`fields` 作用于最外层的对象或对象列表。"],
+          ["`loads_columns(data, *, fields, typed, max_values, max_bytes)`", "将对象列表读取为 `{field: [values]}`。不存在的字段为 `None`。"],
+          ["`dump(obj, fp, ...)`, `load(fp, ...)`", "与 `dumps` 和 `loads` 相同，但使用以二进制模式打开的文件。"],
+          ["`StreamWriter(fp, batch=1000)`, `StreamReader(fp)`", "写入和读取记录流。"],
+          ["`image(data, *, quality=None, format=\"webp\", max_pixels=25000000)`", "用更少的字节返回图片。接受 PNG、JPEG、WebP、AVIF、GIF 和 BMP。超过 `max_pixels` 时返回原图。需要 Pillow。"],
+          ["`pack(obj, store, *, known=None, min_size=1024)`, `unpack(data, store)`", "写入和读取按哈希发送大块内容的文档。`pack_blobs(hashes, store)` 和 `add_blobs(data, store)` 用于处理缺少的内容。"],
+          ["`BlobDir(path, max_bytes=None)`", "用于存储按哈希发送的内容的文件夹。"],
+          ["`pointer(doc, path[, default])`", "返回 JSON Pointer 所指的值。"],
+          ["`diff(a, b)`, `patch(doc, operations)`", "创建和应用 JSON Patch。"],
+          ["`merge_diff(a, b)`, `merge_patch(doc, changes)`", "创建和应用 JSON Merge Patch。"],
+          ["`schema(data)`", "返回描述数据的 JSON Schema。"],
+          ["`ROJSONEncoder`, `ROJSONDecoder`", "可以继承并通过 `cls` 传入的类。"]
+        ]
+      },
+      "examples": "示例见[函数](/functions)。"
+    },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "读回", "使用 typed=True"],
+        "rows": [
+          ["`None`, `bool`, `int`, `float`, `str`, `list`, `dict`", "相同的值和类型；`int` 最多 4300 位", "相同"],
+          ["`bytes`, `bytearray`, `memoryview`", "`bytes`", "相同"],
+          ["`tuple`", "`list`", "相同"],
+          ["`datetime`, `date`", "ISO 8601 格式的 `str`", "`datetime`, `date`"],
+          ["`UUID`", "`str`", "`UUID`"],
+          ["`Enum`", "成员的值", "相同"],
+          ["dataclass", "`dict`", "相同"],
+          ["`int`、`float`、`bool` 或 `None` 类型的键", "`str`，与 `json.dumps` 相同", "相同"]
+        ]
+      },
+      "typed": "使用 `typed=True` 时，格式与日期或 UUID 完全一致的文本也会被转换，即使它是以 `str` 写入的。如果一列中只有部分文本是日期，则整列仍为文本。",
+      "others": "对于其他类型，请通过 `default` 传入函数，或通过 `cls` 传入类："
+    },
+    "errors": {
+      "title": "错误和限制",
+      "items": [
+        "数据无效或损坏时，抛出 `rojson.ROJSONDecodeError`，它是 `ValueError` 的子类。",
+        "类型不受支持时，抛出 `TypeError`。",
+        "数据超过 128 层或含有循环引用时，抛出 `ValueError`。"
+      ],
+      "limits": "`max_values` 和 `max_bytes` 的默认值取决于输入的大小，参见[限制](/security#limits)。"
+    },
+    "cli": {
+      "title": "命令行",
+      "convert": "`convert` 不会覆盖已有文件。如果 JSON 的同一对象中有重复字段，它会拒绝转换，因为转换会丢失数据。`.jsonl` 文件会转换为流。"
+    },
+    "build": {
+      "title": "构建",
+      "text": "需要 Rust 1.85 或更高版本和 C 编译器。在已激活的虚拟环境中，进入 `python/` 文件夹运行："
+    }
+  }
+}

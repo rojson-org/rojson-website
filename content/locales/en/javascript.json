@@ -1,0 +1,64 @@
+{
+  "title": "JavaScript and Node.js library: installation and reference",
+  "description": "How to install ROJSON in JavaScript and Node.js with npm. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "JavaScript and Node.js",
+  "intro": "The library has no dependencies and works in Node.js and in browsers. `stringify` writes and `parse` reads, with bytes instead of text.",
+  "sections": {
+    "install": {
+      "title": "Install",
+      "requirements": "You need Node.js 22 or a current browser:",
+      "browser": "In a browser, without installing:",
+      "file": "The library is a single file, [rojson.mjs](/rojson.mjs). You can also copy it into your project."
+    },
+    "usage": { "title": "Usage" },
+    "network": {
+      "title": "Over HTTP",
+      "compression": "Browsers can only compress asynchronously. There, `stringify` writes without compression and `stringifyAsync` compresses. In Node.js, both compress. `parse` opens either one, in Node.js and in browsers.",
+      "send": "Send",
+      "receive": "Receive"
+    },
+    "functions": {
+      "title": "Functions",
+      "table": {
+        "head": ["Function", "What it does"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "Returns `Uint8Array`. `replacer` is a function or a list of names, as in `JSON.stringify`."],
+          ["`stringifyAsync(value, replacer, { compress })`", "The same, in a promise. It also compresses in browsers."],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "Returns the data. Accepts `Uint8Array`, `Buffer` and `ArrayBuffer`. `reviver` works as in `JSON.parse`."],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "Write and read a stream of records. `readStream` accepts the `body` of a `fetch` response."],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "Write and read a document whose large contents are sent by hash. `packBlobs(hashes, store)` and `addBlobs(bytes, store)` handle the missing ones."],
+          ["`blobCache(name)`", "Stores the contents sent by hash in the browser."],
+          ["`pointer(doc, path, fallback)`", "Returns the value at a JSON Pointer."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Create and apply a JSON Patch."],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "Create and apply a JSON Merge Patch."],
+          ["`equals(a, b)`", "Compares the content and ignores the order of the fields."]
+        ]
+      },
+      "examples": "There are examples in [Functions](/functions)."
+    },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "You get back"],
+        "rows": [
+          ["`null`, boolean, number, text, list, object", "the same, including `-0`, `NaN` and `Infinity`, which JSON loses"],
+          ["`BigInt`", "`BigInt` above `Number.MAX_SAFE_INTEGER`; otherwise, a number"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["other typed arrays, such as `Float32Array`", "list of numbers"],
+          ["`Date`", "ISO 8601 text, or `Date` with `typed: true`"],
+          ["object with `toJSON`", "what `toJSON` returns"],
+          ["`undefined` field", "nothing, as in JSON; in a list, `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Errors and limits",
+      "items": [
+        "Invalid or corrupted data throws `ROJSONError`, exported by the same file.",
+        "Functions, symbols and circular references throw `TypeError`. `JSON.stringify` drops functions and symbols without a warning.",
+        "The defaults of `maxValues` and `maxBytes` depend on the size of the input. See [Limits](/security#limits).",
+        "Binary content used in several places of the document comes back as the same `Uint8Array` in all of them."
+      ]
+    }
+  }
+}

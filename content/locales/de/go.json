@@ -1,0 +1,48 @@
+{
+  "title": "Bibliothek für Go: Installation und Referenz",
+  "description": "ROJSON in Go mit go get installieren. Code zum Schreiben und Lesen von .rojson-Dateien, mit den Optionen, Typen und Fehlern der Bibliothek.",
+  "heading": "Go",
+  "intro": "Das Paket verwendet nur die Standardbibliothek und braucht Go 1.23 oder neuer. `Marshal` schreibt, und `Unmarshal` liest, wie in `encoding/json`.",
+  "sections": {
+    "install": { "title": "Installation" },
+    "usage": {
+      "title": "Verwendung",
+      "tags": "Hat ein Feld kein `rojson`-Tag, gilt das `json`-Tag. Beim Lesen muss der Name genau übereinstimmen, auch in der Groß- und Kleinschreibung.",
+      "untyped": "Ohne Struct"
+    },
+    "options": {
+      "title": "Optionen",
+      "table": {
+        "head": ["Option", "Wirkung"],
+        "rows": [
+          ["`Compress(false)`", "Schreibt ohne Komprimierung. Standardmäßig wird komprimiert, wenn das Ergebnis kleiner ist."],
+          ["`Fields(\"id\", \"total\")`", "Öffnet nur diese Felder."],
+          ["`DisallowUnknownFields()`", "Lehnt ein Feld ab, das im Struct fehlt."],
+          ["`MaxValues(n)`, `MaxBytes(n)`", "Limits beim Öffnen."]
+        ]
+      },
+      "limits": "Die Standardlimits hängen von der Größe der Eingabe ab. Siehe [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Streams schreiben und lesen", "tab": "Streams" },
+    "types": {
+      "title": "Typen",
+      "table": {
+        "head": ["Geschrieben", "Gelesen in any", "In einem Struct"],
+        "rows": [
+          ["Ganzzahlen", "`int64`, oder `*big.Int` bei mehr als 64 Bit", "jeder Ganzzahltyp, in den der Wert passt"],
+          ["`float64`, `float32`", "`float64`", "`float64`, `float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "`string` in ISO 8601", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["Slices", "`[]any`", "`[]T`"],
+          ["Struct, Map", "`map[string]any`", "Struct, Map"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Fehler",
+      "text": "Bei ungültigen Daten kommt `ErrInvalid` zurück, bei Daten über den Limits `ErrLimit`. Beide lassen sich mit `errors.Is` prüfen. Bei einem Wert, der nicht in den angeforderten Typ passt, kommt `*UnmarshalTypeError` zurück.",
+      "quickstart": "Unter [Erste Schritte](/quickstart#go) steht eine vollständige API mit Docker."
+    }
+  }
+}

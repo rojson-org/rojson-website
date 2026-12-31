@@ -1,0 +1,64 @@
+{
+  "title": "Bibliothèque JavaScript et Node.js : installation et référence",
+  "description": "Comment installer ROJSON en JavaScript et Node.js avec npm. Du code pour écrire et lire des fichiers .rojson, avec les options, les types et les erreurs.",
+  "heading": "JavaScript et Node.js",
+  "intro": "La bibliothèque n'a aucune dépendance et fonctionne dans Node.js et dans les navigateurs. `stringify` écrit et `parse` lit, avec des octets au lieu de texte.",
+  "sections": {
+    "install": {
+      "title": "Installation",
+      "requirements": "Il faut Node.js 22 ou un navigateur récent :",
+      "browser": "Dans un navigateur, sans installation :",
+      "file": "La bibliothèque tient en un seul fichier, [rojson.mjs](/rojson.mjs). Vous pouvez aussi le copier dans votre projet."
+    },
+    "usage": { "title": "Utilisation" },
+    "network": {
+      "title": "Via HTTP",
+      "compression": "Les navigateurs ne peuvent compresser que de façon asynchrone. Dans ce cas, `stringify` écrit sans compression et `stringifyAsync` compresse. Dans Node.js, les deux compressent. `parse` ouvre les deux formes, dans Node.js et dans les navigateurs.",
+      "send": "Envoyer",
+      "receive": "Recevoir"
+    },
+    "functions": {
+      "title": "Fonctions",
+      "table": {
+        "head": ["Fonction", "Effet"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "Renvoie un `Uint8Array`. `replacer` est une fonction ou une liste de noms, comme dans `JSON.stringify`."],
+          ["`stringifyAsync(value, replacer, { compress })`", "La même chose, dans une promesse. Compresse aussi dans les navigateurs."],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "Renvoie les données. Accepte `Uint8Array`, `Buffer` et `ArrayBuffer`. `reviver` fonctionne comme dans `JSON.parse`."],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "Écrivent et lisent un flux d'enregistrements. `readStream` accepte le `body` d'une réponse `fetch`."],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "Écrivent et lisent un document dont les contenus volumineux sont envoyés par empreinte. `packBlobs(hashes, store)` et `addBlobs(bytes, store)` traitent ceux qui manquent."],
+          ["`blobCache(name)`", "Stocke dans le navigateur les contenus envoyés par empreinte."],
+          ["`pointer(doc, path, fallback)`", "Renvoie la valeur désignée par un JSON Pointer."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Créent et appliquent un JSON Patch."],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "Créent et appliquent un JSON Merge Patch."],
+          ["`equals(a, b)`", "Compare le contenu sans tenir compte de l'ordre des champs."]
+        ]
+      },
+      "examples": "Des exemples figurent dans [Fonctions](/functions)."
+    },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["Vous écrivez", "Vous récupérez"],
+        "rows": [
+          ["`null`, booléen, nombre, texte, liste, objet", "la même chose, y compris `-0`, `NaN` et `Infinity`, que JSON perd"],
+          ["`BigInt`", "`BigInt` au-dessus de `Number.MAX_SAFE_INTEGER` ; sinon, un nombre"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["autres tableaux typés, comme `Float32Array`", "liste de nombres"],
+          ["`Date`", "texte ISO 8601, ou `Date` avec `typed: true`"],
+          ["objet avec `toJSON`", "ce que renvoie `toJSON`"],
+          ["champ `undefined`", "rien, comme en JSON ; dans une liste, `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Erreurs et limites",
+      "items": [
+        "Des données invalides ou corrompues lèvent `ROJSONError`, exportée par le même fichier.",
+        "Les fonctions, les symboles et les références circulaires lèvent `TypeError`. `JSON.stringify` supprime les fonctions et les symboles sans avertissement.",
+        "Les valeurs par défaut de `maxValues` et `maxBytes` dépendent de la taille de l'entrée. Voir [Limites](/security#limits).",
+        "Un contenu binaire utilisé à plusieurs endroits du document revient partout sous la forme du même `Uint8Array`."
+      ]
+    }
+  }
+}

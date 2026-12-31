@@ -1,0 +1,47 @@
+{
+  "title": "Библиотека для C и C++: установка и справочник",
+  "description": "Как установить ROJSON для C и C++ через vcpkg или Conan. Код для записи и чтения файлов .rojson, параметры, типы и ошибки библиотеки.",
+  "heading": "C и C++",
+  "intro": "Библиотеке нужны C11 или C++17 и `zlib`. В C++ `rojson::encode` записывает, а `rojson::decode` читает. В C для чтения служит `rojson_parse`.",
+  "sections": {
+    "install": { "title": "Установка", "conan": "Conan, conanfile.txt", "vcpkg": "vcpkg", "cmake": "CMake" },
+    "usage": {
+      "title": "Использование",
+      "untyped": "Без структуры",
+      "c": "В C",
+      "ownership": "В C значения принадлежат документу и действительны до вызова `rojson_free`. Один документ могут читать несколько потоков выполнения."
+    },
+    "options": {
+      "title": "Параметры",
+      "table": {
+        "head": ["В C++", "В C", "Что делает"],
+        "rows": [
+          ["`encode_options::compress`", "`compression`", "Сжимает, если результат получается меньше. По умолчанию включено."],
+          ["`decode_options::fields`", "`fields`, `field_count`", "Открывает только эти поля."],
+          ["`decode_options::max_values`, `max_bytes`", "`max_values`, `max_bytes`", "Лимиты при открытии."]
+        ]
+      },
+      "limits": "Лимиты по умолчанию зависят от размера входных данных. Подробнее в разделе [«Лимиты»](/security#limits). Для записи и чтения потоков используйте `rojson::stream_writer` и `rojson::stream_reader`."
+    },
+    "types": {
+      "title": "Типы",
+      "table": {
+        "head": ["Данные", "В C++", "В C"],
+        "rows": [
+          ["целое число", "`std::int64_t`, `std::uint64_t`; `rojson::bigint`, если число не помещается в 64 бита", "`rojson_as_int64`, `rojson_as_uint64`, `rojson_as_bigint`"],
+          ["float", "`double`", "`rojson_as_double`"],
+          ["текст UTF-8", "`std::string`", "`rojson_as_string`"],
+          ["байты", "`rojson::bytes`", "`rojson_as_bytes`"],
+          ["список", "`std::vector<T>`", "`rojson_at`"],
+          ["объект", "структура с `ROJSON_DEFINE_TYPE` или `rojson::value`", "`rojson_get`"]
+        ]
+      },
+      "order": "В `rojson::value` поля идут в алфавитном порядке. В C сохраняется исходный порядок."
+    },
+    "errors": {
+      "title": "Ошибки",
+      "text": "В C++ ошибки наследуют `rojson::error`, который является `std::runtime_error`. В C функция возвращает `NULL` и заполняет `rojson_error`.",
+      "quickstart": "На странице [«Быстрый старт»](/quickstart#cpp) есть полный пример клиента с Docker."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Dart and Flutter library: installation and reference",
+  "description": "How to install ROJSON in Dart and Flutter with pub. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "Dart and Flutter",
+  "intro": "The package has no dependencies and needs Dart 3.3 or later. It works in apps, servers and the web. `rojson.encode` writes and `rojson.decode` reads.",
+  "sections": {
+    "install": { "title": "Install" },
+    "usage": {
+      "title": "Usage",
+      "classes": "Classes in your project that already have `toJson` and `fromJson` work without changes.",
+      "untyped": "Without a class"
+    },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["In RojsonCodec", "What it does"],
+        "rows": [
+          ["`compress: false`", "Writes without compression. By default, it compresses when the result is smaller."],
+          ["`fields: [...]`", "Opens only these fields. Also available in `decode` and `decodeList`."],
+          ["`toEncodable`", "Converts objects that have no `toJson`."],
+          ["`maxValues`, `maxBytes`", "Limits when opening."]
+        ]
+      },
+      "limits": "The default limits depend on the size of the input. See [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "You get back"],
+        "rows": [
+          ["`int`", "`int`, or `BigInt` if it does not fit"],
+          ["`double`", "`double`"],
+          ["`String`", "`String`"],
+          ["`DateTime`", "`String` in ISO 8601"],
+          ["`Uint8List`", "`Uint8List`"],
+          ["lists", "`List<dynamic>`"],
+          ["`Map`, object with `toJson`", "`Map<String, dynamic>`"]
+        ]
+      },
+      "web": "On the web, `int` goes up to 2^53, and `1.0` is written as `1`, because JavaScript does not separate the two."
+    },
+    "errors": {
+      "title": "Errors",
+      "text": "Invalid data and data above the limits throw `RojsonException`, which is also a `FormatException`.",
+      "quickstart": "[Quickstart](/quickstart#dart) has a complete API with Docker."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Funções e os equivalentes em JSON",
+  "description": "Funções do ROJSON em Python e JavaScript, com o equivalente em JSON: ler um valor pelo caminho, comparar documentos, enviar só as mudanças e ler fluxos.",
+  "heading": "Funções",
+  "intro": "Além de gravar e abrir, as bibliotecas buscam um valor pelo caminho, comparam documentos, enviam só o que mudou e leem aos poucos.",
+  "comparison": {
+    "title": "Lado a lado",
+    "table": {
+      "head": ["O que fazer", "JSON", "ROJSON em Python", "ROJSON em JavaScript"],
+      "rows": [
+        ["Gravar", "`json.dumps`, `JSON.stringify`", "`dumps`", "`stringify`"],
+        ["Abrir", "`json.loads`, `JSON.parse`", "`loads`", "`parse`"],
+        ["Arquivo", "`json.dump`, `json.load`", "`dump`, `load`", "`stringify` e `writeFile`"],
+        ["Transformar ao gravar", "`default`, `cls`, `replacer`", "`default`, `cls`", "`replacer`, `toJSON`"],
+        ["Transformar ao abrir", "`object_hook`, `parse_float`, `reviver`", "os mesmos do módulo `json`", "`reviver`"],
+        ["Ordenar chaves", "`sort_keys`", "`sort_keys`", "não tem, como no JSON"],
+        ["Abrir só alguns campos", "não tem", "`fields=`", "`fields`"],
+        ["Abrir como tabela", "não tem", "`loads_columns`", "não tem"],
+        ["Datas como datas", "não tem", "`typed=True`", "`typed: true`"],
+        ["Pegar um valor pelo caminho", "biblioteca à parte", "`pointer`", "`pointer`"],
+        ["Comparar e remendar", "biblioteca à parte", "`diff`, `patch`", "`diff`, `patch`, `equals`"],
+        ["Atualizar parte", "biblioteca à parte", "`merge_patch`, `merge_diff`", "`mergePatch`, `mergeDiff`"],
+        ["Ler e gravar em fluxo", "JSON Lines", "`StreamWriter`, `StreamReader`", "`StreamWriter`, `readStream`"],
+        ["Não reenviar conteúdo", "não tem", "`pack`, `unpack`", "`pack`, `unpack`"],
+        ["Diminuir imagem", "biblioteca à parte", "`image`", "não tem"],
+        ["Descrever a estrutura", "biblioteca à parte", "`schema`", "não tem"]
+      ]
+    },
+    "missing": "ROJSON não é texto. Por isso não tem opções que só mudam a aparência do texto, como `indent` e `ensure_ascii`."
+  },
+  "sections": {
+    "hooks": { "title": "Transformar dados", "text": "Uma função sua recebe cada valor e devolve o que deve ficar no lugar. Em Python: `default`, `cls`, `object_hook`, `object_pairs_hook`, `parse_float`, `parse_int` e `parse_constant`. Em JavaScript: `replacer`, `reviver` e `toJSON`." },
+    "types": { "title": "Datas e números", "text": "Datas e UUID voltam como texto. Com `typed`, as datas voltam como datas da linguagem, e em Python os UUID também. Inteiros de até 4.300 dígitos, `NaN` e infinito não se perdem." },
+    "bytes": { "title": "Bytes", "text": "Imagem, arquivo ou chave criptográfica viajam como bytes. Em JSON precisariam virar base64, 33% maior." },
+    "image": { "title": "Imagem menor", "text": "`image` devolve a imagem em menos bytes. Sem opções, todos os pixels ficam iguais. Com `quality`, aceita perda. O arquivo passa a ser WebP ou AVIF. Se não ficar menor, voltam os mesmos bytes. Só existe na biblioteca Python e precisa do Pillow." },
+    "blobs": { "title": "Envio por código", "text": "`pack` troca cada imagem ou arquivo por um código de 32 bytes, calculado do próprio conteúdo. Quem recebe usa o que já guardou e pede só o que falta. Os conteúdos ficam em um `dict` ou `Map`, em uma pasta com `BlobDir` ou no navegador com `blobCache`. Antes de responder a um pedido, confira se quem pede tem acesso àquele conteúdo." },
+    "pointer": { "title": "Ponteiro", "text": "`pointer` devolve o valor que está em um caminho dentro do documento. O caminho segue o JSON Pointer, RFC 6901." },
+    "diff": { "title": "Diferença", "text": "`diff` compara dois documentos e devolve só o que mudou, no formato JSON Patch, RFC 6902. Quem recebe aplica com `patch` e chega ao mesmo resultado. O documento original não é alterado." },
+    "merge": { "title": "Mesclagem", "text": "Atualização parcial no formato JSON Merge Patch, RFC 7396. Ela leva só os valores novos, e nulo apaga o campo." },
+    "streaming": { "title": "Sequência", "text": "Grava e lê registros aos poucos, sem ter tudo na memória. Dá para acrescentar no fim do arquivo ou ler enquanto chega pela rede." },
+    "schema": { "title": "Schema", "text": "`schema` descreve o conteúdo em JSON Schema, que outras ferramentas usam para documentar ou validar. Só existe na biblioteca Python." }
+  }
+}

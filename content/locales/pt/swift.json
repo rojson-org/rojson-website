@@ -1,0 +1,44 @@
+{
+  "title": "Biblioteca para Swift: instalação e referência",
+  "description": "Como instalar o ROJSON em Swift com Swift Package Manager. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "Swift",
+  "intro": "Para Swift 5.9 ou mais novo, em iOS 15, macOS 12, tvOS 15, watchOS 8, visionOS 1 e Linux. `RojsonEncoder` grava e `RojsonDecoder` abre os mesmos tipos `Codable` que já funcionam com `JSONEncoder`.",
+  "sections": {
+    "install": { "title": "Instalar", "linux": "No Linux, a compilação pede o pacote `zlib1g-dev`." },
+    "usage": { "title": "Uso", "untyped": "Sem uma struct" },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Opção", "O que faz"],
+        "rows": [
+          ["`RojsonEncoder(compresses: false)`", "Grava sem compactar. Por padrão, compacta quando isso deixa o resultado menor."],
+          ["`RojsonDecoder(fields: [...])`", "Abre só estes campos."],
+          ["`RojsonDecoder(maxValues:maxBytes:)`", "Limites ao abrir."]
+        ]
+      },
+      "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos", "network": "Com `URLSession.bytes`, use `RojsonAsyncRecords`." },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Em RojsonValue, volta como"],
+        "rows": [
+          ["inteiros", "`integer`, ou `bigInteger` se passa de 64 bits"],
+          ["`Double`, `Float`", "`double`"],
+          ["`String`", "`string`"],
+          ["`Date`", "`string` ISO 8601, com microssegundos"],
+          ["`Data`", "`bytes`"],
+          ["`Array`", "`array`"],
+          ["struct, `Dictionary`", "`object`, com os campos na ordem gravada"]
+        ]
+      },
+      "codable": "Em um tipo `Codable`, cada valor volta no tipo original. Número que perderia precisão é recusado."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido ou acima dos limites lança `RojsonError`. Conteúdo que não corresponde ao tipo pedido lança `DecodingError`, como em `JSONDecoder`.",
+      "quickstart": "Um cliente completo, com Docker, está em [Implementar](/quickstart#swift)."
+    }
+  }
+}

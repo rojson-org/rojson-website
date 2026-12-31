@@ -1,0 +1,36 @@
+{
+  "title": "ROJSON",
+  "description": "ROJSON は .rojson ファイルでデータを保存・転送します。フィールド名は一度だけ書き込まれ、必要なフィールドだけを開けます。",
+  "skipToContent": "本文へ移動",
+  "openMenu": "メニュー",
+  "closeMenu": "閉じる",
+  "mainMenu": "メイン",
+  "language": "サイトの言語",
+  "menu": {
+    "/": "ホーム",
+    "/quickstart": "クイックスタート",
+    "/format": "フォーマット",
+    "/functions": "関数",
+    "/examples": "使用例",
+    "/languages": "言語",
+    "/performance": "パフォーマンス"
+  },
+  "footer": {
+    "version": "ROJSON {series}",
+    "description": "`.rojson` ファイルでデータを扱うためのフォーマットです。PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++、Rust に対応しています。[仕様](/format) [セキュリティ](/security) [ブランド](/brand)",
+    "sourceCode": "ソースコード"
+  },
+  "playMotion": "アニメーションを再生",
+  "stopMotion": "アニメーションを停止",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "selected": "選択中",
+  "backToTop": "ページの先頭へ",
+  "onThisPage": "このページの内容",
+  "package": "{registry} の {package}",
+  "programmingLanguage": "プログラミング言語",
+  "notFound": {
+    "title": "ページが見つかりません",
+    "text": "このアドレスのページは存在しません。[ホーム](/)へ移動してください。"
+  }
+}

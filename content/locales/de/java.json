@@ -1,0 +1,36 @@
+{
+  "title": "Bibliothek für Java: Installation und Referenz",
+  "description": "ROJSON in Java mit Maven oder Gradle installieren. Code zum Schreiben und Lesen von .rojson-Dateien, mit den Optionen, Typen und Fehlern der Bibliothek.",
+  "heading": "Java",
+  "intro": "Die Bibliothek hat keine Abhängigkeiten und braucht Java 17 oder neuer. Sie schreibt und liest Records, Klassen, Maps und Listen.",
+  "sections": {
+    "install": { "title": "Installation", "maven": "Mit Maven:", "gradle": "Mit Gradle:" },
+    "usage": { "title": "Verwendung", "untyped": "Ohne Klasse" },
+    "options": { "title": "Felder und Limits", "limits": "Die Standardlimits hängen von der Größe der Eingabe ab. Siehe [Limits](/security#limits)." },
+    "streaming": { "title": "Streams schreiben und lesen", "tab": "Streams" },
+    "types": {
+      "title": "Typen",
+      "table": {
+        "head": ["Geschrieben", "Gelesen ohne Klasse", "In einem Record"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "jeder Ganzzahltyp, in den der Wert passt"],
+          ["`BigInteger`", "`BigInteger`, oder `Long`, wenn der Wert hineinpasst", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double`; abgelehnt, wenn Ziffern verloren gingen", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "der ursprüngliche Typ"],
+          ["Datumstypen aus `java.time`", "`String` in ISO 8601", "der ursprüngliche Typ"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["Listen und Arrays", "`List<Object>`", "`List`, `Set`, Array"],
+          ["`Map`, Record, Klasse mit Gettern", "`Map<String, Object>`", "`Map`, Record, Klasse mit Settern"],
+          ["`Optional`", "der Wert oder `null`", "`Optional`"]
+        ]
+      },
+      "missing": "Ein Feld, das im Dokument fehlt, wird zu `null`, 0 oder `false`. Ein zusätzliches Feld wird ignoriert.",
+      "decimals": "Nullen am Ende eines `BigDecimal` werden nicht gespeichert: 59,90 kommt als 59,9 zurück. Der Wert ist derselbe, aber `equals` behandelt beide als verschieden. Für den Vergleich eignet sich `compareTo`."
+    },
+    "errors": {
+      "title": "Fehler",
+      "text": "Ungültige Daten, Daten über einem Limit und ein Wert, der nicht in den angeforderten Typ passt, lösen `RojsonException` aus, eine Unchecked Exception. Die Zeiten stehen unter [Performance](/performance)."
+    }
+  }
+}

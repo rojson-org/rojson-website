@@ -1,0 +1,62 @@
+{
+  "title": "Performance: size and time next to JSON",
+  "description": "Size and time measurements of ROJSON, JSON, MessagePack, CBOR, Arrow and Parquet.",
+  "heading": "Performance",
+  "columns": ["Format", "Size", "Write", "Read"],
+  "notApplicable": "n/a",
+  "variants": {
+    "uncompressed": "{format}, uncompressed",
+    "one-field": "{format}, one field",
+    "no-extension": "{format} without the extension"
+  },
+  "datasets": { "flat": "100,000 flat records", "orders": "30,000 nested orders" },
+  "compressed": "{dataset}, compressed",
+  "uncompressed": "{dataset}, uncompressed",
+  "sizes": {
+    "title": "Size compared with JSON and zlib",
+    "baseline": "JSON with zlib",
+    "note": "A shorter bar means a smaller file.",
+    "names": {
+      "time-series": "Time series, 50,000 points",
+      "unique-keys": "Unique keys, 8,000 rows",
+      "dates": "ISO dates, some with a fraction",
+      "mixed-list": "List with mixed types",
+      "geojson": "GeoJSON, 1,000 polygons",
+      "access-log": "Access log, 20,000 lines",
+      "sparse-rows": "Sparse rows, 500 fields",
+      "id-map": "Map of id to object, 50,000",
+      "uuids": "Random UUIDs",
+      "small-record": "One small record",
+      "random-numbers": "Random numbers",
+      "nested-settings": "Nested settings",
+      "api-response": "API response, 10 records",
+      "long-text": "Long text"
+    }
+  },
+  "python": "Time from Python objects to bytes, and back.",
+  "small": {
+    "title": "Small documents",
+    "text": "One document at a time, in Python. Times are in microseconds.",
+    "names": {
+      "record": "Record with 4 fields",
+      "response": "Response with 10 items",
+      "glossary": "Glossary",
+      "recipe": "Recipe",
+      "weather-station": "Weather station",
+      "calendar": "Calendar with breaks",
+      "settings": "Application settings"
+    }
+  },
+  "method": {
+    "title": "How it was measured",
+    "items": [
+      "Python 3.14, PHP 8.5, Node.js 22, Java 25, .NET 8 and ROJSON 0.5. Each time is the lowest of several runs.",
+      "JSON uses the functions of each language, except in Java, which uses Jackson 2.18. The data opens as maps and lists, without a target class.",
+      "zlib uses level 6 and zstd uses level 3, the defaults of each library. ROJSON in Python compresses with `libdeflate`.",
+      "Arrow and Parquet start from Python objects and return to them. Programs that already keep columns in memory do not need that conversion, and their times are lower.",
+      "Protobuf, Avro and FlatBuffers are not included because they need a schema first.",
+      "All the data is synthetic. To see the size of your own data, use the [converter](/)."
+    ],
+    "repeat": "The [programs and the data]({link}) are public, so anyone can repeat the measurements."
+  }
+}

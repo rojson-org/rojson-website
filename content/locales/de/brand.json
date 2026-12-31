@@ -1,0 +1,53 @@
+{
+  "title": "Marke: Logo, Farben und Regeln",
+  "description": "Das ROJSON-Logo in SVG und PNG, die Farben der Marke und die Regeln für ihre Verwendung.",
+  "heading": "Marke",
+  "intro": "Logodateien, Farben und Regeln für Artikel, Vorträge, Integrationen und Drucksachen.",
+  "sections": {
+    "logo": {
+      "title": "Logo",
+      "text": "Das Logo besteht aus einer orangefarbenen Fläche mit geraden Ecken, schwarzen, schräg gestellten Großbuchstaben und stilisierten Anführungszeichen. Das SVG bleibt in jeder Größe scharf. Das PNG ist 3000 Pixel breit.",
+      "download": "{name} in {format} herunterladen",
+      "versions": {
+        "rojson-logo": ["Standard", "Für die meisten Zwecke."],
+        "rojson-logo-inverted": ["Invertiert", "Schwarze Fläche, weiße Buchstaben."],
+        "rojson-logo-grayscale": ["Graustufen", "Für den Druck ohne Farbe."],
+        "rojson-logo-black": ["Einfarbig, schwarz", "Die Buchstaben sind ausgespart und zeigen den Hintergrund."],
+        "rojson-logo-white": ["Einfarbig, weiß", "Die Buchstaben sind ausgespart und zeigen den Hintergrund."],
+        "rojson-wordmark-black": ["Ohne Fläche, schwarz", "Für helle Hintergründe."],
+        "rojson-wordmark-white": ["Ohne Fläche, weiß", "Für dunkle Hintergründe."]
+      }
+    },
+    "colors": {
+      "title": "Farben",
+      "head": ["Farbe", "HEX", "RGB", "Verwendung"],
+      "names": {
+        "orange": ["Orange", "Hauptfarbe"],
+        "black": ["Schwarz", "Logo und Text"],
+        "white": ["Weiß", "Auf dunklen Hintergründen"],
+        "charcoal": ["Anthrazit", "Ergänzender Text"],
+        "light-gray": ["Hellgrau", "Neutrale Hintergründe"]
+      },
+      "contrast": "Schwarz auf dem Orange hat einen Kontrast von {black} zu 1. Weiß auf dem Orange hat {white} zu 1 und ist schwer lesbar."
+    },
+    "typography": {
+      "title": "Typografie",
+      "text": "Die Buchstaben des Logos wurden eigens dafür gezeichnet, daher gibt keine Schrift sie wieder. Für Titel in begleitendem Material ist Exo 2 ExtraBold Italic vorgesehen."
+    },
+    "rules": {
+      "title": "Regeln",
+      "items": [
+        "Die ursprünglichen Proportionen beibehalten.",
+        "Die Neigung der Buchstaben beibehalten.",
+        "Keine Schatten oder Konturen hinzufügen.",
+        "Auf dunklen Hintergründen eine weiße Version verwenden, auf hellen eine schwarze.",
+        "Keinen weißen Text auf das Orange setzen.",
+        "Vor dem Druck mit der Druckerei klären, wie das Orange in CMYK umgesetzt wird."
+      ]
+    },
+    "guide": {
+      "title": "Leitfaden als PDF",
+      "text": "Das PDF enthält die Farben, die Regeln und alle Versionen: [Englisch](/brand/guide/rojson-brand-guide.en.pdf), [Portugiesisch](/brand/guide/rojson-brand-guide.pt.pdf)."
+    }
+  }
+}

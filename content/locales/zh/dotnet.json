@@ -1,0 +1,46 @@
+{
+  "title": ".NET 库：安装与参考",
+  "description": "如何使用 NuGet 在 .NET 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": ".NET",
+  "intro": "该库用 C# 编写，没有依赖，需要 .NET 8 或更高版本。`Serialize` 用于写入，`Deserialize` 用于读取。",
+  "sections": {
+    "install": { "title": "安装" },
+    "usage": { "title": "用法", "untyped": "不使用类" },
+    "network": { "title": "通过 HTTP 传输" },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["RojsonOptions 的属性", "作用"],
+        "rows": [
+          ["`Compress`", "压缩后更小时才压缩。默认开启。"],
+          ["`CamelCase`", "将 `CreatedAt` 写为 `createdAt`。读取时不区分大小写。"],
+          ["`Fields`", "只读取这些字段。此处的名称必须与文件中的完全一致。"],
+          ["`MaxValues`, `MaxBytes`", "打开时的限制。默认值取决于输入的大小，参见[限制](/security#limits)。"]
+        ]
+      }
+    },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "不使用类时读到", "类中可用"],
+        "rows": [
+          ["整数", "`long`，超出 64 位时为 `BigInteger`", "能容纳该值的任意整数类型"],
+          ["`double`, `float`", "`double`", "`double`, `float`, `decimal`"],
+          ["`decimal`", "`double`；如果会丢失数字则拒绝", "`decimal`"],
+          ["`string`, `enum`, `Guid`", "`string`", "原始类型"],
+          ["`DateTime`, `DateTimeOffset`, `DateOnly`", "ISO 8601 格式的 `string`", "原始类型"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["列表和数组", "`List<object?>`", "`List<T>`, `T[]`, `HashSet<T>`"],
+          ["字典、record、类、匿名类型", "`Dictionary<string, object?>`", "字典、record、类"],
+          ["`JsonDocument`, `JsonElement`, `JsonNode`", "其中的内容", "与内容匹配的类型"]
+        ]
+      },
+      "attributes": "该库支持 `System.Text.Json` 的 `[JsonPropertyName]` 和 `[JsonIgnore]` 特性。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效、超出限制，或值与请求的类型不符时，抛出 `RojsonException`。耗时数据见[性能](/performance)。"
+    }
+  }
+}

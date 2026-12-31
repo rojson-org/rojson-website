@@ -1,0 +1,46 @@
+{
+  "title": "PHP、Python、Node.js、Java 等语言的库",
+  "description": "适用于 PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++ 和 Rust 的库，以及如何用其他语言编写库。",
+  "heading": "语言",
+  "intro": "用一种语言写入的 `.rojson` 文件，可以用任何其他语言打开。目前有适用于 PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++ 和 Rust 的库。其他语言的库可以用测试套件检查。",
+  "sections": {
+    "libraries": {
+      "title": "库",
+      "head": ["语言", "包", "要求", "用途"],
+      "rows": {
+        "php": { "name": "PHP", "requires": "PHP 8.1 和 zlib", "use": "通用，无依赖" },
+        "extension": { "name": "PHP 扩展", "requires": "PHP 8.1，支持加载扩展", "use": "函数相同，由 Rust 编译" },
+        "python": { "name": "Python", "requires": "Python 3.10", "use": "通用，由 Rust 编译" },
+        "javascript": { "name": "JavaScript 和 Node.js", "requires": "Node.js 22 或较新的浏览器", "use": "通用，无依赖，附带 TypeScript 类型" },
+        "java": { "name": "Java", "requires": "Java 17", "use": "通用，无依赖，也适用于 Kotlin" },
+        "dotnet": { "name": ".NET", "requires": ".NET 8", "use": "通用，无依赖" },
+        "go": { "name": "Go", "requires": "Go 1.23", "use": "通用，只使用标准库" },
+        "ruby": { "name": "Ruby", "requires": "Ruby 3.2", "use": "通用，无依赖" },
+        "dart": { "name": "Dart 和 Flutter", "requires": "Dart 3.3", "use": "应用、服务器和 Web，无依赖" },
+        "swift": { "name": "Swift", "requires": "Swift 5.9；iOS 15、macOS 12 或 Linux", "use": "应用，使用系统自带的 zlib" },
+        "cpp": { "name": "C 和 C++", "requires": "C11 或 C++17，以及 zlib", "use": "通用" },
+        "rust": { "name": "Rust", "requires": "Rust 1.82 和 C 编译器", "use": "通用，也是 Python 包和 PHP 包的核心" }
+      },
+      "reference": ["Python 参考实现", "`rojson_ref.py`", "仅需标准库", "用于学习格式，速度慢"],
+      "examples": "[快速开始](/quickstart)中有每种语言的完整示例，包括服务器、客户端和 Docker。"
+    },
+    "rust": {
+      "title": "Rust",
+      "write": "`Builder` 直接写入列，中间不经过 `Value`：",
+      "read": "`Document` 读取列，不构造对象："
+    },
+    "new-language": {
+      "title": "用其他语言编写",
+      "tab": "其他语言",
+      "needs": "该语言需要支持 UTF-8、64 位浮点数、CRC-32 和 deflate，还需要 JSON 解析器来运行测试。可以按以下顺序进行：",
+      "steps": [
+        "阅读[基本编码](/format#primitives)：`varint`、`zigzag` 和 `uints`。",
+        "编写读取器，每次实现一种列类型，先不处理压缩。",
+        "运行 [conformance.json](/conformance.json) 中的 `valid` 用例。每个用例都包含 JSON 和十六进制的 ROJSON。",
+        "运行 `invalid` 用例。每个用例都必须以可处理的错误失败，绝不能崩溃。",
+        "编写写入器。它可以选择任何类型，只要读回的数据相同。开始时有文本、整数、浮点数、列表和对象就够了。"
+      ],
+      "kit": "共有 {valid} 个有效用例和 {invalid} 个无效用例。本页的库还通过了另外两项测试。第一项，每个库都要打开其他库写入的随机文档。第二项，对于损坏的文件，所有库必须接受或拒绝相同的文件。"
+    }
+  }
+}

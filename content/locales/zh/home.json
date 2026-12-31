@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON：用 .rojson 文件存储和传输数据",
+  "description": "ROJSON 使用 .rojson 文件存储和传输数据。每个字段名只写一次，也可以只读取所需的字段。",
+  "heading": "数据按列存储，字段名只写一次",
+  "intro": "ROJSON 使用 `.rojson` 文件存储和传输数据。它可以保存表格、嵌套对象、日期和图片，也可以只读取所需的字段。",
+  "actions": [["快速开始", "/quickstart"], ["转换我的 JSON", "#converter"]],
+  "story": {
+    "names": "次写入字段名",
+    "steps": [
+      { "title": "JSON 重复字段名", "text": "这里有 180 条记录，每条 4 个字段。每条记录都会再写一遍这 4 个字段名。" },
+      { "title": "ROJSON 只写一次", "text": "字段名位于列的顶部。同一字段的值放在一起，保持原有顺序。" },
+      { "title": "重复的值合并", "text": "重复的文本放入字典。id 变成一条规则：从 1 开始，每次加 1，共 180 次。" },
+      { "title": "只读一个字段", "text": "要读取年龄，程序会跳过其他列。" },
+      { "title": "文件变小", "text": "30,000 个嵌套订单，存为三个文件。每个方块的面积与文件大小成正比。" }
+    ]
+  },
+  "converter": {
+    "title": "同样的数据，两种格式",
+    "text": "编辑 JSON，查看它在 ROJSON 中的样子。"
+  },
+  "figures": {
+    "title": "30,000 个嵌套订单，使用 Python",
+    "size": "相比 JSON + zlib 节省的空间：{rojson} 对比 {json}",
+    "read": "全部读取的耗时之比：orjson + zlib 为 {json}，ROJSON 为 {rojson}",
+    "write": "写入的耗时之比：orjson + zlib 为 {json}，ROJSON 为 {rojson}",
+    "more": "其他格式和数据集见[性能](/performance)。"
+  },
+  "differences": {
+    "title": "与 JSON 的差异",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["大量相似的记录", "重复字段名", "每个字段名只写一次"],
+        ["直接阅读和编辑", "可以", "需要工具"],
+        ["只读取部分字段", "需要读取全部内容", "跳过其他字段"],
+        ["数据中的图片或文件", "base64 文本，体积增大 33%", "字节"],
+        ["大于 2^53 的整数", "可能丢失精度", "精确"],
+        ["对象中的重复字段", "取决于解析器", "拒绝"],
+        ["损坏的文件", "可能不被发现", "由 CRC-32 检测"],
+        ["支持的语言", "所有语言", "PHP、Python、JavaScript、Java、.NET、Go、Ruby、Dart、Swift、C、C++ 和 Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "在代码中",
+    "reference": "{language} 的安装与参考",
+    "more": "此外还有 Rust 库，以及用于以其他语言编写库的测试套件，参见[语言](/languages)。[快速开始](/quickstart)中有使用 Docker 的完整 API。"
+  }
+}

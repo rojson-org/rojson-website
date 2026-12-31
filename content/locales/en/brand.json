@@ -1,0 +1,94 @@
+{
+  "title": "Brand: logo, colors and usage rules",
+  "description": "The ROJSON logo in SVG and PNG, the brand colors and the rules for using them.",
+  "heading": "Brand",
+  "intro": "Logo files, colors and rules for articles, talks, integrations and printed material.",
+  "sections": {
+    "logo": {
+      "title": "Logo",
+      "text": "The logo has an orange plate with straight corners, black slanted capitals and stylized quotation marks. The SVG stays sharp at any size. The PNG is 3000 pixels wide.",
+      "download": "Download {name} in {format}",
+      "versions": {
+        "rojson-logo": [
+          "Main",
+          "For most uses."
+        ],
+        "rojson-logo-inverted": [
+          "Inverted",
+          "Black plate, white letters."
+        ],
+        "rojson-logo-grayscale": [
+          "Grayscale",
+          "For printing without color."
+        ],
+        "rojson-logo-black": [
+          "One color, black",
+          "The letters are cut out and show the background."
+        ],
+        "rojson-logo-white": [
+          "One color, white",
+          "The letters are cut out and show the background."
+        ],
+        "rojson-wordmark-black": [
+          "No plate, black",
+          "For light backgrounds."
+        ],
+        "rojson-wordmark-white": [
+          "No plate, white",
+          "For dark backgrounds."
+        ]
+      }
+    },
+    "colors": {
+      "title": "Colors",
+      "head": [
+        "Color",
+        "HEX",
+        "RGB",
+        "Use"
+      ],
+      "names": {
+        "orange": [
+          "Orange",
+          "Main color"
+        ],
+        "black": [
+          "Black",
+          "Logo and text"
+        ],
+        "white": [
+          "White",
+          "On dark backgrounds"
+        ],
+        "charcoal": [
+          "Charcoal",
+          "Supporting text"
+        ],
+        "light-gray": [
+          "Light gray",
+          "Neutral backgrounds"
+        ]
+      },
+      "contrast": "Black on the orange has a contrast of {black} to 1. White on the orange has {white} to 1, which is hard to read."
+    },
+    "typography": {
+      "title": "Typography",
+      "text": "The letters of the logo were drawn for it, so no font reproduces them. For titles in supporting material, use Exo 2 ExtraBold Italic."
+    },
+    "rules": {
+      "title": "Rules",
+      "items": [
+        "Keep the original proportions.",
+        "Keep the slant of the letters.",
+        "Do not add shadows or outlines.",
+        "Use a white version on dark backgrounds and a black version on light backgrounds.",
+        "Do not put white text on the orange.",
+        "Before printing, check with the print shop how the orange converts to CMYK."
+      ]
+    },
+    "guide": {
+      "title": "Guide in PDF",
+      "text": "The PDF has the colors, the rules and all versions: [English](/brand/guide/rojson-brand-guide.en.pdf), [Portuguese](/brand/guide/rojson-brand-guide.pt.pdf)."
+    }
+  }
+}

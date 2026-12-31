@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON: guardar y transportar datos en archivos .rojson",
+  "description": "ROJSON guarda y transporta datos en archivos .rojson. Cada nombre de campo se escribe una sola vez y puedes abrir solo los campos que necesitas.",
+  "heading": "Datos en columnas, con cada nombre escrito una vez",
+  "intro": "ROJSON guarda y transporta datos en archivos `.rojson`. Admite tablas, objetos anidados, fechas e imágenes, y puedes abrir solo los campos que necesitas.",
+  "actions": [["Primeros pasos", "/quickstart"], ["Convertir mi JSON", "#converter"]],
+  "story": {
+    "names": "nombres de campo escritos",
+    "steps": [
+      { "title": "JSON repite los nombres", "text": "Son 180 registros con 4 campos. Cada registro lleva otra vez los 4 nombres." },
+      { "title": "ROJSON escribe cada nombre una vez", "text": "El nombre va al principio de su columna. Los valores de un mismo campo quedan juntos, en el orden original." },
+      { "title": "Lo repetido se guarda una vez", "text": "Los textos repetidos van a un diccionario. Los ids se convierten en una regla: empezar en 1 y sumar 1, 180 veces." },
+      { "title": "Abre un solo campo", "text": "Para leer las edades, el programa se salta las otras columnas." },
+      { "title": "El archivo ocupa menos", "text": "30 000 pedidos anidados en tres archivos. El área de cada cuadrado es proporcional al tamaño del archivo." }
+    ]
+  },
+  "converter": {
+    "title": "Los mismos datos en los dos formatos",
+    "text": "Edita el JSON para ver cómo queda en ROJSON."
+  },
+  "figures": {
+    "title": "30 000 pedidos anidados, en Python",
+    "size": "menos espacio que JSON con zlib: {rojson} y {json}",
+    "read": "relación entre los tiempos de lectura completa: {json} con orjson y zlib, {rojson} con ROJSON",
+    "write": "relación entre los tiempos de escritura: {json} con orjson y zlib, {rojson} con ROJSON",
+    "more": "En [Rendimiento](/performance) hay otros formatos y conjuntos de datos."
+  },
+  "differences": {
+    "title": "Diferencias con JSON",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["Muchos registros parecidos", "repite los nombres", "escribe cada nombre una vez"],
+        ["Leer y editar a simple vista", "sí", "necesita una herramienta"],
+        ["Abrir solo algunos campos", "lo lee todo", "se salta los demás campos"],
+        ["Imagen o archivo dentro de los datos", "texto en base64, un 33 % más grande", "bytes"],
+        ["Entero mayor que 2^53", "puede perder precisión", "exacto"],
+        ["Campo repetido en un objeto", "depende del parser", "rechazado"],
+        ["Archivo dañado", "puede pasar inadvertido", "detectado con CRC-32"],
+        ["Disponible en", "todos los lenguajes", "PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ y Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "En el código",
+    "reference": "Instalación y referencia de {language}",
+    "more": "También hay una biblioteca para Rust y un kit de pruebas para crear una biblioteca en otro lenguaje. Consulta [Lenguajes](/languages). En [Primeros pasos](/quickstart) hay una API completa con Docker."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Ejemplos en JSON y ROJSON, byte a byte",
+  "description": "Tablas, documentos y una imagen en JSON y en ROJSON, byte a byte. Selecciona cualquier parte de un archivo para ver qué contiene y edita los datos para comparar tamaños.",
+  "heading": "Ejemplos, byte a byte",
+  "intro": "A la izquierda está el JSON. A la derecha están los mismos datos en ROJSON, sin comprimir para que se puedan leer. Los nombres de campo aparecen en naranja y los números en azul. Selecciona cualquier parte para ver qué contiene.",
+  "sections": {
+    "people": { "title": "Cinco personas", "text": "JSON escribe quince nombres. ROJSON escribe tres." },
+    "orders": { "title": "Pedidos", "text": "Los objetos y las listas anidados también se convierten en columnas. Las fechas se guardan como números. Solo algunos pedidos tienen `coupon`, así que esa columna empieza con un mapa de bits que indica los pedidos que no lo tienen." },
+    "sequence": { "title": "Ids en secuencia", "text": "Toda la columna es una regla: inicio, paso y cantidad." },
+    "image": { "title": "Imagen" },
+    "glossary": { "title": "Glosario", "text": "Cada término tiene una lista llamada `see`. Todas las listas se guardan en una sola columna, con el número de elementos de cada una." },
+    "recipe": { "title": "Receta", "text": "Los ingredientes forman una pequeña tabla: `name`, `qty` y `unit` se escriben una sola vez cada uno." },
+    "weather-station": { "title": "Estación meteorológica", "text": "Son objetos distintos, uno dentro de otro. El byte de tipo termina cada nombre, así que no hay comillas, dos puntos ni comas." },
+    "calendar": { "title": "Calendario con pausas", "text": "Cada pausa es un `null` en la lista: un bit por elemento indica cuáles son nulos. Algunos eventos no tienen `room`, y un segundo mapa de bits lo registra." },
+    "settings": { "title": "Configuración", "text": "Este archivo tiene muchos nombres distintos y casi ninguna repetición." }
+  }
+}

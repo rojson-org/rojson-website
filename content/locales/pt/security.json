@@ -1,0 +1,66 @@
+{
+  "title": "Segurança: limites e cuidados em servidores",
+  "description": "Limites ao abrir arquivos .rojson, cuidados em servidores que os recebem, o que a biblioteca não cobre e como relatar uma falha de segurança.",
+  "heading": "Segurança",
+  "intro": "Um arquivo ROJSON só contém dados. Abrir um não executa código, não cria classes escolhidas pelo arquivo e não acessa a rede nem o disco.",
+  "sections": {
+    "limits": {
+      "title": "Limites",
+      "reason": "Valores iguais ocupam poucos bytes, então um arquivo pequeno pode declarar um conteúdo enorme. Por isso, o quanto se pode abrir depende do quanto chegou:",
+      "table": {
+        "head": ["Limite", "Padrão"],
+        "rows": [
+          ["valores", "262.144, mais 8 por byte recebido, até 50 milhões"],
+          ["bytes depois de abertos", "16 MiB, mais 64 por byte recebido, até 1 GiB"],
+          ["níveis de profundidade", "128"],
+          ["dígitos de um inteiro", "4.300"]
+        ]
+      },
+      "php": "Em PHP, os dois primeiros param em 5 milhões e 128 MiB. Passar de um limite é erro tratado, igual ao de um arquivo corrompido.",
+      "raise": "Um dado muito repetitivo pode passar do padrão, como uma lista com um milhão de zeros. Se você confia na origem, informe um limite maior:",
+      "options": {
+        "head": ["Linguagem", "Opções"],
+        "rows": [
+          ["PHP", "`maxValues`, `maxBytes`"],
+          ["Python", "`max_values`, `max_bytes`"],
+          ["JavaScript", "`maxValues`, `maxBytes`"],
+          ["Java", "`Rojson.reader().maxValues(n).maxBytes(n)`"],
+          [".NET", "`MaxValues`, `MaxBytes`"],
+          ["Rust", "`max_values`, `max_bytes`"]
+        ]
+      }
+    },
+    "servers": {
+      "title": "Em servidores",
+      "items": [
+        "Limite o tamanho do corpo da requisição antes de abrir, e responda 413 acima dele.",
+        "Informe limites fixos ao abrir, conforme o que a sua API espera receber.",
+        "Trate o erro de conteúdo inválido e responda 400, sem devolver detalhes internos.",
+        "Confira o conteúdo depois de abrir. Um arquivo válido ainda pode trazer campos que você não esperava."
+      ],
+      "examples": "Os servidores em [Implementar](/quickstart) fazem os três primeiros. O último depende de cada API."
+    },
+    "not-covered": {
+      "title": "O que o formato não cobre",
+      "tab": "O que não cobre",
+      "items": [
+        "Adulteração. O CRC-32 encontra erro de transmissão, mas quem altera o arquivo pode refazer o CRC. Use HTTPS no transporte, e assinatura digital em arquivos guardados.",
+        "Sigilo. O conteúdo não é cifrado.",
+        "Segredos junto de dados de terceiros. Se os dois são compactados no mesmo documento, o tamanho pode revelar parte do segredo, como em qualquer formato compactado. Nesse caso, grave sem compactar."
+      ]
+    },
+    "tests": {
+      "title": "Testes",
+      "items": [
+        "O [kit de conformidade](/conformance.json) inclui arquivos de poucos bytes que declaram milhões de valores. Todas as bibliotecas precisam recusá-los.",
+        "Documentos adulterados ao acaso são abertos em todas as linguagens. Todas precisam aceitar ou recusar os mesmos.",
+        "A extensão PHP também roda com detectores de acesso inválido à memória."
+      ]
+    },
+    "report": {
+      "title": "Relatar uma falha",
+      "open": "Envie por [este canal privado]({link}), com um arquivo que reproduza o problema. Não abra um relato público antes da correção.",
+      "pending": "O canal privado para relatos será publicado aqui junto com os pacotes."
+    }
+  }
+}

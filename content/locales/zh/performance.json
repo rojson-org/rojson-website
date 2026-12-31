@@ -1,0 +1,62 @@
+{
+  "title": "性能：与 JSON 对比大小和时间",
+  "description": "ROJSON、JSON、MessagePack、CBOR、Arrow 和 Parquet 的体积与耗时测量结果。",
+  "heading": "性能",
+  "columns": ["格式", "大小", "写入", "读取"],
+  "notApplicable": "不适用",
+  "variants": {
+    "uncompressed": "{format}，未压缩",
+    "one-field": "{format}，一个字段",
+    "no-extension": "{format}，不使用扩展"
+  },
+  "datasets": { "flat": "100,000 条扁平记录", "orders": "30,000 个嵌套订单" },
+  "compressed": "{dataset}，已压缩",
+  "uncompressed": "{dataset}，未压缩",
+  "sizes": {
+    "title": "与 JSON + zlib 的大小对比",
+    "baseline": "JSON + zlib",
+    "note": "条形越短，文件越小。",
+    "names": {
+      "time-series": "时间序列，50,000 个点",
+      "unique-keys": "键各不相同，8,000 行",
+      "dates": "ISO 日期，部分带小数秒",
+      "mixed-list": "混合类型的列表",
+      "geojson": "GeoJSON，1,000 个多边形",
+      "access-log": "访问日志，20,000 行",
+      "sparse-rows": "稀疏行，500 个字段",
+      "id-map": "id 到对象的映射，50,000 个",
+      "uuids": "随机 UUID",
+      "small-record": "一条小记录",
+      "random-numbers": "随机数",
+      "nested-settings": "嵌套的设置",
+      "api-response": "API 响应，10 条记录",
+      "long-text": "长文本"
+    }
+  },
+  "python": "从 Python 对象到字节，以及从字节还原所用的时间。",
+  "small": {
+    "title": "小文档",
+    "text": "在 Python 中每次处理一个文档。时间单位为微秒。",
+    "names": {
+      "record": "含 4 个字段的记录",
+      "response": "含 10 项的响应",
+      "glossary": "术语表",
+      "recipe": "食谱",
+      "weather-station": "气象站",
+      "calendar": "含休息的日程",
+      "settings": "应用设置"
+    }
+  },
+  "method": {
+    "title": "测量方法",
+    "items": [
+      "Python 3.14、PHP 8.5、Node.js 22、Java 25、.NET 8 和 ROJSON 0.5。每个时间都是多次运行中的最低值。",
+      "JSON 使用各语言自带的函数，Java 除外，它使用 Jackson 2.18。数据读取为映射和列表，不指定目标类。",
+      "zlib 使用 6 级，zstd 使用 3 级，均为各自库的默认值。Python 中的 ROJSON 使用 `libdeflate` 压缩。",
+      "Arrow 和 Parquet 的测量从 Python 对象开始，并还原为 Python 对象。如果程序已在内存中按列保存数据，则不需要这种转换，耗时会更短。",
+      "未包含 Protobuf、Avro 和 FlatBuffers，因为它们需要先定义 schema。",
+      "所有数据都是合成的。要查看自己的数据有多大，请使用[转换器](/)。"
+    ],
+    "repeat": "[程序和数据]({link})是公开的，任何人都可以重复这些测量。"
+  }
+}

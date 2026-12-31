@@ -1,0 +1,46 @@
+{
+  "title": "Bibliothèque Ruby : installation et référence",
+  "description": "Comment installer ROJSON en Ruby avec Bundler. Du code pour écrire et lire des fichiers .rojson, avec les options, les types et les erreurs.",
+  "heading": "Ruby",
+  "intro": "La gem n'a aucune dépendance et nécessite Ruby 3.2 ou plus récent. `ROJSON.generate` écrit et `ROJSON.parse` lit, comme dans la bibliothèque `json`.",
+  "sections": {
+    "install": { "title": "Installation" },
+    "usage": { "title": "Utilisation", "files": "Fichiers" },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Option", "Effet"],
+        "rows": [
+          ["`compress: false`", "Écrit sans compression. Par défaut, la gem compresse quand le résultat est plus petit."],
+          ["`symbolize_names: true`", "Renvoie les clés sous forme de symboles."],
+          ["`fields: [...]`", "N'ouvre que ces champs."],
+          ["`max_values:`, `max_bytes:`", "Limites à l'ouverture."]
+        ]
+      },
+      "limits": "Les limites par défaut dépendent de la taille de l'entrée. Voir [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Écrire et lire un flux", "tab": "Flux" },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["Vous écrivez", "Vous récupérez"],
+        "rows": [
+          ["`Integer`", "`Integer`, jusqu'à 4 300 chiffres"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["`String` en UTF-8, `Symbol`", "`String`"],
+          ["`String` en `Encoding::BINARY`, comme celle de `File.binread`", "`String` en `Encoding::BINARY`"],
+          ["`Time`, `DateTime`, `Date`", "`String` en ISO 8601"],
+          ["`Array`, `Set`", "`Array`"],
+          ["`Hash`, `Struct`, `Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "Les chaînes lues sont gelées (frozen), car une valeur répétée est un seul et même objet. Pour en modifier une, appelez d'abord `dup`."
+    },
+    "errors": {
+      "title": "Erreurs",
+      "text": "Des données invalides ou au-delà des limites lèvent `ROJSON::ParserError`. Une valeur impossible à écrire lève `ROJSON::GeneratorError`. Les deux sont des sous-classes de `ROJSON::Error`.",
+      "quickstart": "La page [Prise en main](/quickstart#ruby) présente une API complète avec Docker."
+    }
+  }
+}

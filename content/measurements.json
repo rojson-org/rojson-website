@@ -1,0 +1,169 @@
+{
+ "sizes": [
+  {"id": "time-series", "json": 258528, "rojson": 58913},
+  {"id": "unique-keys", "json": 37828, "rojson": 16635},
+  {"id": "dates", "json": 196067, "rojson": 114355},
+  {"id": "mixed-list", "json": 22493, "rojson": 13692},
+  {"id": "access-log", "json": 312158, "rojson": 198297},
+  {"id": "geojson", "json": 165640, "rojson": 105448},
+  {"id": "sparse-rows", "json": 114005, "rojson": 75409},
+  {"id": "id-map", "json": 672764, "rojson": 451562},
+  {"id": "uuids", "json": 441896, "rojson": 319283},
+  {"id": "small-record", "json": 44, "rojson": 33},
+  {"id": "random-numbers", "json": 441868, "rojson": 337535},
+  {"id": "nested-settings", "json": 1421, "rojson": 1230},
+  {"id": "api-response", "json": 303, "rojson": 264},
+  {"id": "long-text", "json": 653541, "rojson": 616797}
+ ],
+ "python": {
+  "flat": [
+   {"format": "json", "bytes": 15689415, "write": 175.8, "read": 178.4},
+   {"format": "orjson", "bytes": 15689415, "write": 20.9, "read": 115.2},
+   {"format": "msgspec (JSON)", "bytes": 15689415, "write": 27.7, "read": 82.8},
+   {"format": "msgpack", "bytes": 12200464, "write": 55.3, "read": 141.3},
+   {"format": "ormsgpack", "bytes": 12200464, "write": 19.7, "read": 81.1},
+   {"format": "cbor2", "bytes": 12335875, "write": 106.2, "read": 203.6},
+   {"format": "Arrow IPC", "bytes": 9260544, "write": 75.3, "read": 105.1},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 4060542, "write": 11.1, "read": 76.3},
+   {"format": "orjson + zlib", "bytes": 3256050, "write": 307.3, "read": 154.0},
+   {"format": "orjson + zstd", "bytes": 3441654, "write": 111.7, "read": 142.3},
+   {"format": "ormsgpack + zstd", "bytes": 3323461, "write": 74.6, "read": 93.5},
+   {"format": "Arrow IPC + zstd", "bytes": 3379008, "write": 82.3, "read": 101.9},
+   {"format": "Parquet + zstd", "bytes": 3661022, "write": 128.6, "read": 98.5},
+   {"format": "rojson", "bytes": 1940993, "write": 42.9, "read": 75.7}
+  ],
+  "orders": [
+   {"format": "json", "bytes": 8300809, "write": 137.7, "read": 132.8},
+   {"format": "orjson", "bytes": 8300809, "write": 14.1, "read": 81.0},
+   {"format": "msgspec (JSON)", "bytes": 8300809, "write": 20.8, "read": 65.0},
+   {"format": "msgpack", "bytes": 6553796, "write": 40.2, "read": 90.7},
+   {"format": "ormsgpack", "bytes": 6553796, "write": 15.3, "read": 62.4},
+   {"format": "cbor2", "bytes": 6553796, "write": 97.7, "read": 133.3},
+   {"format": "Arrow IPC", "bytes": 4477080, "write": 83.7, "read": 66.9},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 792748, "write": 7.2, "read": 40.6},
+   {"format": "orjson + zlib", "bytes": 1204275, "write": 132.0, "read": 103.1},
+   {"format": "orjson + zstd", "bytes": 1103795, "write": 35.3, "read": 85.0},
+   {"format": "ormsgpack + zstd", "bytes": 1112264, "write": 37.4, "read": 75.0},
+   {"format": "Arrow IPC + zstd", "bytes": 1448680, "write": 92.8, "read": 68.0},
+   {"format": "Parquet + zstd", "bytes": 858518, "write": 110.3, "read": 69.4},
+   {"format": "rojson", "bytes": 494727, "write": 13.1, "read": 33.1}
+  ]
+ },
+ "small": {
+  "record": [
+   {"format": "orjson", "bytes": 48, "write": 0.17, "read": 0.35},
+   {"format": "ormsgpack", "bytes": 29, "write": 0.25, "read": 0.21},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 39, "write": 0.27, "read": 0.29},
+   {"format": "orjson + zlib", "bytes": 52, "write": 4.53, "read": 0.94},
+   {"format": "rojson", "bytes": 39, "write": 0.19, "read": 0.29}
+  ],
+  "response": [
+   {"format": "orjson", "bytes": 354, "write": 0.85, "read": 1.91},
+   {"format": "ormsgpack", "bytes": 292, "write": 0.91, "read": 1.57},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 73, "write": 2.18, "read": 2.17},
+   {"format": "orjson + zlib", "bytes": 129, "write": 8.82, "read": 4.98},
+   {"format": "rojson", "bytes": 73, "write": 9.44, "read": 2.18}
+  ],
+  "glossary": [
+   {"format": "orjson", "bytes": 456, "write": 0.42, "read": 1.42},
+   {"format": "ormsgpack", "bytes": 390, "write": 0.58, "read": 1.3},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 335, "write": 2.68, "read": 2.46},
+   {"format": "orjson + zlib", "bytes": 230, "write": 11.39, "read": 5.4},
+   {"format": "rojson", "bytes": 219, "write": 12.74, "read": 5.45}
+  ],
+  "recipe": [
+   {"format": "orjson", "bytes": 406, "write": 0.51, "read": 1.65},
+   {"format": "ormsgpack", "bytes": 316, "write": 0.69, "read": 1.4},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 272, "write": 2.7, "read": 2.26},
+   {"format": "orjson + zlib", "bytes": 218, "write": 9.5, "read": 4.63},
+   {"format": "rojson", "bytes": 206, "write": 11.9, "read": 5.44}
+  ],
+  "weather-station": [
+   {"format": "orjson", "bytes": 273, "write": 0.52, "read": 1.08},
+   {"format": "ormsgpack", "bytes": 230, "write": 0.48, "read": 0.79},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 200, "write": 0.99, "read": 2.21},
+   {"format": "orjson + zlib", "bytes": 198, "write": 8.53, "read": 3.91},
+   {"format": "rojson", "bytes": 182, "write": 9.2, "read": 4.73}
+  ],
+  "calendar": [
+   {"format": "orjson", "bytes": 374, "write": 0.47, "read": 1.63},
+   {"format": "ormsgpack", "bytes": 276, "write": 0.73, "read": 1.35},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 192, "write": 2.91, "read": 3.32},
+   {"format": "orjson + zlib", "bytes": 190, "write": 9.94, "read": 4.86},
+   {"format": "rojson", "bytes": 171, "write": 11.9, "read": 5.71}
+  ],
+  "settings": [
+   {"format": "orjson", "bytes": 1011, "write": 0.94, "read": 3.46},
+   {"format": "ormsgpack", "bytes": 786, "write": 1.3, "read": 3.15},
+   {"format": "rojson", "variant": "uncompressed", "bytes": 728, "write": 3.81, "read": 4.66},
+   {"format": "orjson + zlib", "bytes": 510, "write": 16.05, "read": 8.64},
+   {"format": "rojson", "bytes": 463, "write": 17.23, "read": 9.98}
+  ]
+ },
+ "php": {
+  "flat": [
+   {"format": "JSON", "bytes": 15687403, "write": 97.28, "read": 107.59},
+   {"format": "JSON + zlib", "bytes": 3259512, "write": 404.8, "read": 163.32},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 4060542, "write": 37.8, "read": 15.19},
+   {"format": "ROJSON", "bytes": 1940993, "write": 66.24, "read": 20.13},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 1940993, "write": null, "read": 4.96},
+   {"format": "ROJSON", "variant": "no-extension", "bytes": 2115219, "write": 444.15, "read": 143.1}
+  ],
+  "orders": [
+   {"format": "JSON", "bytes": 8298943, "write": 50.42, "read": 86.39},
+   {"format": "JSON + zlib", "bytes": 1205349, "write": 214.28, "read": 138.83},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 792748, "write": 28.25, "read": 26.23},
+   {"format": "ROJSON", "bytes": 494727, "write": 32.27, "read": 27.92},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 494727, "write": null, "read": 0.91},
+   {"format": "ROJSON", "variant": "no-extension", "bytes": 503733, "write": 379.86, "read": 143.21}
+  ]
+ },
+ "javascript": {
+  "flat": [
+   {"format": "JSON", "bytes": 15687403, "write": 69.2, "read": 112.2},
+   {"format": "JSON + zlib", "bytes": 3254615, "write": 360.3, "read": 170.7},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 4060542, "write": 218.1, "read": 64.7},
+   {"format": "ROJSON", "bytes": 2108297, "write": 304.6, "read": 82.1},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 2108297, "write": null, "read": 26.3}
+  ],
+  "orders": [
+   {"format": "JSON", "bytes": 8298943, "write": 47.9, "read": 71.2},
+   {"format": "JSON + zlib", "bytes": 1203407, "write": 165.6, "read": 92.4},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 792748, "write": 139.3, "read": 49.4},
+   {"format": "ROJSON", "bytes": 496049, "write": 192.3, "read": 57.1},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 496049, "write": null, "read": 5.3}
+  ]
+ },
+ "java": {
+  "flat": [
+   {"format": "JSON", "bytes": 15689415, "write": 76.9, "read": 88.2},
+   {"format": "JSON + zlib", "bytes": 3256050, "write": 402.8, "read": 146.0},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 4060542, "write": 99.4, "read": 33.9},
+   {"format": "ROJSON", "bytes": 2108297, "write": 197.8, "read": 50.5},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 2108297, "write": null, "read": 22.0}
+  ],
+  "orders": [
+   {"format": "JSON", "bytes": 8300809, "write": 61.5, "read": 55.4},
+   {"format": "JSON + zlib", "bytes": 1204275, "write": 207.5, "read": 87.9},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 792748, "write": 113.4, "read": 22.1},
+   {"format": "ROJSON", "bytes": 496049, "write": 149.6, "read": 24.1},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 496049, "write": null, "read": 4.3}
+  ]
+ },
+ "dotnet": {
+  "flat": [
+   {"format": "JSON", "bytes": 15687403, "write": 182.7, "read": 595.1},
+   {"format": "JSON + zlib", "bytes": 3254615, "write": 485.9, "read": 727.3},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 4060546, "write": 241.4, "read": 187.9},
+   {"format": "ROJSON", "bytes": 2009451, "write": 364.2, "read": 239.7},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 2009451, "write": null, "read": 78.2}
+  ],
+  "orders": [
+   {"format": "JSON", "bytes": 8298943, "write": 120.2, "read": 301.8},
+   {"format": "JSON + zlib", "bytes": 1203407, "write": 237.7, "read": 324.5},
+   {"format": "ROJSON", "variant": "uncompressed", "bytes": 792750, "write": 190.3, "read": 131.7},
+   {"format": "ROJSON", "bytes": 496052, "write": 218.5, "read": 130},
+   {"format": "ROJSON", "variant": "one-field", "bytes": 496052, "write": null, "read": 8}
+  ]
+ }
+}

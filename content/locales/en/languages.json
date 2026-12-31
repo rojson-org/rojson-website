@@ -1,0 +1,46 @@
+{
+  "title": "Libraries for PHP, Python, Node.js, Java and more",
+  "description": "Libraries for PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ and Rust, and how to write one in another language.",
+  "heading": "Languages",
+  "intro": "A `.rojson` file written in one language opens in any other. There are libraries for PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ and Rust. A test kit checks libraries in other languages.",
+  "sections": {
+    "libraries": {
+      "title": "Libraries",
+      "head": ["Language", "Package", "Requires", "Use"],
+      "rows": {
+        "php": { "name": "PHP", "requires": "PHP 8.1 with zlib", "use": "general use, no dependencies" },
+        "extension": { "name": "PHP extension", "requires": "PHP 8.1 with extensions", "use": "the same functions, compiled from Rust" },
+        "python": { "name": "Python", "requires": "Python 3.10", "use": "general use, compiled from Rust" },
+        "javascript": { "name": "JavaScript and Node.js", "requires": "Node.js 22 or a current browser", "use": "general use, no dependencies, with TypeScript types" },
+        "java": { "name": "Java", "requires": "Java 17", "use": "general use, no dependencies; also for Kotlin" },
+        "dotnet": { "name": ".NET", "requires": ".NET 8", "use": "general use, no dependencies" },
+        "go": { "name": "Go", "requires": "Go 1.23", "use": "general use, standard library only" },
+        "ruby": { "name": "Ruby", "requires": "Ruby 3.2", "use": "general use, no dependencies" },
+        "dart": { "name": "Dart and Flutter", "requires": "Dart 3.3", "use": "apps, servers and web, no dependencies" },
+        "swift": { "name": "Swift", "requires": "Swift 5.9; iOS 15, macOS 12 or Linux", "use": "apps, with the zlib of the system" },
+        "cpp": { "name": "C and C++", "requires": "C11 or C++17, with zlib", "use": "general use" },
+        "rust": { "name": "Rust", "requires": "Rust 1.82 and a C compiler", "use": "general use, and the core of the Python and PHP packages" }
+      },
+      "reference": ["Python reference", "`rojson_ref.py`", "the standard library only", "for studying the format; slow"],
+      "examples": "[Quickstart](/quickstart) has a complete example in each language, with a server, a client and Docker."
+    },
+    "rust": {
+      "title": "Rust",
+      "write": "`Builder` writes columns directly, without a `Value` in between:",
+      "read": "`Document` reads the columns without building objects:"
+    },
+    "new-language": {
+      "title": "Write one in another language",
+      "tab": "Another language",
+      "needs": "The language needs UTF-8, 64-bit floats, CRC-32, deflate, and a JSON parser to run the tests. You can work in this order:",
+      "steps": [
+        "Read the [primitives](/format#primitives): `varint`, `zigzag` and `uints`.",
+        "Write the reader, one column type at a time, without compression.",
+        "Run the `valid` cases of [conformance.json](/conformance.json). Each one has the JSON and the ROJSON in hexadecimal.",
+        "Run the `invalid` cases. Each one must fail with a handled error, never with a crash.",
+        "Write the writer. It may choose any type as long as the data comes back the same. Text, integer, float, list and object are enough to start."
+      ],
+      "kit": "There are {valid} valid cases and {invalid} invalid ones. The libraries on this page also pass two other tests. Each one opens random documents written by the others. Given damaged files, all of them must accept or reject the same ones."
+    }
+  }
+}

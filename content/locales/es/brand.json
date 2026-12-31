@@ -1,0 +1,94 @@
+{
+  "title": "Marca: logotipo, colores y reglas de uso",
+  "description": "El logotipo de ROJSON en SVG y PNG, los colores de la marca y las reglas de uso.",
+  "heading": "Marca",
+  "intro": "Archivos del logotipo, colores y reglas para artículos, charlas, integraciones y material impreso.",
+  "sections": {
+    "logo": {
+      "title": "Logotipo",
+      "text": "El logotipo tiene una placa naranja de esquinas rectas, letras mayúsculas negras e inclinadas y comillas estilizadas. El SVG se ve nítido en cualquier tamaño. El PNG tiene 3000 píxeles de ancho.",
+      "download": "Descargar {name} en {format}",
+      "versions": {
+        "rojson-logo": [
+          "Principal",
+          "Para la mayoría de los usos."
+        ],
+        "rojson-logo-inverted": [
+          "Invertido",
+          "Placa negra, letras blancas."
+        ],
+        "rojson-logo-grayscale": [
+          "Escala de grises",
+          "Para imprimir sin color."
+        ],
+        "rojson-logo-black": [
+          "Un color, negro",
+          "Las letras están caladas y dejan ver el fondo."
+        ],
+        "rojson-logo-white": [
+          "Un color, blanco",
+          "Las letras están caladas y dejan ver el fondo."
+        ],
+        "rojson-wordmark-black": [
+          "Sin placa, negro",
+          "Para fondos claros."
+        ],
+        "rojson-wordmark-white": [
+          "Sin placa, blanco",
+          "Para fondos oscuros."
+        ]
+      }
+    },
+    "colors": {
+      "title": "Colores",
+      "head": [
+        "Color",
+        "HEX",
+        "RGB",
+        "Uso"
+      ],
+      "names": {
+        "orange": [
+          "Naranja",
+          "Color principal"
+        ],
+        "black": [
+          "Negro",
+          "Logotipo y texto"
+        ],
+        "white": [
+          "Blanco",
+          "Sobre fondos oscuros"
+        ],
+        "charcoal": [
+          "Gris carbón",
+          "Texto secundario"
+        ],
+        "light-gray": [
+          "Gris claro",
+          "Fondos neutros"
+        ]
+      },
+      "contrast": "El negro sobre el naranja tiene un contraste de {black} a 1. El blanco sobre el naranja tiene {white} a 1 y cuesta leerlo."
+    },
+    "typography": {
+      "title": "Tipografía",
+      "text": "Las letras del logotipo se dibujaron para él, así que ninguna fuente las reproduce. Para los títulos del material complementario, usa Exo 2 ExtraBold Italic."
+    },
+    "rules": {
+      "title": "Reglas",
+      "items": [
+        "Mantén las proporciones originales.",
+        "Mantén la inclinación de las letras.",
+        "No añadas sombras ni contornos.",
+        "Usa una versión blanca sobre fondos oscuros y una versión negra sobre fondos claros.",
+        "No pongas texto blanco sobre el naranja.",
+        "Antes de imprimir, consulta con la imprenta cómo se convierte el naranja a CMYK."
+      ]
+    },
+    "guide": {
+      "title": "Guía en PDF",
+      "text": "El PDF contiene los colores, las reglas y todas las versiones: [inglés](/brand/guide/rojson-brand-guide.en.pdf), [portugués](/brand/guide/rojson-brand-guide.pt.pdf)."
+    }
+  }
+}

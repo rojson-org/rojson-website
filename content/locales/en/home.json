@@ -1,0 +1,49 @@
+{
+  "title": "ROJSON: store and transport data in .rojson files",
+  "description": "ROJSON stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need.",
+  "heading": "Data in columns, with each field name written once",
+  "intro": "ROJSON stores and transports data in `.rojson` files. It holds tables, nested objects, dates and images, and you can open only the fields you need.",
+  "actions": [["Quickstart", "/quickstart"], ["Convert my JSON", "#converter"]],
+  "story": {
+    "names": "field names written",
+    "steps": [
+      { "title": "JSON repeats the names", "text": "These are 180 records with 4 fields. Every record carries the 4 names again." },
+      { "title": "ROJSON writes each name once", "text": "The name goes at the top of its column. The values of one field stay together, in the original order." },
+      { "title": "Repeated values become one", "text": "Repeated texts go into a dictionary. The ids become a rule: start at 1 and add 1, 180 times." },
+      { "title": "Open only one field", "text": "To read the ages, the program skips the other columns." },
+      { "title": "The file gets smaller", "text": "30,000 nested orders in three files. The area of each square follows the size of the file." }
+    ]
+  },
+  "converter": {
+    "title": "The same data in both formats",
+    "text": "Edit the JSON to see how it looks in ROJSON."
+  },
+  "figures": {
+    "title": "30,000 nested orders, in Python",
+    "size": "less space than JSON with zlib: {rojson} and {json}",
+    "read": "ratio between the times to read everything: {json} with orjson and zlib, {rojson} with ROJSON",
+    "write": "ratio between the times to write: {json} with orjson and zlib, {rojson} with ROJSON",
+    "more": "Other formats and data sets are in [Performance](/performance)."
+  },
+  "differences": {
+    "title": "Differences from JSON",
+    "table": {
+      "head": ["", "JSON", "ROJSON"],
+      "rows": [
+        ["Many similar records", "repeats the names", "writes each name once"],
+        ["Reading and editing by eye", "yes", "needs a tool"],
+        ["Opening only some fields", "reads everything", "skips the other fields"],
+        ["Image or file inside the data", "base64 text, 33% larger", "bytes"],
+        ["Integer above 2^53", "may lose precision", "exact"],
+        ["Repeated field in an object", "depends on the parser", "rejected"],
+        ["Corrupted file", "may go unnoticed", "detected by CRC-32"],
+        ["Available in", "every language", "PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ and Rust"]
+      ]
+    }
+  },
+  "code": {
+    "title": "In code",
+    "reference": "Installation and reference for {language}",
+    "more": "There is also a Rust library, and a test kit for writing a library in another language. See [Languages](/languages). [Quickstart](/quickstart) has a complete API with Docker."
+  }
+}

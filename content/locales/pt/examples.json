@@ -1,0 +1,17 @@
+{
+  "title": "Exemplos em JSON e ROJSON, byte a byte",
+  "description": "Tabelas, documentos e imagem em JSON e em ROJSON, byte a byte. Selecione qualquer parte do arquivo para ver o que ela guarda e edite os dados para comparar tamanhos.",
+  "heading": "Exemplos, byte a byte",
+  "intro": "De um lado, o JSON. Do outro, o mesmo dado em ROJSON, sem compactar para dar para ler. Laranja é nome de campo, azul é número. Toque em qualquer trecho para saber o que ele guarda.",
+  "sections": {
+    "people": { "title": "Cinco pessoas", "text": "Quinze nomes escritos no JSON, três no ROJSON." },
+    "orders": { "title": "Pedidos", "text": "Objetos e listas aninhados também viram colunas. Datas viajam como números. Só alguns pedidos têm `coupon`, e a coluna começa com um mapa de bits que diz quais não têm." },
+    "sequence": { "title": "Ids em sequência", "text": "A coluna inteira é uma regra: início, passo e quantidade." },
+    "image": { "title": "Imagem" },
+    "glossary": { "title": "Glossário", "text": "`see` é uma lista em cada termo. Todas as listas viram uma coluna só, com a quantidade de itens de cada uma." },
+    "recipe": { "title": "Receita", "text": "Os ingredientes formam uma pequena tabela: `name`, `qty` e `unit` aparecem uma vez cada." },
+    "weather-station": { "title": "Estação meteorológica", "text": "Objetos diferentes, um dentro do outro. O byte de tipo encerra cada nome, sem aspas, dois-pontos ou vírgula." },
+    "calendar": { "title": "Agenda com intervalos", "text": "Os intervalos são `null` no meio da lista: um bit por item diz quem é nulo. `room` falta em alguns compromissos, e outro mapa de bits registra isso." },
+    "settings": { "title": "Configuração", "text": "Muitos nomes diferentes e quase nenhuma repetição." }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Быстрый старт: сервер, клиент и Docker",
+  "description": "Как установить ROJSON и использовать его в API на PHP, Python, Node.js, TypeScript, Java, Kotlin, .NET, Go, Ruby, Dart, Swift, C++ и Rust с Docker.",
+  "heading": "Быстрый старт",
+  "intro": "Один и тот же API заказов на каждом языке: установите пакет, напишите сервер и клиент и запустите их в Docker.",
+  "accept": "Сервер читает заголовок `Accept`. Клиент, который запрашивает `application/vnd.rojson`, получает ROJSON. Все остальные получают JSON, поэтому уже существующие клиенты продолжают работать.",
+  "labels": {
+    "extension": "PIE, необязательное расширение",
+    "image": "Образ Docker с расширением",
+    "browser": "Браузер, без установки",
+    "typesIncluded": "npm, типы включены",
+    "project": "Файл .csproj",
+    "xcode": "Xcode, пункт Add Package Dependencies",
+    "libcurl": "client.cpp, с libcurl"
+  },
+  "frameworks": {
+    "php": "Первый файл написан на чистом PHP. Второй делает то же самое в Laravel по адресу `/api/orders`. Если в проекте нет `routes/api.php`, выполните `php artisan install:api`.",
+    "python": "Используется FastAPI.",
+    "javascript": "Используется Express.",
+    "typescript": "Используется Express. Node.js 24 запускает файлы `.ts` без компиляции.",
+    "java": "Используется Spring Boot.",
+    "kotlin": "Используется Ktor и та же библиотека, что и для Java.",
+    "dotnet": "Используется минимальный API ASP.NET Core.",
+    "go": "Используется только стандартная библиотека.",
+    "ruby": "В первом файле используется Sinatra. Второй делает то же самое в Rails.",
+    "dart": "Используется shelf. Приложению на Flutter нужен только клиент.",
+    "rust": "Используется axum."
+  },
+  "sections": {
+    "install": { "title": "Установка: {language}", "package": "Пакет:" },
+    "code": { "title": "Сервер и клиент" },
+    "server": { "title": "Сервер", "text": "`GET /orders` возвращает список, а `POST /orders` принимает заказы." },
+    "client": { "title": "Клиент", "text": "Он получает заказы и отправляет их обратно. Клиент работает с сервером на любом из языков." },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "Проверка",
+      "text": "Первая команда не запрашивает ROJSON, поэтому ответ приходит в JSON. Последняя преобразует файл в JSON с помощью инструмента из пакета для Python.",
+      "reference": "Все функции, типы и лимиты описаны на странице [{language}]({page})."
+    }
+  }
+}

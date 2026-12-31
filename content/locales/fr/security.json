@@ -1,0 +1,66 @@
+{
+  "title": "Sécurité : limites et conseils pour les serveurs",
+  "description": "Limites à l'ouverture des fichiers .rojson, conseils pour les serveurs qui les reçoivent, ce que la bibliothèque ne couvre pas et signalement d'une vulnérabilité.",
+  "heading": "Sécurité",
+  "intro": "Un fichier ROJSON ne contient que des données. L'ouvrir n'exécute pas de code, ne crée pas de classes choisies par le fichier et n'utilise ni le réseau ni le disque.",
+  "sections": {
+    "limits": {
+      "title": "Limites",
+      "reason": "Des valeurs égales occupent peu d'octets : un petit fichier peut donc déclarer une énorme quantité de données. Pour cette raison, ce qu'un lecteur accepte d'ouvrir dépend du nombre d'octets reçus :",
+      "table": {
+        "head": ["Limite", "Par défaut"],
+        "rows": [
+          ["valeurs", "262 144, plus 8 par octet reçu, jusqu'à 50 millions"],
+          ["octets après ouverture", "16 Mio, plus 64 par octet reçu, jusqu'à 1 Gio"],
+          ["niveaux d'imbrication", "128"],
+          ["chiffres d'un entier", "4 300"]
+        ]
+      },
+      "php": "En PHP, les deux premières s'arrêtent à 5 millions et 128 Mio. Des données au-delà d'une limite provoquent le même type d'erreur qu'un fichier corrompu.",
+      "raise": "Des données très répétitives peuvent dépasser la valeur par défaut, par exemple une liste d'un million de zéros. Si vous faites confiance à la source, fixez une limite plus haute :",
+      "options": {
+        "head": ["Langage", "Options"],
+        "rows": [
+          ["PHP", "`maxValues`, `maxBytes`"],
+          ["Python", "`max_values`, `max_bytes`"],
+          ["JavaScript", "`maxValues`, `maxBytes`"],
+          ["Java", "`Rojson.reader().maxValues(n).maxBytes(n)`"],
+          [".NET", "`MaxValues`, `MaxBytes`"],
+          ["Rust", "`max_values`, `max_bytes`"]
+        ]
+      }
+    },
+    "servers": {
+      "title": "Sur les serveurs",
+      "items": [
+        "Limitez la taille du corps de la requête avant de l'ouvrir, et répondez 413 au-delà.",
+        "Fixez des limites précises à l'ouverture, selon ce que votre API attend.",
+        "Gérez l'erreur de données invalides et répondez 400, sans détails internes.",
+        "Vérifiez les données après ouverture. Un fichier valide peut quand même contenir des champs inattendus."
+      ],
+      "examples": "Les serveurs de la page [Prise en main](/quickstart) appliquent les trois premiers points. Le dernier dépend de chaque API."
+    },
+    "not-covered": {
+      "title": "Ce que le format ne couvre pas",
+      "tab": "Non couvert",
+      "items": [
+        "La falsification. Le CRC-32 détecte les erreurs de transmission, mais quiconque modifie le fichier peut le recalculer. Utilisez HTTPS pour le transport, et une signature numérique pour les fichiers stockés.",
+        "La confidentialité. Les données ne sont pas chiffrées.",
+        "Les secrets placés à côté de données d'autres personnes. Si les deux sont compressés dans le même document, sa taille peut révéler une partie du secret, comme dans tout format compressé. Dans ce cas, écrivez sans compression."
+      ]
+    },
+    "tests": {
+      "title": "Tests",
+      "items": [
+        "Le [kit de conformité](/conformance.json) contient des fichiers de quelques octets qui déclarent des millions de valeurs. Toutes les bibliothèques doivent les rejeter.",
+        "Des documents endommagés au hasard sont ouverts dans tous les langages. Toutes les bibliothèques doivent accepter ou rejeter les mêmes.",
+        "L'extension PHP est aussi exécutée avec des outils qui détectent les accès mémoire invalides."
+      ]
+    },
+    "report": {
+      "title": "Signaler une vulnérabilité",
+      "open": "Envoyez-la par [ce canal privé]({link}), avec un fichier qui reproduit le problème. Merci de ne pas ouvrir de signalement public avant la correction.",
+      "pending": "Le canal privé de signalement sera publié ici en même temps que les paquets."
+    }
+  }
+}

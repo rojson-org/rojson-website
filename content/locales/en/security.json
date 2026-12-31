@@ -1,0 +1,66 @@
+{
+  "title": "Security: limits and advice for servers",
+  "description": "Limits when opening .rojson files, advice for servers that receive them, what the library does not cover, and how to report a vulnerability.",
+  "heading": "Security",
+  "intro": "A ROJSON file contains only data. Opening one does not run code, does not create classes chosen by the file, and does not use the network or the disk.",
+  "sections": {
+    "limits": {
+      "title": "Limits",
+      "reason": "Equal values take few bytes, so a small file can declare a huge amount of data. For this reason, how much a reader opens depends on how many bytes it received:",
+      "table": {
+        "head": ["Limit", "Default"],
+        "rows": [
+          ["values", "262,144, plus 8 per byte received, up to 50 million"],
+          ["bytes after opening", "16 MiB, plus 64 per byte received, up to 1 GiB"],
+          ["levels of nesting", "128"],
+          ["digits of an integer", "4,300"]
+        ]
+      },
+      "php": "In PHP, the first two stop at 5 million and 128 MiB. Data above a limit causes the same kind of error as a corrupted file.",
+      "raise": "Very repetitive data can go above the default. A list with a million zeros is one case. If you trust the source, set a higher limit:",
+      "options": {
+        "head": ["Language", "Options"],
+        "rows": [
+          ["PHP", "`maxValues`, `maxBytes`"],
+          ["Python", "`max_values`, `max_bytes`"],
+          ["JavaScript", "`maxValues`, `maxBytes`"],
+          ["Java", "`Rojson.reader().maxValues(n).maxBytes(n)`"],
+          [".NET", "`MaxValues`, `MaxBytes`"],
+          ["Rust", "`max_values`, `max_bytes`"]
+        ]
+      }
+    },
+    "servers": {
+      "title": "On servers",
+      "items": [
+        "Limit the size of the request body before opening it, and answer 413 above that size.",
+        "Set fixed limits when opening, based on what your API expects.",
+        "Handle the invalid data error and answer 400, without internal details.",
+        "Check the data after opening it. A valid file can still have fields you did not expect."
+      ],
+      "examples": "The servers in [Quickstart](/quickstart) do the first three. The last one depends on each API."
+    },
+    "not-covered": {
+      "title": "What the format does not cover",
+      "tab": "Not covered",
+      "items": [
+        "Tampering. CRC-32 finds transmission errors, but anyone who changes the file can compute it again. Use HTTPS in transit, and a digital signature for stored files.",
+        "Secrecy. The data is not encrypted.",
+        "Secrets next to data from other people. If both are compressed in the same document, its size can reveal part of the secret, as in any compressed format. In that case, write without compression."
+      ]
+    },
+    "tests": {
+      "title": "Tests",
+      "items": [
+        "The [conformance kit](/conformance.json) has files of a few bytes that declare millions of values. Every library must reject them.",
+        "Randomly damaged documents are opened in every language. All of them must accept or reject the same ones.",
+        "The PHP extension also runs with tools that detect invalid memory access."
+      ]
+    },
+    "report": {
+      "title": "Report a vulnerability",
+      "open": "Send it through [this private channel]({link}), with a file that reproduces the problem. Please do not open a public report before the fix.",
+      "pending": "The private channel for reports will be published here together with the packages."
+    }
+  }
+}

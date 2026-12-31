@@ -1,0 +1,64 @@
+{
+  "title": "Библиотека для JavaScript и Node.js: установка и справочник",
+  "description": "Как установить ROJSON для JavaScript и Node.js через npm. Код для записи и чтения файлов .rojson, параметры, типы и ошибки библиотеки.",
+  "heading": "JavaScript и Node.js",
+  "intro": "У библиотеки нет зависимостей, она работает в Node.js и в браузерах. `stringify` записывает, а `parse` читает. Обе функции работают с байтами, а не с текстом.",
+  "sections": {
+    "install": {
+      "title": "Установка",
+      "requirements": "Нужен Node.js 22 или современный браузер:",
+      "browser": "В браузере, без установки:",
+      "file": "Вся библиотека помещается в одном файле, [rojson.mjs](/rojson.mjs). Его можно просто скопировать в проект."
+    },
+    "usage": { "title": "Использование" },
+    "network": {
+      "title": "По HTTP",
+      "compression": "Браузеры умеют сжимать только асинхронно. Там `stringify` записывает без сжатия, а `stringifyAsync` сжимает. В Node.js сжимают обе функции. `parse` открывает оба варианта и в Node.js, и в браузерах.",
+      "send": "Отправка",
+      "receive": "Получение"
+    },
+    "functions": {
+      "title": "Функции",
+      "table": {
+        "head": ["Функция", "Что делает"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "Возвращает `Uint8Array`. `replacer` может быть функцией или списком имён, как в `JSON.stringify`."],
+          ["`stringifyAsync(value, replacer, { compress })`", "То же самое, но возвращает промис. Сжимает и в браузерах."],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "Возвращает данные. Принимает `Uint8Array`, `Buffer` и `ArrayBuffer`. `reviver` работает как в `JSON.parse`."],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "Записывают и читают поток записей. `readStream` принимает `body` из ответа `fetch`."],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "Записывают и читают документ, в котором крупное содержимое передаётся по хешу. С недостающим содержимым работают `packBlobs(hashes, store)` и `addBlobs(bytes, store)`."],
+          ["`blobCache(name)`", "Хранит в браузере содержимое, которое передаётся по хешу."],
+          ["`pointer(doc, path, fallback)`", "Возвращает значение по JSON Pointer."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Создают и применяют JSON Patch."],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "Создают и применяют JSON Merge Patch."],
+          ["`equals(a, b)`", "Сравнивает содержимое, не учитывая порядок полей."]
+        ]
+      },
+      "examples": "Примеры есть на странице [«Функции»](/functions)."
+    },
+    "types": {
+      "title": "Типы",
+      "table": {
+        "head": ["Вы записываете", "Вы получаете"],
+        "rows": [
+          ["`null`, логическое значение, число, текст, список, объект", "то же самое, включая `-0`, `NaN` и `Infinity`, которые JSON теряет"],
+          ["`BigInt`", "`BigInt`, если значение больше `Number.MAX_SAFE_INTEGER`, иначе число"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["другие типизированные массивы, например `Float32Array`", "список чисел"],
+          ["`Date`", "текст ISO 8601 или `Date` с параметром `typed: true`"],
+          ["объект с `toJSON`", "то, что возвращает `toJSON`"],
+          ["поле со значением `undefined`", "ничего, как в JSON; в списке сохраняется `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Ошибки и лимиты",
+      "items": [
+        "Некорректные или повреждённые данные вызывают исключение `ROJSONError`, которое экспортирует тот же файл.",
+        "Функции, символы и циклические ссылки вызывают `TypeError`. `JSON.stringify` отбрасывает функции и символы без предупреждения.",
+        "Значения `maxValues` и `maxBytes` по умолчанию зависят от размера входных данных. Подробнее в разделе [«Лимиты»](/security#limits).",
+        "Если двоичное содержимое используется в нескольких местах документа, во всех них возвращается один и тот же `Uint8Array`."
+      ]
+    }
+  }
+}

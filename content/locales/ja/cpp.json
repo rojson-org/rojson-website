@@ -1,0 +1,47 @@
+{
+  "title": "C と C++ ライブラリ：インストールとリファレンス",
+  "description": "C と C++ で ROJSON を vcpkg または Conan からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "C と C++",
+  "intro": "このライブラリには C11 または C++17 と `zlib` が必要です。C++ では `rojson::encode` で書き込み、`rojson::decode` で読み込みます。C では `rojson_parse` で読み込みます。",
+  "sections": {
+    "install": { "title": "インストール", "conan": "Conan、conanfile.txt", "vcpkg": "vcpkg", "cmake": "CMake" },
+    "usage": {
+      "title": "使い方",
+      "untyped": "構造体を使わない場合",
+      "c": "C の場合",
+      "ownership": "C では、値はドキュメントが所有し、`rojson_free` を呼ぶまで有効です。複数のスレッドから同じドキュメントを読み込めます。"
+    },
+    "options": {
+      "title": "オプション",
+      "table": {
+        "head": ["C++", "C", "動作"],
+        "rows": [
+          ["`encode_options::compress`", "`compression`", "結果が小さくなる場合に圧縮します。デフォルトで有効です。"],
+          ["`decode_options::fields`", "`fields`、`field_count`", "指定したフィールドだけを開きます。"],
+          ["`decode_options::max_values`、`max_bytes`", "`max_values`、`max_bytes`", "開くときの上限です。"]
+        ]
+      },
+      "limits": "デフォルトの上限は、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。ストリームの読み書きには、`rojson::stream_writer` と `rojson::stream_reader` を使います。"
+    },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["データ", "C++", "C"],
+        "rows": [
+          ["整数", "`std::int64_t`、`std::uint64_t`。64 ビットを超える場合は `rojson::bigint`", "`rojson_as_int64`、`rojson_as_uint64`、`rojson_as_bigint`"],
+          ["浮動小数点数", "`double`", "`rojson_as_double`"],
+          ["UTF-8 テキスト", "`std::string`", "`rojson_as_string`"],
+          ["バイト列", "`rojson::bytes`", "`rojson_as_bytes`"],
+          ["リスト", "`std::vector<T>`", "`rojson_at`"],
+          ["オブジェクト", "`ROJSON_DEFINE_TYPE` を付けた構造体、または `rojson::value`", "`rojson_get`"]
+        ]
+      },
+      "order": "`rojson::value` では、フィールドはアルファベット順に並びます。C では、元の順序を保ちます。"
+    },
+    "errors": {
+      "title": "エラー",
+      "text": "C++ のエラーは、`std::runtime_error` の派生クラスである `rojson::error` を継承します。C では、関数が `NULL` を返し、`rojson_error` に内容を設定します。",
+      "quickstart": "[クイックスタート](/quickstart#cpp)には、Docker で動く完全なクライアントの例があります。"
+    }
+  }
+}

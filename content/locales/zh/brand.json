@@ -1,0 +1,94 @@
+{
+  "title": "品牌：标志、颜色与使用规则",
+  "description": "ROJSON Logo 的 SVG 和 PNG 文件、品牌颜色以及使用规则。",
+  "heading": "品牌",
+  "intro": "用于文章、演讲、集成和印刷品的 Logo 文件、颜色和规则。",
+  "sections": {
+    "logo": {
+      "title": "Logo",
+      "text": "Logo 由直角的橙色底板、黑色倾斜大写字母和经过设计的引号组成。SVG 在任何尺寸下都清晰。PNG 宽 3000 像素。",
+      "download": "下载{name}，{format} 格式",
+      "versions": {
+        "rojson-logo": [
+          "主版本",
+          "适合大多数用途。"
+        ],
+        "rojson-logo-inverted": [
+          "反色版",
+          "黑色底板，白色字母。"
+        ],
+        "rojson-logo-grayscale": [
+          "灰度版",
+          "用于非彩色印刷。"
+        ],
+        "rojson-logo-black": [
+          "单色，黑色",
+          "字母镂空，透出背景。"
+        ],
+        "rojson-logo-white": [
+          "单色，白色",
+          "字母镂空，透出背景。"
+        ],
+        "rojson-wordmark-black": [
+          "无底板，黑色",
+          "用于浅色背景。"
+        ],
+        "rojson-wordmark-white": [
+          "无底板，白色",
+          "用于深色背景。"
+        ]
+      }
+    },
+    "colors": {
+      "title": "颜色",
+      "head": [
+        "颜色",
+        "HEX",
+        "RGB",
+        "用途"
+      ],
+      "names": {
+        "orange": [
+          "橙色",
+          "主色"
+        ],
+        "black": [
+          "黑色",
+          "Logo 和文字"
+        ],
+        "white": [
+          "白色",
+          "用于深色背景"
+        ],
+        "charcoal": [
+          "炭灰色",
+          "辅助文字"
+        ],
+        "light-gray": [
+          "浅灰色",
+          "中性背景"
+        ]
+      },
+      "contrast": "橙色底上的黑色文字对比度为 {black}:1。橙色底上的白色文字对比度为 {white}:1，不易阅读。"
+    },
+    "typography": {
+      "title": "字体",
+      "text": "Logo 的字母是专门绘制的，没有字体能够还原。配套材料的标题请使用 Exo 2 ExtraBold Italic。"
+    },
+    "rules": {
+      "title": "规则",
+      "items": [
+        "保持原始比例。",
+        "保持字母的倾斜角度。",
+        "不要添加阴影或描边。",
+        "深色背景使用白色版本，浅色背景使用黑色版本。",
+        "不要在橙色上放白色文字。",
+        "印刷前，请与印刷厂确认橙色转换为 CMYK 后的效果。"
+      ]
+    },
+    "guide": {
+      "title": "PDF 指南",
+      "text": "PDF 包含颜色、规则和所有版本：[英文](/brand/guide/rojson-brand-guide.en.pdf)、[葡萄牙文](/brand/guide/rojson-brand-guide.pt.pdf)。"
+    }
+  }
+}

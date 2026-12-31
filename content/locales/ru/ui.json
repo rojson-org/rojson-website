@@ -1,0 +1,36 @@
+{
+  "title": "ROJSON",
+  "description": "ROJSON хранит и передаёт данные в файлах .rojson. Имя каждого поля записывается один раз, и можно открыть только нужные поля.",
+  "skipToContent": "Перейти к содержанию",
+  "openMenu": "Меню",
+  "closeMenu": "Закрыть",
+  "mainMenu": "Главное меню",
+  "language": "Язык сайта",
+  "menu": {
+    "/": "Главная",
+    "/quickstart": "Быстрый старт",
+    "/format": "Формат",
+    "/functions": "Функции",
+    "/examples": "Примеры",
+    "/languages": "Языки",
+    "/performance": "Замеры"
+  },
+  "footer": {
+    "version": "ROJSON {series}",
+    "description": "Данные в файлах `.rojson` для PHP, Python, JavaScript, Java, .NET, Go, Ruby, Dart, Swift, C, C++ и Rust. [Спецификация](/format) [Безопасность](/security) [Бренд](/brand)",
+    "sourceCode": "Исходный код"
+  },
+  "playMotion": "Включить анимацию",
+  "stopMotion": "Остановить анимацию",
+  "copy": "Копировать",
+  "copied": "Скопировано",
+  "selected": "Выбрано",
+  "backToTop": "Наверх",
+  "onThisPage": "На этой странице",
+  "package": "{package} в {registry}",
+  "programmingLanguage": "Язык программирования",
+  "notFound": {
+    "title": "Страница не найдена",
+    "text": "Такого адреса нет. Перейдите на [главную страницу](/)."
+  }
+}

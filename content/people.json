@@ -1,0 +1,7 @@
+[
+  { "name": "Rodolfo", "age": 30, "occupation": "IT" },
+  { "name": "Kelly", "age": 25, "occupation": "Administration" },
+  { "name": "Gustavo", "age": 28, "occupation": "Construction" },
+  { "name": "Mariana", "age": 22, "occupation": "Marketing" },
+  { "name": "Lucas", "age": 32, "occupation": "Engineering" }
+]

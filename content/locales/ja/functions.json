@@ -1,0 +1,43 @@
+{
+  "title": "関数と対応する JSON の関数",
+  "description": "Python と JavaScript の ROJSON 関数を、対応する JSON の関数と並べて紹介します。パスによる値の取得、文書の比較、差分の送信、ストリームの読み取り。",
+  "heading": "関数",
+  "intro": "書き込みと読み込みのほかに、パスを指定した値の取得、ドキュメントの比較、変更点だけの送信、レコード単位でのストリームの読み込みができます。",
+  "comparison": {
+    "title": "対応表",
+    "table": {
+      "head": ["操作", "JSON", "Python の ROJSON", "JavaScript の ROJSON"],
+      "rows": [
+        ["書き込む", "`json.dumps`、`JSON.stringify`", "`dumps`", "`stringify`"],
+        ["読み込む", "`json.loads`、`JSON.parse`", "`loads`", "`parse`"],
+        ["ファイル", "`json.dump`、`json.load`", "`dump`、`load`", "`stringify` と `writeFile`"],
+        ["書き込み時に変換する", "`default`、`cls`、`replacer`", "`default`、`cls`", "`replacer`、`toJSON`"],
+        ["読み込み時に変換する", "`object_hook`、`parse_float`、`reviver`", "`json` モジュールと同じ", "`reviver`"],
+        ["キーを並べ替える", "`sort_keys`", "`sort_keys`", "なし、JSON と同じ"],
+        ["一部のフィールドだけを開く", "なし", "`fields=`", "`fields`"],
+        ["表として開く", "なし", "`loads_columns`", "なし"],
+        ["日付を日付型で受け取る", "なし", "`typed=True`", "`typed: true`"],
+        ["パスで値を取得する", "別のライブラリ", "`pointer`", "`pointer`"],
+        ["比較してパッチを適用する", "別のライブラリ", "`diff`、`patch`", "`diff`、`patch`、`equals`"],
+        ["一部を更新する", "別のライブラリ", "`merge_patch`、`merge_diff`", "`mergePatch`、`mergeDiff`"],
+        ["ストリームを読み書きする", "JSON Lines", "`StreamWriter`、`StreamReader`", "`StreamWriter`、`readStream`"],
+        ["同じファイルの再送を避ける", "なし", "`pack`、`unpack`", "`pack`、`unpack`"],
+        ["画像を小さくする", "別のライブラリ", "`image`", "なし"],
+        ["構造を記述する", "別のライブラリ", "`schema`", "なし"]
+      ]
+    },
+    "missing": "ROJSON はテキストではないため、`indent` や `ensure_ascii` のようにテキストの見た目を変えるオプションはありません。"
+  },
+  "sections": {
+    "hooks": { "title": "データの変換", "text": "指定した関数が値を 1 つずつ受け取り、実際に使う値を返します。Python では `default`、`cls`、`object_hook`、`object_pairs_hook`、`parse_float`、`parse_int`、`parse_constant`、JavaScript では `replacer`、`reviver`、`toJSON` を使います。" },
+    "types": { "title": "日付と数値", "text": "日付と UUID はテキストとして返ります。`typed` を指定すると、日付は言語の日付型で返り、Python では `UUID` も返ります。4,300 桁までの整数、`NaN`、無限大はそのまま保持されます。" },
+    "bytes": { "title": "バイト列", "text": "画像、ファイル、暗号鍵はバイト列として格納します。JSON では base64 が必要で、サイズが 33% 大きくなります。" },
+    "image": { "title": "画像を小さく", "text": "`image` は、画像をより少ないバイト数にして返します。オプションを指定しなければ、すべてのピクセルは変わりません。`quality` を指定すると、細部が一部失われることがあります。結果は WebP または AVIF のファイルです。小さくならない場合は、元と同じバイト列を返します。この関数は Python ライブラリだけにあり、Pillow が必要です。" },
+    "blobs": { "title": "ハッシュで送信", "text": "`pack` は、画像やファイルをその内容の 32 バイトのハッシュに置き換えます。受信側は保存済みのコピーを使い、足りないものだけを要求します。内容の保存先は、`dict` や `Map`、`BlobDir` によるフォルダー、`blobCache` によるブラウザー内の領域です。要求に応える前に、相手がその内容へのアクセス権を持っているかを確認してください。" },
+    "pointer": { "title": "ポインター", "text": "`pointer` は、ドキュメント内のパスにある値を返します。パスは JSON Pointer（RFC 6901）に従います。" },
+    "diff": { "title": "差分", "text": "`diff` は 2 つのドキュメントを比較し、変更点だけを JSON Patch（RFC 6902）として返します。受信側が `patch` で適用すると、同じ結果になります。元のドキュメントは変更されません。" },
+    "merge": { "title": "マージ", "text": "JSON Merge Patch（RFC 7396）は、ドキュメントの一部を更新します。新しい値だけを含み、null はフィールドの削除を表します。" },
+    "streaming": { "title": "ストリーム", "text": "ストリームはレコード単位で読み書きするため、全体をメモリに保持しません。ファイルの末尾に追記したり、ネットワークからデータが届く途中で読み込んだりできます。" },
+    "schema": { "title": "スキーマ", "text": "`schema` は、データの構造を JSON Schema で記述します。結果は、他のツールでドキュメントの作成や検証に使えます。この関数は Python ライブラリだけにあります。" }
+  }
+}

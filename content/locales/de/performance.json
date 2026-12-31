@@ -1,0 +1,62 @@
+{
+  "title": "Leistung: Größe und Zeit im Vergleich zu JSON",
+  "description": "Gemessene Größen und Zeiten von ROJSON, JSON, MessagePack, CBOR, Arrow und Parquet.",
+  "heading": "Performance",
+  "columns": ["Format", "Größe", "Schreiben", "Lesen"],
+  "notApplicable": "entfällt",
+  "variants": {
+    "uncompressed": "{format}, unkomprimiert",
+    "one-field": "{format}, ein Feld",
+    "no-extension": "{format} ohne die Erweiterung"
+  },
+  "datasets": { "flat": "100.000 flache Datensätze", "orders": "30.000 verschachtelte Bestellungen" },
+  "compressed": "{dataset}, komprimiert",
+  "uncompressed": "{dataset}, unkomprimiert",
+  "sizes": {
+    "title": "Größe im Vergleich zu JSON mit zlib",
+    "baseline": "JSON mit zlib",
+    "note": "Ein kürzerer Balken bedeutet eine kleinere Datei.",
+    "names": {
+      "time-series": "Zeitreihe, 50.000 Punkte",
+      "unique-keys": "Eindeutige Schlüssel, 8.000 Zeilen",
+      "dates": "ISO-Datumswerte, einige mit Sekundenbruchteilen",
+      "mixed-list": "Liste mit gemischten Typen",
+      "geojson": "GeoJSON, 1.000 Polygone",
+      "access-log": "Zugriffsprotokoll, 20.000 Zeilen",
+      "sparse-rows": "Dünn besetzte Zeilen, 500 Felder",
+      "id-map": "Map von ID zu Objekt, 50.000",
+      "uuids": "Zufällige UUIDs",
+      "small-record": "Ein kleiner Datensatz",
+      "random-numbers": "Zufallszahlen",
+      "nested-settings": "Verschachtelte Einstellungen",
+      "api-response": "API-Antwort, 10 Datensätze",
+      "long-text": "Langer Text"
+    }
+  },
+  "python": "Zeit von Python-Objekten zu Bytes und zurück.",
+  "small": {
+    "title": "Kleine Dokumente",
+    "text": "Jeweils ein Dokument, in Python. Die Zeiten sind in Mikrosekunden angegeben.",
+    "names": {
+      "record": "Datensatz mit 4 Feldern",
+      "response": "Antwort mit 10 Elementen",
+      "glossary": "Glossar",
+      "recipe": "Rezept",
+      "weather-station": "Wetterstation",
+      "calendar": "Kalender mit Pausen",
+      "settings": "Einstellungen einer Anwendung"
+    }
+  },
+  "method": {
+    "title": "So wurde gemessen",
+    "items": [
+      "Python 3.14, PHP 8.5, Node.js 22, Java 25, .NET 8 und ROJSON 0.5. Jede Zeit ist die kürzeste aus mehreren Durchläufen.",
+      "JSON verwendet die Funktionen der jeweiligen Sprache, außer in Java, wo Jackson 2.18 zum Einsatz kommt. Die Daten werden als Maps und Listen geöffnet, ohne Zielklasse.",
+      "zlib verwendet Stufe 6 und zstd Stufe 3, die Standardwerte der jeweiligen Bibliothek. ROJSON in Python komprimiert mit `libdeflate`.",
+      "Arrow und Parquet gehen von Python-Objekten aus und kehren zu ihnen zurück. Programme, die bereits Spalten im Speicher halten, brauchen diese Umwandlung nicht, und ihre Zeiten sind kürzer.",
+      "Protobuf, Avro und FlatBuffers fehlen, weil sie zuerst ein Schema brauchen.",
+      "Alle Daten sind synthetisch. Der [Konverter](/) zeigt die Größe eigener Daten."
+    ],
+    "repeat": "Die [Programme und die Daten]({link}) sind öffentlich, sodass sich die Messungen wiederholen lassen."
+  }
+}

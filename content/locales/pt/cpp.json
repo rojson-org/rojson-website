@@ -1,0 +1,47 @@
+{
+  "title": "Biblioteca para C e C++: instalação e referência",
+  "description": "Como instalar o ROJSON em C e C++ com vcpkg ou Conan. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "C e C++",
+  "intro": "C11 ou C++17, com `zlib`. Em C++, `rojson::encode` grava e `rojson::decode` abre. Em C, a leitura é por `rojson_parse`.",
+  "sections": {
+    "install": { "title": "Instalar", "conan": "Conan, conanfile.txt", "vcpkg": "vcpkg", "cmake": "CMake" },
+    "usage": {
+      "title": "Uso",
+      "untyped": "Sem uma struct",
+      "c": "Em C",
+      "ownership": "Em C, os valores pertencem ao documento e valem até `rojson_free`. Várias threads podem ler o mesmo documento."
+    },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Em C++", "Em C", "O que faz"],
+        "rows": [
+          ["`encode_options::compress`", "`compression`", "Compacta quando isso deixa o resultado menor. Ligado por padrão."],
+          ["`decode_options::fields`", "`fields`, `field_count`", "Abre só estes campos."],
+          ["`decode_options::max_values`, `max_bytes`", "`max_values`, `max_bytes`", "Limites ao abrir."]
+        ]
+      },
+      "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits). Para gravar e ler aos poucos, há `rojson::stream_writer` e `rojson::stream_reader`."
+    },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Conteúdo", "Em C++", "Em C"],
+        "rows": [
+          ["inteiro", "`std::int64_t`, `std::uint64_t`; `rojson::bigint` além de 64 bits", "`rojson_as_int64`, `rojson_as_uint64`, `rojson_as_bigint`"],
+          ["float", "`double`", "`rojson_as_double`"],
+          ["texto UTF-8", "`std::string`", "`rojson_as_string`"],
+          ["bytes", "`rojson::bytes`", "`rojson_as_bytes`"],
+          ["lista", "`std::vector<T>`", "`rojson_at`"],
+          ["objeto", "struct com `ROJSON_DEFINE_TYPE`, ou `rojson::value`", "`rojson_get`"]
+        ]
+      },
+      "order": "Em `rojson::value`, os campos ficam em ordem alfabética. A leitura em C mantém a ordem original."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Em C++, os erros derivam de `rojson::error`, que é um `std::runtime_error`. Em C, a função devolve `NULL` e preenche `rojson_error`.",
+      "quickstart": "Um cliente completo, com Docker, está em [Implementar](/quickstart#cpp)."
+    }
+  }
+}

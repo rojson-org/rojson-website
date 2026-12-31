@@ -1,0 +1,68 @@
+{
+  "title": "PHP 库：安装与参考",
+  "description": "如何使用 Composer 在 PHP 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "PHP",
+  "intro": "`rojson_encode` 用于写入，`rojson_decode` 用于读取。有两种选择：PHP 库，需要 PHP 8.1 和 `zlib`；以及提供相同函数的原生扩展。",
+  "sections": {
+    "install": { "title": "安装", "composer": "使用 Composer：" },
+    "extension": {
+      "title": "原生扩展",
+      "tab": "扩展",
+      "text": "使用该库的代码无需修改。扩展加载后，库会用它来执行转换。",
+      "pie": "[PIE]({pie}) 是 PHP 扩展的官方安装工具，用来取代 PECL。它会在你的机器上编译扩展，因此还需要 Rust 1.82。",
+      "image": "对于 Docker，提供了基于官方 PHP 并已启用扩展的镜像，有 `-cli`、`-fpm` 和 `-apache` 三种变体：",
+      "build": "从源代码构建需要 PHP 头文件、C 编译器和 Rust 1.82。",
+      "contents": "单独安装扩展时，可以使用这些函数以及 `Bytes`、`BigInt` 和 `RojsonException` 类。要写入和读取流，还需要安装库。静态构建的 PHP（例如 Laravel Herd Lite 中的 PHP）无法加载扩展。"
+    },
+    "docker": { "title": "用 Docker 测试", "tab": "Docker", "text": "这些命令在你选择的 PHP 版本中对比 JSON 和 ROJSON，只需要 Docker。不设置 `PHP_VERSION` 时，使用 PHP 8.4。要测试自己的数据，请将 `.json` 文件放入 `docker/` 文件夹，并传入文件名。" },
+    "usage": { "title": "用法", "fields": "只读取部分字段" },
+    "network": {
+      "title": "通过 HTTP 传输",
+      "respond": "发送响应",
+      "receive": "接收请求",
+      "laravel": "在 Laravel 控制器中",
+      "models": "该库支持 `JsonSerializable`，因此模型和集合的写入结果与 `toJson()` 一致。"
+    },
+    "images": { "title": "图片和其他文件", "tab": "图片", "text": "PHP 用同一种类型表示文本和字节。请用 `Rojson\\Bytes` 将值标记为二进制。" },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "functions": {
+      "title": "函数",
+      "table": {
+        "head": ["函数", "作用"],
+        "rows": [
+          ["`rojson_encode($value, $compress = true)`", "以字符串形式返回字节。"],
+          ["`rojson_decode($data, $associative = false, $fields = null, $maxValues = null, $maxBytes = null)`", "返回数据。对象以 `stdClass` 返回，使用 `$associative` 时以数组返回。最后两个参数是限制，默认取决于输入的大小。"],
+          ["`Rojson::encode` 和 `Rojson::decode`", "同上，作为库中类的方法提供。"],
+          ["`Rojson::writeStream($stream, $records, $batch = 1000, $append = false)`", "分块写入记录。接受数组或生成器。"],
+          ["`Rojson::readStream($stream, ...)`", "生成器，每次返回一条记录。"]
+        ]
+      }
+    },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "读回"],
+        "rows": [
+          ["`null`, `bool`, `int`, `float`, `string`", "相同的值和类型"],
+          ["索引数组", "数组"],
+          ["关联数组、`stdClass`、有公共属性的对象", "`stdClass` 或数组"],
+          ["`[]`", "空数组。要写入空对象，请使用 `new stdClass`"],
+          ["`JsonSerializable`", "`jsonSerialize()` 的返回值"],
+          ["`DateTimeInterface`", "ISO 8601 文本"],
+          ["回退枚举（backed enum）", "枚举的值"],
+          ["`Rojson\\Bytes`", "`Rojson\\Bytes`，可转换为字符串"],
+          ["`GMP`, `Rojson\\BigInt`", "`int`，超出 64 位时为 `Rojson\\BigInt`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "错误和限制",
+      "items": [
+        "数据无效、文本不是 UTF-8 或类型不受支持时，抛出 `Rojson\\RojsonException`。",
+        "默认限制最高为 500 万个值和打开后 128 MiB。PHP 的 `memory_limit` 同样有效，大型文档可能需要调高它。",
+        "使用扩展时，转换过程占用的内存不计入 `memory_limit`，返回给 PHP 的数据则计入。",
+        "`json_encode` 与 ROJSON 的耗时（包括使用和不使用扩展）见[性能](/performance)。"
+      ]
+    }
+  }
+}

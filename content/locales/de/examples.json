@@ -1,0 +1,17 @@
+{
+  "title": "Beispiele in JSON und ROJSON, Byte für Byte",
+  "description": "Tabellen, Dokumente und ein Bild in JSON und in ROJSON, Byte für Byte. Jeder Teil der Datei lässt sich auswählen und zeigt dann seinen Inhalt.",
+  "heading": "Beispiele, Byte für Byte",
+  "intro": "Links steht das JSON. Rechts stehen dieselben Daten in ROJSON, unkomprimiert, damit sie lesbar bleiben. Feldnamen sind orange, Zahlen blau. Beim Auswählen eines Teils erscheint, was er enthält.",
+  "sections": {
+    "people": { "title": "Fünf Personen", "text": "JSON schreibt fünfzehn Namen, ROJSON drei." },
+    "orders": { "title": "Bestellungen", "text": "Auch verschachtelte Objekte und Listen werden zu Spalten. Datumswerte werden als Zahlen gespeichert. Nur einige Bestellungen haben `coupon`. Deshalb beginnt diese Spalte mit einer Bitmap der Bestellungen, denen das Feld fehlt." },
+    "sequence": { "title": "Fortlaufende IDs", "text": "Die ganze Spalte ist eine Regel: Startwert, Schrittweite und Anzahl." },
+    "image": { "title": "Bild" },
+    "glossary": { "title": "Glossar", "text": "Jeder Begriff hat eine Liste namens `see`. Alle Listen stehen in einer einzigen Spalte, zusammen mit der Anzahl der Elemente jeder Liste." },
+    "recipe": { "title": "Rezept", "text": "Die Zutaten bilden eine kleine Tabelle: `name`, `qty` und `unit` werden je einmal geschrieben." },
+    "weather-station": { "title": "Wetterstation", "text": "Hier liegen unterschiedliche Objekte ineinander. Das Typbyte beendet jeden Namen. Anführungszeichen, Doppelpunkte und Kommas entfallen daher." },
+    "calendar": { "title": "Kalender mit Pausen", "text": "Jede Pause ist ein `null` in der Liste: Ein Bit pro Element gibt an, welche Elemente null sind. Einigen Terminen fehlt `room`, und eine zweite Bitmap hält das fest." },
+    "settings": { "title": "Einstellungen", "text": "Diese Datei enthält viele verschiedene Namen und fast keine Wiederholungen." }
+  }
+}

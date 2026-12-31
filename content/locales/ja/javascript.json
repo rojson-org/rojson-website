@@ -1,0 +1,64 @@
+{
+  "title": "JavaScript と Node.js ライブラリ：インストールとリファレンス",
+  "description": "JavaScript と Node.js で ROJSON を npm からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "JavaScript と Node.js",
+  "intro": "このライブラリには依存関係がなく、Node.js とブラウザーで動作します。`stringify` で書き込み、`parse` で読み込みます。扱うのはテキストではなくバイト列です。",
+  "sections": {
+    "install": {
+      "title": "インストール",
+      "requirements": "Node.js 22 または現行のブラウザーが必要です：",
+      "browser": "ブラウザーでは、インストールせずに使えます：",
+      "file": "ライブラリは 1 つのファイル [rojson.mjs](/rojson.mjs) です。プロジェクトにコピーして使うこともできます。"
+    },
+    "usage": { "title": "使い方" },
+    "network": {
+      "title": "HTTP での送受信",
+      "compression": "ブラウザーでは、圧縮は非同期でしか行えません。そのため、`stringify` は圧縮せずに書き込み、`stringifyAsync` は圧縮します。Node.js では、どちらも圧縮します。`parse` は、Node.js でもブラウザーでも両方を開けます。",
+      "send": "送信",
+      "receive": "受信"
+    },
+    "functions": {
+      "title": "関数",
+      "table": {
+        "head": ["関数", "動作"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "`Uint8Array` を返します。`replacer` は、`JSON.stringify` と同じく、関数または名前のリストです。"],
+          ["`stringifyAsync(value, replacer, { compress })`", "同じ結果を Promise で返します。ブラウザーでも圧縮します。"],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "データを返します。`Uint8Array`、`Buffer`、`ArrayBuffer` を受け取ります。`reviver` の動作は `JSON.parse` と同じです。"],
+          ["`new StreamWriter({ append })`、`readStream(source, options)`", "レコードのストリームを読み書きします。`readStream` は、`fetch` のレスポンスの `body` を受け取れます。"],
+          ["`pack(value, store, { known, minSize })`、`unpack(bytes, store)`", "大きな内容をハッシュで送るドキュメントを読み書きします。足りない内容は `packBlobs(hashes, store)` と `addBlobs(bytes, store)` で処理します。"],
+          ["`blobCache(name)`", "ハッシュで送られる内容をブラウザーに保存します。"],
+          ["`pointer(doc, path, fallback)`", "JSON Pointer が指す値を返します。"],
+          ["`diff(a, b)`、`patch(doc, operations)`", "JSON Patch を作成し、適用します。"],
+          ["`mergeDiff(a, b)`、`mergePatch(doc, change)`", "JSON Merge Patch を作成し、適用します。"],
+          ["`equals(a, b)`", "内容を比較します。フィールドの順序は無視します。"]
+        ]
+      },
+      "examples": "使用例は[関数](/functions)のページにあります。"
+    },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "読み込んだ値"],
+        "rows": [
+          ["`null`、真偽値、数値、テキスト、リスト、オブジェクト", "同じ値。JSON では失われる `-0`、`NaN`、`Infinity` も含む"],
+          ["`BigInt`", "`Number.MAX_SAFE_INTEGER` を超える場合は `BigInt`、それ以外は数値"],
+          ["`Uint8Array`、`ArrayBuffer`", "`Uint8Array`"],
+          ["`Float32Array` などの他の型付き配列", "数値のリスト"],
+          ["`Date`", "ISO 8601 形式のテキスト、`typed: true` の場合は `Date`"],
+          ["`toJSON` を持つオブジェクト", "`toJSON` が返す値"],
+          ["値が `undefined` のフィールド", "JSON と同じく、なし。リスト内では `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "エラーと上限",
+      "items": [
+        "無効なデータや破損したデータでは、同じファイルからエクスポートされる `ROJSONError` がスローされます。",
+        "関数、シンボル、循環参照では `TypeError` がスローされます。`JSON.stringify` は、関数とシンボルを警告なしに取り除きます。",
+        "`maxValues` と `maxBytes` のデフォルトは、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。",
+        "ドキュメント内の複数の場所で使われているバイナリデータは、すべての場所で同じ `Uint8Array` として返ります。"
+      ]
+    }
+  }
+}

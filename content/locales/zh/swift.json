@@ -1,0 +1,44 @@
+{
+  "title": "Swift 库：安装与参考",
+  "description": "如何使用 Swift Package Manager 在 Swift 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Swift",
+  "intro": "该包需要 Swift 5.9 或更高版本，可在 iOS 15、macOS 12、tvOS 15、watchOS 8、visionOS 1 和 Linux 上运行。`RojsonEncoder` 用于写入，`RojsonDecoder` 用于读取，支持的 `Codable` 类型与 `JSONEncoder` 相同。",
+  "sections": {
+    "install": { "title": "安装", "linux": "在 Linux 上，构建需要 `zlib1g-dev` 包。" },
+    "usage": { "title": "用法", "untyped": "不使用结构体" },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["选项", "作用"],
+        "rows": [
+          ["`RojsonEncoder(compresses: false)`", "写入时不压缩。默认情况下，压缩后更小时才压缩。"],
+          ["`RojsonDecoder(fields: [...])`", "只读取这些字段。"],
+          ["`RojsonDecoder(maxValues:maxBytes:)`", "打开时的限制。"]
+        ]
+      },
+      "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。"
+    },
+    "streaming": { "title": "写入和读取流", "tab": "流", "network": "配合 `URLSession.bytes` 时，请使用 `RojsonAsyncRecords`。" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "用 RojsonValue 读到"],
+        "rows": [
+          ["整数", "`integer`，超出 64 位时为 `bigInteger`"],
+          ["`Double`, `Float`", "`double`"],
+          ["`String`", "`string`"],
+          ["`Date`", "ISO 8601 格式的 `string`，精确到微秒"],
+          ["`Data`", "`bytes`"],
+          ["`Array`", "`array`"],
+          ["结构体、`Dictionary`", "`object`，字段保持写入时的顺序"]
+        ]
+      },
+      "codable": "在 `Codable` 类型中，每个值都以原始类型返回。会丢失精度的数字将被拒绝。"
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效或超出限制时，抛出 `RojsonError`。数据与请求的类型不匹配时，抛出 `DecodingError`，与 `JSONDecoder` 相同。",
+      "quickstart": "[快速开始](/quickstart#swift)中有使用 Docker 的完整客户端。"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Funktionen und ihre JSON-Entsprechungen",
+  "description": "ROJSON-Funktionen in Python und JavaScript neben ihren JSON-Entsprechungen: Werte über ihren Pfad lesen, Dokumente vergleichen, nur Änderungen senden.",
+  "heading": "Funktionen",
+  "intro": "Neben dem Schreiben und Lesen können die Bibliotheken einen Wert über seinen Pfad holen, Dokumente vergleichen, nur die Änderungen senden und einen Stream Datensatz für Datensatz lesen.",
+  "comparison": {
+    "title": "Im Vergleich",
+    "table": {
+      "head": ["Aufgabe", "JSON", "ROJSON in Python", "ROJSON in JavaScript"],
+      "rows": [
+        ["Schreiben", "`json.dumps`, `JSON.stringify`", "`dumps`", "`stringify`"],
+        ["Lesen", "`json.loads`, `JSON.parse`", "`loads`", "`parse`"],
+        ["Datei", "`json.dump`, `json.load`", "`dump`, `load`", "`stringify` und `writeFile`"],
+        ["Beim Schreiben umwandeln", "`default`, `cls`, `replacer`", "`default`, `cls`", "`replacer`, `toJSON`"],
+        ["Beim Lesen umwandeln", "`object_hook`, `parse_float`, `reviver`", "wie im Modul `json`", "`reviver`"],
+        ["Schlüssel sortieren", "`sort_keys`", "`sort_keys`", "nein, wie in JSON"],
+        ["Nur einige Felder öffnen", "nein", "`fields=`", "`fields`"],
+        ["Als Tabelle öffnen", "nein", "`loads_columns`", "nein"],
+        ["Datumswerte als Datumstyp erhalten", "nein", "`typed=True`", "`typed: true`"],
+        ["Einen Wert über seinen Pfad holen", "eigene Bibliothek", "`pointer`", "`pointer`"],
+        ["Vergleichen und Änderungen anwenden", "eigene Bibliothek", "`diff`, `patch`", "`diff`, `patch`, `equals`"],
+        ["Einen Teil aktualisieren", "eigene Bibliothek", "`merge_patch`, `merge_diff`", "`mergePatch`, `mergeDiff`"],
+        ["Einen Stream lesen und schreiben", "JSON Lines", "`StreamWriter`, `StreamReader`", "`StreamWriter`, `readStream`"],
+        ["Eine Datei nicht zweimal senden", "nein", "`pack`, `unpack`", "`pack`, `unpack`"],
+        ["Ein Bild verkleinern", "eigene Bibliothek", "`image`", "nein"],
+        ["Die Struktur beschreiben", "eigene Bibliothek", "`schema`", "nein"]
+      ]
+    },
+    "missing": "ROJSON ist kein Text. Optionen, die das Aussehen von Text ändern, etwa `indent` und `ensure_ascii`, gibt es daher nicht."
+  },
+  "sections": {
+    "hooks": { "title": "Daten umwandeln", "text": "Eine eigene Funktion erhält jeden Wert und gibt den Wert zurück, der verwendet werden soll. In Python: `default`, `cls`, `object_hook`, `object_pairs_hook`, `parse_float`, `parse_int` und `parse_constant`. In JavaScript: `replacer`, `reviver` und `toJSON`." },
+    "types": { "title": "Datum und Zahlen", "text": "Datumswerte und UUIDs kommen als Text zurück. Mit `typed` kommen Datumswerte im Datumstyp der Sprache zurück, und Python liefert außerdem `UUID`. Ganzzahlen mit bis zu 4.300 Ziffern, `NaN` und unendliche Werte bleiben erhalten." },
+    "bytes": { "title": "Bytes", "text": "Bilder, Dateien und kryptografische Schlüssel werden als Bytes gespeichert. In JSON bräuchten sie Base64, und das ist 33 % größer." },
+    "image": { "title": "Kleineres Bild", "text": "`image` gibt das Bild in weniger Bytes zurück. Ohne Optionen bleibt jedes Pixel gleich. Mit `quality` können Details verloren gehen. Das Ergebnis ist eine WebP- oder AVIF-Datei. Wäre sie nicht kleiner, kommen dieselben Bytes zurück. Diese Funktion gibt es nur in der Python-Bibliothek, und sie braucht Pillow." },
+    "blobs": { "title": "Versand per Hash", "text": "`pack` ersetzt jedes Bild und jede Datei durch einen Hash des Inhalts mit 32 Byte. Der Empfänger verwendet die Kopien, die er bereits gespeichert hat, und fragt nur nach den fehlenden. Die Inhalte liegen in einem `dict` oder einer `Map`, mit `BlobDir` in einem Ordner oder mit `blobCache` im Browser. Vor der Antwort auf eine Anfrage ist zu prüfen, ob die anfragende Stelle Zugriff auf diesen Inhalt hat." },
+    "pointer": { "title": "Pointer", "text": "`pointer` gibt den Wert zurück, der an einem Pfad im Dokument steht. Der Pfad folgt JSON Pointer, RFC 6901." },
+    "diff": { "title": "Diff", "text": "`diff` vergleicht zwei Dokumente und gibt nur die Änderungen zurück, als JSON Patch, RFC 6902. Der Empfänger wendet sie mit `patch` an und erhält dasselbe Ergebnis. Das ursprüngliche Dokument bleibt unverändert." },
+    "merge": { "title": "Merge", "text": "Ein JSON Merge Patch, RFC 7396, aktualisiert einen Teil eines Dokuments. Er enthält nur die neuen Werte, und null entfernt ein Feld." },
+    "streaming": { "title": "Stream", "text": "Ein Stream wird Datensatz für Datensatz geschrieben und gelesen, ohne alles im Speicher zu halten. Es ist möglich, am Ende der Datei anzuhängen oder zu lesen, während die Daten über das Netzwerk eintreffen." },
+    "schema": { "title": "Schema", "text": "`schema` beschreibt die Daten als JSON Schema, das andere Werkzeuge zur Dokumentation oder Validierung nutzen können. Die Funktion gibt es nur in der Python-Bibliothek." }
+  }
+}

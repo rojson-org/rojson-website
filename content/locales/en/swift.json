@@ -1,0 +1,44 @@
+{
+  "title": "Swift library: installation and reference",
+  "description": "How to install ROJSON in Swift with Swift Package Manager. Code to write and read .rojson files, with the options, types and errors of the library.",
+  "heading": "Swift",
+  "intro": "The package needs Swift 5.9 or later. It runs on iOS 15, macOS 12, tvOS 15, watchOS 8, visionOS 1 and Linux. `RojsonEncoder` writes and `RojsonDecoder` reads the same `Codable` types that work with `JSONEncoder`.",
+  "sections": {
+    "install": { "title": "Install", "linux": "On Linux, the build needs the `zlib1g-dev` package." },
+    "usage": { "title": "Usage", "untyped": "Without a struct" },
+    "options": {
+      "title": "Options",
+      "table": {
+        "head": ["Option", "What it does"],
+        "rows": [
+          ["`RojsonEncoder(compresses: false)`", "Writes without compression. By default, it compresses when the result is smaller."],
+          ["`RojsonDecoder(fields: [...])`", "Opens only these fields."],
+          ["`RojsonDecoder(maxValues:maxBytes:)`", "Limits when opening."]
+        ]
+      },
+      "limits": "The default limits depend on the size of the input. See [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Write and read a stream", "tab": "Streams", "network": "With `URLSession.bytes`, use `RojsonAsyncRecords`." },
+    "types": {
+      "title": "Types",
+      "table": {
+        "head": ["You write", "In RojsonValue, you get"],
+        "rows": [
+          ["integers", "`integer`, or `bigInteger` beyond 64 bits"],
+          ["`Double`, `Float`", "`double`"],
+          ["`String`", "`string`"],
+          ["`Date`", "`string` in ISO 8601, with microseconds"],
+          ["`Data`", "`bytes`"],
+          ["`Array`", "`array`"],
+          ["struct, `Dictionary`", "`object`, with the fields in the order they were written"]
+        ]
+      },
+      "codable": "In a `Codable` type, each value comes back in its original type. A number that would lose precision is rejected."
+    },
+    "errors": {
+      "title": "Errors",
+      "text": "Invalid data and data above the limits throw `RojsonError`. Data that does not match the requested type throws `DecodingError`, as in `JSONDecoder`.",
+      "quickstart": "[Quickstart](/quickstart#swift) has a complete client with Docker."
+    }
+  }
+}

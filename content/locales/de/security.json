@@ -1,0 +1,66 @@
+{
+  "title": "Sicherheit: Limits und Hinweise für Server",
+  "description": "Limits beim Öffnen von .rojson-Dateien, Hinweise für Server, die sie empfangen, was die Bibliothek nicht abdeckt und das Melden einer Sicherheitslücke.",
+  "heading": "Sicherheit",
+  "intro": "Eine ROJSON-Datei enthält nur Daten. Beim Öffnen wird kein Code ausgeführt, es entstehen keine Klassen, die die Datei bestimmt, und weder Netzwerk noch Festplatte werden benutzt.",
+  "sections": {
+    "limits": {
+      "title": "Limits",
+      "reason": "Gleiche Werte belegen wenige Bytes, daher kann eine kleine Datei eine riesige Datenmenge deklarieren. Wie viel eine Bibliothek öffnet, hängt deshalb davon ab, wie viele Bytes sie erhalten hat:",
+      "table": {
+        "head": ["Limit", "Standard"],
+        "rows": [
+          ["Werte", "262.144, plus 8 pro empfangenem Byte, höchstens 50 Millionen"],
+          ["Bytes nach dem Öffnen", "16 MiB, plus 64 pro empfangenem Byte, höchstens 1 GiB"],
+          ["Verschachtelungsebenen", "128"],
+          ["Ziffern einer Ganzzahl", "4.300"]
+        ]
+      },
+      "php": "In PHP enden die ersten beiden bei 5 Millionen und 128 MiB. Daten über einem Limit lösen dieselbe Art von Fehler aus wie eine beschädigte Datei.",
+      "raise": "Daten mit sehr vielen Wiederholungen können den Standard überschreiten, zum Beispiel eine Liste mit einer Million Nullen. Bei einer vertrauenswürdigen Quelle lässt sich ein höheres Limit setzen:",
+      "options": {
+        "head": ["Sprache", "Optionen"],
+        "rows": [
+          ["PHP", "`maxValues`, `maxBytes`"],
+          ["Python", "`max_values`, `max_bytes`"],
+          ["JavaScript", "`maxValues`, `maxBytes`"],
+          ["Java", "`Rojson.reader().maxValues(n).maxBytes(n)`"],
+          [".NET", "`MaxValues`, `MaxBytes`"],
+          ["Rust", "`max_values`, `max_bytes`"]
+        ]
+      }
+    },
+    "servers": {
+      "title": "Auf Servern",
+      "items": [
+        "Die Größe des Anfrage-Bodys vor dem Öffnen begrenzen und darüber mit 413 antworten.",
+        "Beim Öffnen feste Limits setzen, passend zu dem, was die API erwartet.",
+        "Den Fehler für ungültige Daten behandeln und mit 400 antworten, ohne interne Details.",
+        "Die Daten nach dem Öffnen prüfen. Auch eine gültige Datei kann unerwartete Felder enthalten."
+      ],
+      "examples": "Die Server unter [Erste Schritte](/quickstart) setzen die ersten drei Punkte um. Der letzte hängt von der jeweiligen API ab."
+    },
+    "not-covered": {
+      "title": "Was das Format nicht abdeckt",
+      "tab": "Nicht abgedeckt",
+      "items": [
+        "Manipulation. CRC-32 findet Übertragungsfehler, aber wer die Datei ändert, kann den Wert neu berechnen. Für die Übertragung ist HTTPS nötig, für gespeicherte Dateien eine digitale Signatur.",
+        "Vertraulichkeit. Die Daten sind nicht verschlüsselt.",
+        "Geheimnisse neben Daten anderer Personen. Werden beide im selben Dokument komprimiert, kann dessen Größe einen Teil des Geheimnisses verraten, wie in jedem komprimierten Format. In diesem Fall ohne Komprimierung schreiben."
+      ]
+    },
+    "tests": {
+      "title": "Tests",
+      "items": [
+        "Das [Testkit](/conformance.json) enthält Dateien aus wenigen Bytes, die Millionen von Werten deklarieren. Jede Bibliothek muss sie ablehnen.",
+        "Zufällig beschädigte Dokumente werden in jeder Sprache geöffnet. Alle müssen dieselben annehmen oder ablehnen.",
+        "Die PHP-Erweiterung läuft außerdem mit Werkzeugen, die ungültige Speicherzugriffe erkennen."
+      ]
+    },
+    "report": {
+      "title": "Lücke melden",
+      "open": "Meldungen bitte über [diesen privaten Kanal]({link}) senden, mit einer Datei, die das Problem reproduziert. Bitte vor der Korrektur keine öffentliche Meldung anlegen.",
+      "pending": "Der private Kanal für Meldungen wird hier zusammen mit den Paketen veröffentlicht."
+    }
+  }
+}

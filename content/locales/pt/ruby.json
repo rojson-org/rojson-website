@@ -1,0 +1,46 @@
+{
+  "title": "Biblioteca para Ruby: instalação e referência",
+  "description": "Como instalar o ROJSON em Ruby com Bundler. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "Ruby",
+  "intro": "Sem dependências, para Ruby 3.2 ou mais novo. `ROJSON.generate` grava e `ROJSON.parse` abre, como na biblioteca `json`.",
+  "sections": {
+    "install": { "title": "Instalar" },
+    "usage": { "title": "Uso", "files": "Arquivos" },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Opção", "O que faz"],
+        "rows": [
+          ["`compress: false`", "Grava sem compactar. Por padrão, compacta quando isso deixa o resultado menor."],
+          ["`symbolize_names: true`", "Devolve as chaves como símbolos."],
+          ["`fields: [...]`", "Abre só estes campos."],
+          ["`max_values:`, `max_bytes:`", "Limites ao abrir."]
+        ]
+      },
+      "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Volta como"],
+        "rows": [
+          ["`Integer`", "`Integer`, de até 4.300 dígitos"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["`String` em UTF-8, `Symbol`", "`String`"],
+          ["`String` em `Encoding::BINARY`, como a de `File.binread`", "`String` em `Encoding::BINARY`"],
+          ["`Time`, `DateTime`, `Date`", "`String` ISO 8601"],
+          ["`Array`, `Set`", "`Array`"],
+          ["`Hash`, `Struct`, `Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "Os textos lidos vêm congelados, porque um valor repetido é um objeto só. Para alterar um deles, use `dup`."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido ou acima dos limites lança `ROJSON::ParserError`. Valor que não pode ser gravado lança `ROJSON::GeneratorError`. As duas são `ROJSON::Error`.",
+      "quickstart": "Uma API completa, com Docker, está em [Implementar](/quickstart#ruby)."
+    }
+  }
+}

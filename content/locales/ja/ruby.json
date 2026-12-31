@@ -1,0 +1,46 @@
+{
+  "title": "Ruby ライブラリ：インストールとリファレンス",
+  "description": "Ruby で ROJSON を Bundler からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "Ruby",
+  "intro": "この gem には依存関係がなく、Ruby 3.2 以降が必要です。`json` ライブラリと同じように、`ROJSON.generate` で書き込み、`ROJSON.parse` で読み込みます。",
+  "sections": {
+    "install": { "title": "インストール" },
+    "usage": { "title": "使い方", "files": "ファイル" },
+    "options": {
+      "title": "オプション",
+      "table": {
+        "head": ["オプション", "動作"],
+        "rows": [
+          ["`compress: false`", "圧縮せずに書き込みます。デフォルトでは、結果が小さくなる場合に圧縮します。"],
+          ["`symbolize_names: true`", "キーをシンボルとして返します。"],
+          ["`fields: [...]`", "指定したフィールドだけを開きます。"],
+          ["`max_values:`、`max_bytes:`", "開くときの上限です。"]
+        ]
+      },
+      "limits": "デフォルトの上限は、入力のサイズによって決まります。[上限](/security#limits)をご覧ください。"
+    },
+    "streaming": { "title": "ストリームの読み書き", "tab": "ストリーム" },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "読み込んだ値"],
+        "rows": [
+          ["`Integer`", "`Integer`、4,300 桁まで"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["UTF-8 の `String`、`Symbol`", "`String`"],
+          ["`File.binread` の結果など、`Encoding::BINARY` の `String`", "`Encoding::BINARY` の `String`"],
+          ["`Time`、`DateTime`、`Date`", "ISO 8601 形式の `String`"],
+          ["`Array`、`Set`", "`Array`"],
+          ["`Hash`、`Struct`、`Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "同じ値の繰り返しは 1 つのオブジェクトになるため、読み込んだ文字列は凍結（freeze）されています。変更するには、先に `dup` を呼び出してください。"
+    },
+    "errors": {
+      "title": "エラー",
+      "text": "無効なデータや上限を超えたデータでは `ROJSON::ParserError` が発生します。書き込めない値では `ROJSON::GeneratorError` が発生します。どちらも `ROJSON::Error` のサブクラスです。",
+      "quickstart": "[クイックスタート](/quickstart#ruby)には、Docker で動く完全な API の例があります。"
+    }
+  }
+}

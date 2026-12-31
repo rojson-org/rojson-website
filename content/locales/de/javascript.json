@@ -1,0 +1,64 @@
+{
+  "title": "Bibliothek für JavaScript und Node.js: Installation und Referenz",
+  "description": "ROJSON in JavaScript und Node.js mit npm installieren. Code zum Schreiben und Lesen von .rojson-Dateien, mit den Optionen, Typen und Fehlern der Bibliothek.",
+  "heading": "JavaScript und Node.js",
+  "intro": "Die Bibliothek hat keine Abhängigkeiten und funktioniert in Node.js und im Browser. `stringify` schreibt, und `parse` liest, mit Bytes statt Text.",
+  "sections": {
+    "install": {
+      "title": "Installation",
+      "requirements": "Voraussetzung ist Node.js 22 oder ein aktueller Browser:",
+      "browser": "Im Browser, ohne Installation:",
+      "file": "Die Bibliothek ist eine einzige Datei, [rojson.mjs](/rojson.mjs). Sie lässt sich auch in das eigene Projekt kopieren."
+    },
+    "usage": { "title": "Verwendung" },
+    "network": {
+      "title": "Über HTTP",
+      "compression": "Browser können nur asynchron komprimieren. Dort schreibt `stringify` ohne Komprimierung, und `stringifyAsync` komprimiert. In Node.js komprimieren beide. `parse` öffnet beide Varianten, in Node.js und im Browser.",
+      "send": "Senden",
+      "receive": "Empfangen"
+    },
+    "functions": {
+      "title": "Funktionen",
+      "table": {
+        "head": ["Funktion", "Wirkung"],
+        "rows": [
+          ["`stringify(value, replacer, { compress })`", "Gibt `Uint8Array` zurück. `replacer` ist eine Funktion oder eine Liste von Namen, wie in `JSON.stringify`."],
+          ["`stringifyAsync(value, replacer, { compress })`", "Dasselbe, in einem Promise. Komprimiert auch im Browser."],
+          ["`parse(bytes, reviver, { fields, typed, maxValues, maxBytes })`", "Gibt die Daten zurück. Akzeptiert `Uint8Array`, `Buffer` und `ArrayBuffer`. `reviver` funktioniert wie in `JSON.parse`."],
+          ["`new StreamWriter({ append })`, `readStream(source, options)`", "Schreiben und lesen einen Stream von Datensätzen. `readStream` akzeptiert den `body` einer `fetch`-Antwort."],
+          ["`pack(value, store, { known, minSize })`, `unpack(bytes, store)`", "Schreiben und lesen ein Dokument, dessen große Inhalte per Hash gesendet werden. `packBlobs(hashes, store)` und `addBlobs(bytes, store)` kümmern sich um die fehlenden."],
+          ["`blobCache(name)`", "Speichert die per Hash gesendeten Inhalte im Browser."],
+          ["`pointer(doc, path, fallback)`", "Gibt den Wert an einem JSON Pointer zurück."],
+          ["`diff(a, b)`, `patch(doc, operations)`", "Erzeugen einen JSON Patch und wenden ihn an."],
+          ["`mergeDiff(a, b)`, `mergePatch(doc, change)`", "Erzeugen einen JSON Merge Patch und wenden ihn an."],
+          ["`equals(a, b)`", "Vergleicht den Inhalt und ignoriert die Reihenfolge der Felder."]
+        ]
+      },
+      "examples": "Beispiele stehen unter [Funktionen](/functions)."
+    },
+    "types": {
+      "title": "Typen",
+      "table": {
+        "head": ["Geschrieben", "Gelesen"],
+        "rows": [
+          ["`null`, Boolean, Zahl, Text, Liste, Objekt", "dasselbe, auch `-0`, `NaN` und `Infinity`, die in JSON verloren gehen"],
+          ["`BigInt`", "`BigInt` über `Number.MAX_SAFE_INTEGER`; sonst eine Zahl"],
+          ["`Uint8Array`, `ArrayBuffer`", "`Uint8Array`"],
+          ["andere typisierte Arrays, etwa `Float32Array`", "Liste von Zahlen"],
+          ["`Date`", "Text in ISO 8601, oder `Date` mit `typed: true`"],
+          ["Objekt mit `toJSON`", "was `toJSON` zurückgibt"],
+          ["Feld mit `undefined`", "nichts, wie in JSON; in einer Liste `null`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "Fehler und Limits",
+      "items": [
+        "Ungültige oder beschädigte Daten lösen `ROJSONError` aus. Die Klasse wird aus derselben Datei exportiert.",
+        "Funktionen, Symbole und zirkuläre Referenzen lösen `TypeError` aus. `JSON.stringify` lässt Funktionen und Symbole ohne Warnung weg.",
+        "Die Standardwerte von `maxValues` und `maxBytes` hängen von der Größe der Eingabe ab. Siehe [Limits](/security#limits).",
+        "Binärer Inhalt, der an mehreren Stellen des Dokuments vorkommt, kommt überall als dasselbe `Uint8Array` zurück."
+      ]
+    }
+  }
+}

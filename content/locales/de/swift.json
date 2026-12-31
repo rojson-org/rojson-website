@@ -1,0 +1,44 @@
+{
+  "title": "Bibliothek für Swift: Installation und Referenz",
+  "description": "ROJSON in Swift mit Swift Package Manager installieren. Code zum Schreiben und Lesen von .rojson-Dateien, mit den Optionen, Typen und Fehlern der Bibliothek.",
+  "heading": "Swift",
+  "intro": "Das Paket braucht Swift 5.9 oder neuer. Es läuft unter iOS 15, macOS 12, tvOS 15, watchOS 8, visionOS 1 und Linux. `RojsonEncoder` schreibt und `RojsonDecoder` liest dieselben `Codable`-Typen, die mit `JSONEncoder` funktionieren.",
+  "sections": {
+    "install": { "title": "Installation", "linux": "Unter Linux braucht der Build das Paket `zlib1g-dev`." },
+    "usage": { "title": "Verwendung", "untyped": "Ohne Struct" },
+    "options": {
+      "title": "Optionen",
+      "table": {
+        "head": ["Option", "Wirkung"],
+        "rows": [
+          ["`RojsonEncoder(compresses: false)`", "Schreibt ohne Komprimierung. Standardmäßig wird komprimiert, wenn das Ergebnis kleiner ist."],
+          ["`RojsonDecoder(fields: [...])`", "Öffnet nur diese Felder."],
+          ["`RojsonDecoder(maxValues:maxBytes:)`", "Limits beim Öffnen."]
+        ]
+      },
+      "limits": "Die Standardlimits hängen von der Größe der Eingabe ab. Siehe [Limits](/security#limits)."
+    },
+    "streaming": { "title": "Streams schreiben und lesen", "tab": "Streams", "network": "Für `URLSession.bytes` gibt es `RojsonAsyncRecords`." },
+    "types": {
+      "title": "Typen",
+      "table": {
+        "head": ["Geschrieben", "Gelesen in RojsonValue"],
+        "rows": [
+          ["Ganzzahlen", "`integer`, oder `bigInteger` bei mehr als 64 Bit"],
+          ["`Double`, `Float`", "`double`"],
+          ["`String`", "`string`"],
+          ["`Date`", "`string` in ISO 8601, mit Mikrosekunden"],
+          ["`Data`", "`bytes`"],
+          ["`Array`", "`array`"],
+          ["Struct, `Dictionary`", "`object`, mit den Feldern in der geschriebenen Reihenfolge"]
+        ]
+      },
+      "codable": "In einem `Codable`-Typ kommt jeder Wert in seinem ursprünglichen Typ zurück. Eine Zahl, die an Genauigkeit verlieren würde, wird abgelehnt."
+    },
+    "errors": {
+      "title": "Fehler",
+      "text": "Ungültige Daten und Daten über den Limits lösen `RojsonError` aus. Daten, die nicht zum angeforderten Typ passen, lösen `DecodingError` aus, wie in `JSONDecoder`.",
+      "quickstart": "Unter [Erste Schritte](/quickstart#swift) steht ein vollständiger Client mit Docker."
+    }
+  }
+}

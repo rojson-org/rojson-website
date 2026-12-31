@@ -1,0 +1,48 @@
+{
+  "title": "Go 库：安装与参考",
+  "description": "如何使用 go get 在 Go 中安装 ROJSON。包含写入和读取 .rojson 文件的代码，以及库的选项、类型和错误说明。",
+  "heading": "Go",
+  "intro": "该包只使用标准库，需要 Go 1.23 或更高版本。与 `encoding/json` 一样，`Marshal` 用于写入，`Unmarshal` 用于读取。",
+  "sections": {
+    "install": { "title": "安装" },
+    "usage": {
+      "title": "用法",
+      "tags": "如果字段没有 `rojson` 标签，则使用 `json` 标签。读取时，名称必须完全一致，包括大小写。",
+      "untyped": "不使用结构体"
+    },
+    "options": {
+      "title": "选项",
+      "table": {
+        "head": ["选项", "作用"],
+        "rows": [
+          ["`Compress(false)`", "写入时不压缩。默认情况下，压缩后更小时才压缩。"],
+          ["`Fields(\"id\", \"total\")`", "只读取这些字段。"],
+          ["`DisallowUnknownFields()`", "拒绝结构体中没有的字段。"],
+          ["`MaxValues(n)`, `MaxBytes(n)`", "打开时的限制。"]
+        ]
+      },
+      "limits": "默认限制取决于输入的大小，参见[限制](/security#limits)。"
+    },
+    "streaming": { "title": "写入和读取流", "tab": "流" },
+    "types": {
+      "title": "类型",
+      "table": {
+        "head": ["写入", "用 any 读到", "结构体中可用"],
+        "rows": [
+          ["整数", "`int64`，超出 64 位时为 `*big.Int`", "能容纳该值的任意整数类型"],
+          ["`float64`, `float32`", "`float64`", "`float64`, `float32`"],
+          ["`string`", "`string`", "`string`"],
+          ["`time.Time`", "ISO 8601 格式的 `string`", "`time.Time`"],
+          ["`[]byte`", "`[]byte`", "`[]byte`"],
+          ["切片", "`[]any`", "`[]T`"],
+          ["结构体、map", "`map[string]any`", "结构体、map"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "错误",
+      "text": "数据无效时返回 `ErrInvalid`，超出限制时返回 `ErrLimit`。请用 `errors.Is` 检查。值与请求的类型不符时返回 `*UnmarshalTypeError`。",
+      "quickstart": "[快速开始](/quickstart#go)中有使用 Docker 的完整 API。"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Erste Schritte: Server, Client und Docker",
+  "description": "ROJSON installieren und in einer API verwenden, in PHP, Python, Node.js, TypeScript, Java, Kotlin, .NET, Go, Ruby, Dart, Swift, C++ und Rust, mit Docker.",
+  "heading": "Erste Schritte",
+  "intro": "Dieselbe API für Bestellungen in jeder Sprache: das Paket installieren, Server und Client schreiben und beides mit Docker ausführen.",
+  "accept": "Der Server liest den Header `Accept`. Ein Client, der `application/vnd.rojson` anfordert, erhält ROJSON. Jeder andere Client erhält JSON, sodass vorhandene Clients weiter funktionieren.",
+  "labels": {
+    "extension": "PIE, optionale Erweiterung",
+    "image": "Docker-Image mit der Erweiterung",
+    "browser": "Browser, ohne Installation",
+    "typesIncluded": "npm, Typen enthalten",
+    "project": ".csproj-Datei",
+    "xcode": "Xcode, unter Add Package Dependencies",
+    "libcurl": "client.cpp, mit libcurl"
+  },
+  "frameworks": {
+    "php": "Die erste Datei ist reines PHP. Die zweite macht dasselbe in Laravel, unter `/api/orders`. Fehlt im Projekt `routes/api.php`, legt `php artisan install:api` die Datei an.",
+    "python": "Das Beispiel verwendet FastAPI.",
+    "javascript": "Das Beispiel verwendet Express.",
+    "typescript": "Das Beispiel verwendet Express. Node.js 24 führt die `.ts`-Dateien aus, ohne sie zu kompilieren.",
+    "java": "Das Beispiel verwendet Spring Boot.",
+    "kotlin": "Das Beispiel verwendet Ktor und dieselbe Bibliothek wie Java.",
+    "dotnet": "Das Beispiel verwendet die Minimal API von ASP.NET Core.",
+    "go": "Das Beispiel verwendet nur die Standardbibliothek.",
+    "ruby": "Die erste Datei verwendet Sinatra. Die zweite macht dasselbe in Rails.",
+    "dart": "Das Beispiel verwendet shelf. Eine Flutter-App braucht nur den Client.",
+    "rust": "Das Beispiel verwendet axum."
+  },
+  "sections": {
+    "install": { "title": "Installation für {language}", "package": "Paket:" },
+    "code": { "title": "Server und Client" },
+    "server": { "title": "Server", "text": "`GET /orders` gibt die Liste zurück, und `POST /orders` nimmt Bestellungen entgegen." },
+    "client": { "title": "Client", "text": "Er holt die Bestellungen und sendet sie zurück. Er funktioniert mit dem Server in jeder der Sprachen." },
+    "docker": { "title": "Docker" },
+    "test": {
+      "title": "Testen",
+      "text": "Der erste Befehl fordert kein ROJSON an, daher ist die Antwort JSON. Der letzte wandelt die Datei mit dem Werkzeug aus dem Python-Paket in JSON um.",
+      "reference": "Alle Funktionen, Typen und Limits stehen unter [{language}]({page})."
+    }
+  }
+}

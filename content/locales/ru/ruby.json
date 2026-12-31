@@ -1,0 +1,46 @@
+{
+  "title": "Библиотека для Ruby: установка и справочник",
+  "description": "Как установить ROJSON для Ruby через Bundler. Код для записи и чтения файлов .rojson, параметры, типы и ошибки библиотеки.",
+  "heading": "Ruby",
+  "intro": "У гема нет зависимостей, нужен Ruby 3.2 или новее. `ROJSON.generate` записывает, а `ROJSON.parse` читает, как в библиотеке `json`.",
+  "sections": {
+    "install": { "title": "Установка" },
+    "usage": { "title": "Использование", "files": "Файлы" },
+    "options": {
+      "title": "Параметры",
+      "table": {
+        "head": ["Параметр", "Что делает"],
+        "rows": [
+          ["`compress: false`", "Записывает без сжатия. По умолчанию данные сжимаются, если результат получается меньше."],
+          ["`symbolize_names: true`", "Возвращает ключи как символы (Symbol)."],
+          ["`fields: [...]`", "Открывает только эти поля."],
+          ["`max_values:`, `max_bytes:`", "Лимиты при открытии."]
+        ]
+      },
+      "limits": "Лимиты по умолчанию зависят от размера входных данных. Подробнее в разделе [«Лимиты»](/security#limits)."
+    },
+    "streaming": { "title": "Запись и чтение потока", "tab": "Потоки" },
+    "types": {
+      "title": "Типы",
+      "table": {
+        "head": ["Вы записываете", "Вы получаете"],
+        "rows": [
+          ["`Integer`", "`Integer`, до 4300 цифр"],
+          ["`Float`", "`Float`"],
+          ["`BigDecimal`", "`String`"],
+          ["`String` в UTF-8, `Symbol`", "`String`"],
+          ["`String` в `Encoding::BINARY`, например из `File.binread`", "`String` в `Encoding::BINARY`"],
+          ["`Time`, `DateTime`, `Date`", "`String` в формате ISO 8601"],
+          ["`Array`, `Set`", "`Array`"],
+          ["`Hash`, `Struct`, `Data`", "`Hash`"]
+        ]
+      },
+      "frozen": "Прочитанные строки заморожены, потому что повторяющееся значение хранится как один объект. Чтобы изменить строку, сначала вызовите `dup`."
+    },
+    "errors": {
+      "title": "Ошибки",
+      "text": "Некорректные данные и превышение лимитов вызывают `ROJSON::ParserError`. Значение, которое нельзя записать, вызывает `ROJSON::GeneratorError`. Оба класса наследуют `ROJSON::Error`.",
+      "quickstart": "На странице [«Быстрый старт»](/quickstart#ruby) есть полный пример API с Docker."
+    }
+  }
+}

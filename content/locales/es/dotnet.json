@@ -1,0 +1,46 @@
+{
+  "title": "Biblioteca para .NET: instalación y referencia",
+  "description": "Cómo instalar ROJSON en .NET con NuGet. Código para escribir y leer archivos .rojson, con las opciones, los tipos y los errores de la biblioteca.",
+  "heading": ".NET",
+  "intro": "La biblioteca está escrita en C#, no tiene dependencias y requiere .NET 8 o posterior. `Serialize` escribe y `Deserialize` lee.",
+  "sections": {
+    "install": { "title": "Instalar" },
+    "usage": { "title": "Uso", "untyped": "Sin clase" },
+    "network": { "title": "Por HTTP" },
+    "options": {
+      "title": "Opciones",
+      "table": {
+        "head": ["En RojsonOptions", "Qué hace"],
+        "rows": [
+          ["`Compress`", "Comprime cuando el resultado es más pequeño. Activado por defecto."],
+          ["`CamelCase`", "Escribe `CreatedAt` como `createdAt`. Al leer, no distingue mayúsculas de minúsculas."],
+          ["`Fields`", "Abre solo estos campos. Aquí el nombre debe coincidir exactamente con el del archivo."],
+          ["`MaxValues`, `MaxBytes`", "Límites al abrir. Los valores por defecto dependen del tamaño de la entrada. Consulta [Límites](/security#limits)."]
+        ]
+      }
+    },
+    "streaming": { "title": "Escribir y leer un flujo", "tab": "Flujos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Escribes", "Sin clase, obtienes", "En una clase, usa"],
+        "rows": [
+          ["enteros", "`long`, o `BigInteger` si supera los 64 bits", "cualquier tipo entero en el que quepa el valor"],
+          ["`double`, `float`", "`double`", "`double`, `float`, `decimal`"],
+          ["`decimal`", "`double`; se rechaza si se perderían dígitos", "`decimal`"],
+          ["`string`, `enum`, `Guid`", "`string`", "el tipo original"],
+          ["`DateTime`, `DateTimeOffset`, `DateOnly`", "`string` en ISO 8601", "el tipo original"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["listas y arrays", "`List<object?>`", "`List<T>`, `T[]`, `HashSet<T>`"],
+          ["diccionario, record, clase, tipo anónimo", "`Dictionary<string, object?>`", "diccionario, record, clase"],
+          ["`JsonDocument`, `JsonElement`, `JsonNode`", "su contenido", "un tipo que corresponda al contenido"]
+        ]
+      },
+      "attributes": "La biblioteca respeta los atributos `[JsonPropertyName]` y `[JsonIgnore]` de `System.Text.Json`."
+    },
+    "errors": {
+      "title": "Errores",
+      "text": "Los datos no válidos, los que superan un límite y los valores que no caben en el tipo solicitado lanzan `RojsonException`. Los tiempos están en [Rendimiento](/performance)."
+    }
+  }
+}

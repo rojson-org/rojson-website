@@ -1,0 +1,68 @@
+{
+  "title": "PHP ライブラリ：インストールとリファレンス",
+  "description": "PHP で ROJSON を Composer からインストールする方法。.rojson ファイルを書き込み、読み取るコードと、オプション、型、エラーの説明。",
+  "heading": "PHP",
+  "intro": "`rojson_encode` で書き込み、`rojson_decode` で読み込みます。PHP 8.1 と `zlib` が必要な PHP ライブラリと、同じ関数を持つネイティブ拡張があります。",
+  "sections": {
+    "install": { "title": "インストール", "composer": "Composer の場合：" },
+    "extension": {
+      "title": "ネイティブ拡張",
+      "tab": "拡張",
+      "text": "ライブラリを使うコードを変更する必要はありません。拡張が読み込まれていれば、ライブラリはそれを使って変換します。",
+      "pie": "[PIE]({pie}) は PHP 拡張の公式インストーラーで、PECL に代わるものです。拡張を手元のマシンでコンパイルするため、Rust 1.82 も必要です。",
+      "image": "Docker 用に、公式の PHP で拡張を有効にしたイメージがあります。`-cli`、`-fpm`、`-apache` の 3 種類です：",
+      "build": "ソースからビルドするには、PHP のヘッダー、C コンパイラー、Rust 1.82 が必要です。",
+      "contents": "拡張だけでも、関数と、`Bytes`、`BigInt`、`RojsonException` の各クラスを使えます。ストリームを読み書きするには、ライブラリもインストールしてください。Laravel Herd Lite のものなど、静的にビルドされた PHP は拡張を読み込めません。"
+    },
+    "docker": { "title": "Docker でのテスト", "tab": "Docker", "text": "次のコマンドは、選んだバージョンの PHP で JSON と ROJSON を比較します。必要なのは Docker だけです。`PHP_VERSION` を指定しない場合は PHP 8.4 を使います。自分のデータで試すには、`.json` ファイルを `docker/` フォルダーに置き、その名前を渡します。" },
+    "usage": { "title": "使い方", "fields": "一部のフィールドだけを開く" },
+    "network": {
+      "title": "HTTP での送受信",
+      "respond": "レスポンスを送る",
+      "receive": "リクエストを受け取る",
+      "laravel": "Laravel のコントローラーの場合",
+      "models": "ライブラリは `JsonSerializable` に対応しているため、モデルとコレクションは `toJson()` と同じ内容で書き込まれます。"
+    },
+    "images": { "title": "画像などのファイル", "tab": "画像", "text": "PHP では、テキストとバイト列が同じ型です。値がバイナリであることを示すには、`Rojson\\Bytes` を使います。" },
+    "streaming": { "title": "ストリームの読み書き", "tab": "ストリーム" },
+    "functions": {
+      "title": "関数",
+      "table": {
+        "head": ["関数", "動作"],
+        "rows": [
+          ["`rojson_encode($value, $compress = true)`", "バイト列を文字列で返します。"],
+          ["`rojson_decode($data, $associative = false, $fields = null, $maxValues = null, $maxBytes = null)`", "データを返します。オブジェクトは `stdClass` として、`$associative` を指定した場合は配列として返ります。最後の 2 つの引数は上限です。デフォルトは入力のサイズによって決まります。"],
+          ["`Rojson::encode` と `Rojson::decode`", "同じ処理を行う、ライブラリのクラスのメソッドです。"],
+          ["`Rojson::writeStream($stream, $records, $batch = 1000, $append = false)`", "レコードをブロック単位で書き込みます。配列またはジェネレーターを受け取ります。"],
+          ["`Rojson::readStream($stream, ...)`", "レコードを 1 件ずつ返すジェネレーターです。"]
+        ]
+      }
+    },
+    "types": {
+      "title": "型",
+      "table": {
+        "head": ["書き込む値", "読み込んだ値"],
+        "rows": [
+          ["`null`、`bool`、`int`、`float`、`string`", "同じ値と型"],
+          ["連番の配列", "配列"],
+          ["キーのある配列、`stdClass`、public プロパティを持つオブジェクト", "`stdClass` または配列"],
+          ["`[]`", "空の配列。空のオブジェクトには `new stdClass` を使う"],
+          ["`JsonSerializable`", "`jsonSerialize()` が返す値"],
+          ["`DateTimeInterface`", "ISO 8601 形式のテキスト"],
+          ["値を持つ enum（Backed Enum）", "その値"],
+          ["`Rojson\\Bytes`", "`Rojson\\Bytes`、文字列に変換可能"],
+          ["`GMP`、`Rojson\\BigInt`", "`int`、64 ビットを超える場合は `Rojson\\BigInt`"]
+        ]
+      }
+    },
+    "errors": {
+      "title": "エラーと上限",
+      "items": [
+        "無効なデータ、UTF-8 でないテキスト、対応していない型では、`Rojson\\RojsonException` がスローされます。",
+        "デフォルトの上限は、最大でも値 500 万個、開いた後のサイズ 128 MiB です。PHP の `memory_limit` も適用されるため、大きなドキュメントでは引き上げが必要になることがあります。",
+        "拡張では、変換中に使うメモリは `memory_limit` に算入されません。PHP に返されるデータは算入されます。",
+        "`json_encode` と、拡張ありと拡張なしの ROJSON の処理時間は、[パフォーマンス](/performance)にあります。"
+      ]
+    }
+  }
+}

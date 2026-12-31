@@ -1,0 +1,36 @@
+{
+  "title": "Biblioteca para Java: instalación y referencia",
+  "description": "Cómo instalar ROJSON en Java con Maven o Gradle. Código para escribir y leer archivos .rojson, con las opciones, los tipos y los errores de la biblioteca.",
+  "heading": "Java",
+  "intro": "La biblioteca no tiene dependencias y requiere Java 17 o posterior. Escribe y lee records, clases, mapas y listas.",
+  "sections": {
+    "install": { "title": "Instalar", "maven": "Con Maven:", "gradle": "Con Gradle:" },
+    "usage": { "title": "Uso", "untyped": "Sin clase" },
+    "options": { "title": "Campos y límites", "limits": "Los límites por defecto dependen del tamaño de la entrada. Consulta [Límites](/security#limits)." },
+    "streaming": { "title": "Escribir y leer un flujo", "tab": "Flujos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Escribes", "Sin clase, obtienes", "En un record, usa"],
+        "rows": [
+          ["`int`, `long`, `short`, `byte`", "`Long`", "cualquier tipo entero en el que quepa el valor"],
+          ["`BigInteger`", "`BigInteger`, o `Long` si cabe", "`BigInteger`"],
+          ["`double`, `float`", "`Double`", "`double`, `float`, `BigDecimal`"],
+          ["`BigDecimal`", "`Double`; se rechaza si se perderían dígitos", "`BigDecimal`"],
+          ["`String`, `enum`, `UUID`", "`String`", "el tipo original"],
+          ["fechas de `java.time`", "`String` en ISO 8601", "el tipo original"],
+          ["`byte[]`", "`byte[]`", "`byte[]`"],
+          ["listas y arrays", "`List<Object>`", "`List`, `Set`, array"],
+          ["`Map`, record, clase con getters", "`Map<String, Object>`", "`Map`, record, clase con setters"],
+          ["`Optional`", "el valor o `null`", "`Optional`"]
+        ]
+      },
+      "missing": "Un campo que falta en el documento se convierte en `null`, 0 o `false`. Un campo de más se ignora.",
+      "decimals": "Los ceros finales de un `BigDecimal` no se guardan: 59.90 vuelve como 59.9. El valor es el mismo, pero `equals` los considera distintos. Compáralos con `compareTo`."
+    },
+    "errors": {
+      "title": "Errores",
+      "text": "Los datos no válidos, los que superan un límite y los valores que no caben en el tipo solicitado lanzan `RojsonException`, que es una excepción no comprobada (unchecked). Los tiempos están en [Rendimiento](/performance)."
+    }
+  }
+}

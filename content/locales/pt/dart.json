@@ -1,0 +1,49 @@
+{
+  "title": "Biblioteca para Dart e Flutter: instalação e referência",
+  "description": "Como instalar o ROJSON em Dart e Flutter com pub. Código para gravar e ler arquivos .rojson, com as opções, os tipos e os erros da biblioteca.",
+  "heading": "Dart e Flutter",
+  "intro": "Sem dependências, para Dart 3.3 ou mais novo, em aplicativos, servidores e web. `rojson.encode` grava e `rojson.decode` abre.",
+  "sections": {
+    "install": { "title": "Instalar" },
+    "usage": {
+      "title": "Uso",
+      "classes": "As classes com `toJson` e `fromJson` que já existem no projeto servem sem mudança.",
+      "untyped": "Sem uma classe"
+    },
+    "options": {
+      "title": "Opções",
+      "table": {
+        "head": ["Em RojsonCodec", "O que faz"],
+        "rows": [
+          ["`compress: false`", "Grava sem compactar. Por padrão, compacta quando isso deixa o resultado menor."],
+          ["`fields: [...]`", "Abre só estes campos. Também vale em `decode` e `decodeList`."],
+          ["`toEncodable`", "Converte objetos que não têm `toJson`."],
+          ["`maxValues`, `maxBytes`", "Limites ao abrir."]
+        ]
+      },
+      "limits": "O padrão dos limites depende do tamanho recebido. Veja [Limites](/security#limits)."
+    },
+    "streaming": { "title": "Gravar e ler aos poucos", "tab": "Aos poucos" },
+    "types": {
+      "title": "Tipos",
+      "table": {
+        "head": ["Você grava", "Volta como"],
+        "rows": [
+          ["`int`", "`int`, ou `BigInt` se não couber"],
+          ["`double`", "`double`"],
+          ["`String`", "`String`"],
+          ["`DateTime`", "`String` ISO 8601"],
+          ["`Uint8List`", "`Uint8List`"],
+          ["listas", "`List<dynamic>`"],
+          ["`Map`, objeto com `toJson`", "`Map<String, dynamic>`"]
+        ]
+      },
+      "web": "Na web, o `int` vai até 2^53 e `1.0` é gravado como `1`, porque o JavaScript não separa os dois."
+    },
+    "errors": {
+      "title": "Erros",
+      "text": "Conteúdo inválido ou acima dos limites lança `RojsonException`, que também é uma `FormatException`.",
+      "quickstart": "Uma API completa, com Docker, está em [Implementar](/quickstart#dart)."
+    }
+  }
+}
